@@ -5,6 +5,7 @@ import java.awt.*;
 
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     public static void main(String[] args) {
+
         JFrame frame = new JFrame();
 
         final int FRAME_WIDTH = 1920;

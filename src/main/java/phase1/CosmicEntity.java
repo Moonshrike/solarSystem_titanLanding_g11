@@ -72,8 +72,7 @@ public class CosmicEntity extends JComponent { // Any Entity
 
         g2.drawOval(this.posX, this.posY, this.radius, this.radius);
 
-
-
+        
     }
 
 
