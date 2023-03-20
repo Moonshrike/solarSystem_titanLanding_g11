@@ -6,8 +6,9 @@ public class DataCollection {
   
   private ArrayList<Planet> planets;
   
-  public DataCollection(Planet planet){
-    this.planets=new ArrayList<>();Planet Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99E+30,696340);
+  public DataCollection(){
+    this.planets=new ArrayList<>();
+    Planet Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99E+30,696340);
     Planet Mercury = new Planet(new double[]{7.83E+06,4.49E+07,2.87E+06},new double[] {-5.75E+01, 1.15E+01, 6.22E+00},13.30E+23,2440);
     Planet Venus = new Planet(new double[]{-2.82E+07,1.04E+08,3.01E+06},new double[] {-3.40E+01, -8.97E+00, 1.84E+00},4.87E+24,6052);
     Planet Earth = new Planet(new double[]{-1.48E+08,-2.78E+07,3.37E+04},new double[] {5.05E+00, -2.94E+01, 1.71E-03},5.97E+24,6371);
@@ -29,7 +30,6 @@ public class DataCollection {
     planets.add(Titan);
     planets.add(Neptune);
     planets.add(urAnus);
-    planet.remove(planet);
    } 
    public ArrayList<Planet> getData(){
     return planets;
