@@ -1,5 +1,3 @@
-package main.java.phase1;
-
 
 public class EulerSolverHelper {
 
