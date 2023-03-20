@@ -14,9 +14,7 @@ public abstract class CosmicEntity { // Any Entity
         posY = this.posY;
     }
 
-    public int getMass() {
-        return mass;
-    }
+    public int getMass() { return mass; }
 
     public void setMass(int mass) {
         this.mass = mass;
