@@ -7,12 +7,9 @@ public class EulerSolverHelper {
     public double[] getGravitationalForce(Planet planet){
         double[] gravitionVector=new double[3];
         final double G=6.6743 * Math.pow(10, -20);
-        /*for (Planet planets:collection.getData()) {
-            if(!planets.equals())
-        }*/
         for (int i = 0; i < 3; i++) {
             for (Planet otherPlanets : collection){
-                if(otherPlanets.getPosition()[i]-planet.getPosition()[i]!=0){
+                if(otherPlanets.getPosition()[i]-planet.getPosition()[i]!=0 && (int)otherPlanets.getMass()!=50000){
                 gravitionVector[i]+=(G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(Math.pow(planet.getPosition()[i]-otherPlanets.getPosition()[i],2)),3));
                 }
             }
@@ -32,12 +29,51 @@ public class EulerSolverHelper {
         }
         return accelerationVector;//we obtain a 3d vector 
     }
+    public void eulerMethod(DataCollection dataStoring, int nrSteps, double timeStep) {
+
+     for (int i = 0; i < nrSteps; i++) {   // in this loop the velocity and position of the planet is calculated for each time step
+   // Calculate new positions for each planet
+     for (int j = 0; j < collection.size(); j++) {
+       Planet planet = collection.get(j);
+       double[] acceleration =getAccelerationVector(planet); //we need the acceleration here
+
+       // Calculate the new velocity
+       double[] newVelocity = new double[3];
+       for (int k = 0; k < 3; k++) {
+           newVelocity[k] = planet.getVelocity()[k] + acceleration[k] * timeStep;
+       }
+       planet.setVelocity(newVelocity);
+
+       // Calculate the new position
+       double[] newPosition = new double[3];
+       for (int g = 0; g < 3; g++) {
+           newPosition[g] = planet.getPosition()[g] + planet.getVelocity()[g] * timeStep;
+       }
+       planet.setPosition(newPosition);
+
+       // Print new position for planets
+       System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", dataStoring.getName(planet),newPosition[0], newPosition[1], newPosition[2]);
+   }
+
+
+}
+}
+    
     public static void main(String[] args) {
         EulerSolverHelper helper=new EulerSolverHelper();
-        Planet Mercury = new Planet(new double[]{7.83E+06,4.49E+07,2.87E+06},new double[] {-5.75E+01, 1.15E+01, 6.22E+00},13.30E+23,2440);
-        double[] array=helper.getGravitationalForce(Mercury);
-        for (int i = 0; i < array.length; i++) {
-            System.out.println(array[i]);
+        DataCollection collection=helper.myCollection;
+        double[] initPosition=collection.Sun.getPosition();
+        for(double d : initPosition){
+            System.out.println(d);
         }
+        double timeStep = 14*24*60*60;
+        double totalTime =365*24*60*60;
+        int nrStep = (int)(totalTime/timeStep);
+
+        helper.eulerMethod(collection,nrStep,timeStep);
+        double[] newPosition=collection.Sun.getPosition();
+        for(double d : newPosition) {
+            System.out.println(d);
+        } 
     }
 }
