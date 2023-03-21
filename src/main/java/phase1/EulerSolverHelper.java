@@ -1,4 +1,3 @@
-package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import java.util.ArrayList;
 
@@ -11,7 +10,7 @@ public class EulerSolverHelper {
         final double G=6.6743 * Math.pow(10, -20);
         for (int i = 0; i < 3; i++) {
             for (Planet otherPlanets : collection){
-                if(otherPlanets.getPosition()[i]-planet.getPosition()[i]!=0 && (int)otherPlanets.getMass()!=50000){
+                if(otherPlanets.getPosition()[i]-planet.getPosition()[i]!=0 && (int)otherPlanets.getMass()!=50000 && !myCollection.getName(planet).equals("Sun")){
                 gravitionVector[i]+=(G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(Math.pow(planet.getPosition()[i]-otherPlanets.getPosition()[i],2)),3));
                 }
             }
