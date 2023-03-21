@@ -1,20 +1,23 @@
 package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.swing.*;
-import java.awt.*;
 
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
+    final static int FRAME_WIDTH = 1200;
+    final static int FRAME_HEIGHT = 800;
     public static void main(String[] args) {
 
         JFrame frame = new JFrame();
 
-        final int FRAME_WIDTH = 1920;
-        final int FRAME_HEIGHT = 1080;
+
         frame.setSize(FRAME_WIDTH, FRAME_HEIGHT);
         frame.setTitle("CE_G11");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+//        frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+//        System.out.println(frame.getBounds().getSize());
 
-        CosmicEntity planet = new CosmicEntity(300, 300, 300, 300, 100);
+
+        CosmicEntity planet = new CosmicEntity(300, 0, 0, 0, 8);
         frame.add(planet);
 
         frame.setVisible(true);
