@@ -20,14 +20,6 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
     }
 
-    protected void paintComponent(Graphics g) {
-        Graphics2D g2 = (Graphics2D) g;
-        super.paintComponent(g2);
-//        g2.setStroke(new BasicStroke(8.0f));
-//        g2.setColor(Color.black);
-//        Sun.draw(g2, this);
-
-    }
 
     public void mainFrame(){
         JFrame frame = new JFrame("Entity Example");

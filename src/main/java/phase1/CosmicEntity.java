@@ -4,43 +4,69 @@ import java.awt.*;
 import java.awt.geom.Ellipse2D;
 
 public class CosmicEntity {
-    private int x;
-    private int y;
-    private int width;
-    private int height;
+    private double x;
+    private double y;
+    private double xvel;
+    private double yvel;
+    private double mass;
+    private int radius;
 
     private Image image;
 
-    public CosmicEntity(int x, int y, int width, int height, Image image) {
+    public CosmicEntity(double x, double y,double xvel,double yvel, int radius, long mass, Image image) {
         this.x = CosmicEnvironment.FRAME_WIDTH/2 + x;
         this.y = CosmicEnvironment.FRAME_HEIGHT/2 + y;
-        this.width = width;
-        this.height = height;
+        this.radius = radius;
+        this.mass = mass;
         this.image = image;
     }
 
-    public void setPosition(int x, int y) {
+    public void setPosition(double x, double y) {
         this.x = x;
         this.y = y;
+    }
+
+    public double getMass() {
+        return mass;
+    }
+
+    public void printPos() {
+        System.out.println("x coord: " + x + " | y coord: " + y);
     }
 
     public void draw(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
 //        g2.setColor(color);
-        Shape shape =  new Ellipse2D.Double(x, y, width, height);
+        Shape shape =  new Ellipse2D.Double(x, y, radius*2, radius*2);
 //        g2.fill(shape);
 
         if (image != null) {
-            int imgWidth = width;
-            int imgHeight = height;
-            int imgX = x - width/2;
-            int imgY = y - height/2;
-            g.drawImage(image, imgX, imgY, imgHeight, imgWidth,  null);
+            int imgWidth = radius*2;
+            int imgHeight = radius*2;
+            double imgX = x - radius;
+            double imgY = y - radius;
+            g.drawImage(image, (int)imgX, (int)imgY, imgHeight, imgWidth,  null);
         }
     }
-    public void move(int dx, int dy) {
-        x += dx;
-        y += dy;
+    public void move(CosmicEntity sun) {
+        double dt = 300;
+
+        double dist = Math.sqrt(this.x*this.x + this.y*this.y);
+        double F = CosmicEntityPanelEnv.G * this.getMass() * sun.getMass() / dist*dist;
+        double Fx = -F * this.x / dist; // x-component of gravitational force
+        double Fy = -F * this.y / dist; // y-component of gravitational force
+        double ax = Fx / this.getMass(); // x-component of acceleration
+        double ay = Fy / this.getMass(); // y-component of acceleration
+        this.xvel += ax * dt; // update x-velocity
+        this.yvel += ay * dt; // update y-velocity
+        this.x += this.xvel * dt; // update x-position
+        this.y += this.yvel * dt; // update y-position
+
+        System.out.println("x coord: " + this.x + " | y coord: " + this.y);
+
+
+//        x += dx;
+//        y += dy;
     }
 }
 //public class CosmicEntity extends JComponent { // Any Entity
