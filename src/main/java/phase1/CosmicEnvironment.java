@@ -1,3 +1,4 @@
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.swing.*;
 import java.awt.*;
@@ -36,13 +37,14 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             panel.updateEntityPosition();
 
             try {
-                Thread.sleep(50); // Pause for 50 milliseconds
+                Thread.sleep(10); // Pause for 50 milliseconds
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
 
-
     }
+
+
 
 }

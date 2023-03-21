@@ -1,3 +1,4 @@
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
@@ -12,13 +13,17 @@ public class CosmicEntity {
 
     private Image image;
 
-    public CosmicEntity(double x, double y,double xvel,double yvel, int radius, long mass, Image image) {
-        this.x = CosmicEnvironment.FRAME_WIDTH/2 + x;
-        this.y = CosmicEnvironment.FRAME_HEIGHT/2 + y;
+    public CosmicEntity(double x, double y,double xvel,double yvel, int radius, double mass, Image image) {
+        this.x = x;
+        this.y = y;
         this.radius = radius;
         this.mass = mass;
         this.image = image;
+        this.xvel = xvel;
+        this.yvel = yvel;
     }
+
+
 
     public void setPosition(double x, double y) {
         this.x = x;
@@ -40,18 +45,22 @@ public class CosmicEntity {
 //        g2.fill(shape);
 
         if (image != null) {
-            int imgWidth = radius*2;
-            int imgHeight = radius*2;
-            double imgX = x - radius;
-            double imgY = y - radius;
-            g.drawImage(image, (int)imgX, (int)imgY, imgHeight, imgWidth,  null);
+            int imgWidth = this.radius*2;
+            int imgHeight = this.radius*2;
+            double imgX = this.x;
+            double imgY = this.y;
+
+            g.drawImage(image, (int)imgX/1000000 + CosmicEnvironment.FRAME_WIDTH/2 - this.radius, (int)imgY/1000000 + CosmicEnvironment.FRAME_HEIGHT/2 - this.radius, imgHeight, imgWidth,  null);
+
+
+
         }
     }
     public void move(CosmicEntity sun) {
-        double dt = 300;
+        double dt = 50000;
 
         double dist = Math.sqrt(this.x*this.x + this.y*this.y);
-        double F = CosmicEntityPanelEnv.G * this.getMass() * sun.getMass() / dist*dist;
+        double F = (CosmicEntityPanelEnv.G * this.getMass() * sun.getMass()) / (dist*dist);
         double Fx = -F * this.x / dist; // x-component of gravitational force
         double Fy = -F * this.y / dist; // y-component of gravitational force
         double ax = Fx / this.getMass(); // x-component of acceleration
@@ -61,8 +70,8 @@ public class CosmicEntity {
         this.x += this.xvel * dt; // update x-position
         this.y += this.yvel * dt; // update y-position
 
-        System.out.println("x coord: " + this.x + " | y coord: " + this.y);
-
+//        System.out.println("x coord: " + this.x + " | y coord: " + this.y);
+//        System.out.println(Math.sqrt(xvel*xvel + yvel*yvel));
 
 //        x += dx;
 //        y += dy;
