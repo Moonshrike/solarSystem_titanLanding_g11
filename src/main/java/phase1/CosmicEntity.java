@@ -8,31 +8,36 @@ import java.awt.geom.Ellipse2D;
 public class CosmicEntity extends JComponent { // Any Entity
 
     final static double G = 6.6743 * Math.pow(10, -20);
-    private long mass;
+
+    private Image img = null;
+    private String imgPath;
+    private double mass;
 
     private int radius;
 
-    private long posX;
-    private long posY;
-    private long posZ;
-    private long vel1;
-    private long vel2;
-    private long vel3;
+    private double posX;
+    private double posY;
+    private double posZ;
+    private double vel1;
+    private double vel2;
+    private double vel3;
     private int pos;
     private String urlPathToImage;
-    public CosmicEntity(long m, long x, long y, long z, int r){
-        mass = m;
-        radius = r;
-        posX = CosmicEnvironment.FRAME_WIDTH/2 + x;
-        posY = CosmicEnvironment.FRAME_HEIGHT/2 + y;
-        posZ = z;
+    public CosmicEntity(double m, double x, double y, double z, int r, String imgPath){
+        this.mass = m;
+        this.radius = r;
+        this.posX = CosmicEnvironment.FRAME_WIDTH/2 + x;
+        this.posY = CosmicEnvironment.FRAME_HEIGHT/2 + y;
+        this.posZ = z;
+        this.imgPath = imgPath;
+        
     }
     /**
      *  Gets mass
      *
      * @return  mass
      */
-    public long getMass() { return mass; }
+    public double getMass() { return mass; }
 
     public void setMass(int mass) {
         this.mass = mass;
@@ -44,17 +49,17 @@ public class CosmicEntity extends JComponent { // Any Entity
         this.posZ = posZ;
     }
 
-    public void setVel(long vel1, long vel2, long vel3) {
+    public void setVel(double vel1, double vel2, double vel3) {
         this.vel1 = vel1;
         this.vel2 = vel2;
         this.vel3 = vel3;
     }
 
-    public long getPosX() {
+    public double getPosX() {
         return posX;
     }
 
-    public long getPosY() {
+    public double getPosY() {
         return posY;
     }
 
@@ -64,10 +69,14 @@ public class CosmicEntity extends JComponent { // Any Entity
 
     public void paintComponent (Graphics g){
         Graphics2D g2 = (Graphics2D) g;
-        g2.setStroke(new BasicStroke(4.0f));
-        g2.setColor(Color.green);
+//        g2.setStroke(new BasicStroke(4.0f));
+//        g2.setColor(Color.green);
+        Toolkit t=Toolkit.getDefaultToolkit();
+        if (img == null){
+            img = t.getImage(this.imgPath);
+        }
 
-        PlanetCreator planet = new PlanetCreator(this.posX, this.posY, this.radius, Color.red);
+        PlanetCreator planet = new PlanetCreator(this.posX, this.posY, this.radius, img);
 
         planet.draw(g2);
 //
@@ -78,28 +87,30 @@ public class CosmicEntity extends JComponent { // Any Entity
     }
     static class PlanetCreator {
 
-        public PlanetCreator(long x, long y, int r, Color color) {
-            posX = x;
-            posY = y;
-            radius = r;
+        private Image img = null;
+        private Ellipse2D.Double planet;
 
-            ringColor = color;
+        public PlanetCreator(double x, double y, int r, Image img) {
+            this.img = img;
+            this.planet = new Ellipse2D.Double(x - r, y - r, 2*r, 2*r);
         }
 
         public void draw(Graphics2D g2) {
 
-            g2.setStroke(new BasicStroke(8.0f));
-            g2.setColor(ringColor);
-
-
-            Ellipse2D.Double planet = new Ellipse2D.Double(posX - radius, posY - radius, 2*radius, 2*radius);
-
-            g2.draw(planet);
+            g2.drawImage(this.img, (int)this.planet.x, (int)this.planet.y, (int)this.planet.width, (int)this.planet.height, null);
         }
 
-        private long posX;
+//        public static Graphics2D drawImage(Image img, double x, double y, double w, double h, Graphics2D graphics) {
+//            graphics.drawImage(img, round(x), round(y), round(w), round(h), null);
+//            return graphics;
+//        }
+//        private static int round(double val) {
+//            return (int) Math.round(val);
+//        }
+
+        private double posX;
         private int radius;
-        private long posY;
+        private double posY;
         private Color ringColor;
 
     }
