@@ -1,4 +1,3 @@
-package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 public class EulerSolver {
         public static void main(String[] args) {
