@@ -1,3 +1,5 @@
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
+
 public class dataStoring {
    public static Planet Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99E+30,696340);
    public static Planet Mercury = new Planet(new double[]{7.83E+06,4.49E+07,2.87E+06},new double[] {-5.75E+01, 1.15E+01, 6.22E+00},13.30E+23,2440);

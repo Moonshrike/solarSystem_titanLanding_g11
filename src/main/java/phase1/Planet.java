@@ -1,5 +1,4 @@
-import java.util.HashMap;
-import java.util.Map;
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 public class Planet {
     public static double[] position;

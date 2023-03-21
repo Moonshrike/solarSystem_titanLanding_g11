@@ -1,5 +1,6 @@
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
-    public class EulerSolver {
+public class EulerSolver {
         public static void main(String[] args) {
             // Define time step and total time to simulate
             double timeStep = 24 * 60 * 60; // seconds (1 day)

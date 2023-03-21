@@ -1,3 +1,5 @@
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
+
 import java.util.ArrayList;
 import javax.swing.plaf.metal.MetalCheckBoxIcon;
 
