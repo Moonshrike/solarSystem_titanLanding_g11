@@ -13,6 +13,9 @@ public class dataStoring {
 
    public static Planet[] getAllPlanets() {
       Planet[] planets = {Sun, Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Titan, Neptune, urAnus};
+      for (Planet planet : planets) {
+         System.out.println(getName(planet) + ": " + planet.getRadius());
+     }
       return planets;
    }
 
@@ -43,5 +46,8 @@ public class dataStoring {
       } else {
          return "Unknown planet";
       }
+   }
+   public static void main(String[] args) {
+      System.out.println(getAllPlanets());
    }
 }

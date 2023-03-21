@@ -4,6 +4,7 @@ import javax.swing.plaf.metal.MetalCheckBoxIcon;
 public class DataCollection {
   
   private ArrayList<Planet> planets;
+
   public DataCollection(){
     this.planets=new ArrayList<>();
     Planet Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,696340);
