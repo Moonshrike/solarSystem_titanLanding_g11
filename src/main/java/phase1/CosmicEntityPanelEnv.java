@@ -17,7 +17,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     Planet Sun;
     Planet Mercury;
     Planet Venus;
-    Planet Earth;
+    static Planet Earth;
     Planet Moon;
     Planet Mars;
     Planet Jupiter;
@@ -26,7 +26,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     Planet Neptune;
     Planet urAnus;
     Planet spaceship;
-    ArrayList<Planet> planetsList;
+    static ArrayList<Planet> planetsList;
 
     /////////////////
     Image imgSun ;
