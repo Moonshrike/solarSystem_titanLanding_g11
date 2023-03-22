@@ -7,6 +7,7 @@ import java.util.ArrayList;
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
     final static int FRAME_HEIGHT = 800;
+    public ArrayList<Double[]> positions;
     private EulerSolver solver = new EulerSolver();
 
     //    private CosmicEntity Sun = new CosmicEntity(0, 0, 100, 100, "src/main/resources/phase1/suntest.png");
@@ -50,16 +51,20 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
 
     public void runSimulation() {
-        double[] arr= solver.getPosition(solver.env.Earth,14*24*60*60);
-        //ArrayList<double[]> otherPlanets = new ArrayList<>();
-        for (int i = 0; i < 26; i++) {
-            solver.getPosition(solver.env.Earth,14*24*60*60);
-            for (Planet planets : solver.collection) {
-                    planets.getPosition();
-                    mainFrame();
-                }
-            }    
-        }    
+        
+        for (int index = 0; index < 26; index++) {
+          double[] arr= solver.getPosition(solver.env.Earth,14*24*60*60);
+          double[] merArr = solver.env.Mercury.getPosition();
+          double[] venArr = solver.env.Venus.getPosition();
+          double[] marArr = solver.env.Mars.getPosition();
+          double[] mooArr = solver.env.Moon.getPosition();
+          double[] jupArr = solver.env.Jupiter.getPosition();
+          double[] satArr = solver.env.Saturn.getPosition();
+          double[] titArr = solver.env.Titan.getPosition();
+          double[] nepArr = solver.env.Neptune.getPosition();
+          double[] urAnusArr = solver.env.urAnus.getPosition();
+
+        }
     }
 
 
