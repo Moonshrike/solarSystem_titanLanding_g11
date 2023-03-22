@@ -1,0 +1,92 @@
+
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.*;
+import java.io.File;
+import java.io.IOException;
+
+/**
+ * The class CosmicEntityPanelEnv is created to store celestial objects and manipulate them
+ */
+public class CosmicEntityPanelEnv extends JPanel {
+    final static double G = 6.6743e-20;
+
+
+    Planet Sun;
+    Planet Mercury;
+    Planet Venus;
+    Planet Earth;
+    Planet Moon;
+    Planet Mars;
+    Planet Jupiter;
+    Planet Saturn;
+    Planet Titan;
+    Planet Neptune;
+    Planet urAnus;
+    Planet spaceship;
+
+    /////////////////
+    Image imgSun ;
+    Image imgMercury;
+    Image imgVenus;
+    Image imgEarth;
+    Image imgMoon;
+    Image imgMars;
+    Image imgJupiter;
+    Image imgSaturn;
+    Image imgTitan;
+    Image imgNeptune;
+    Image imgurAnus;
+    Image imgSpaceShip;
+
+    public CosmicEntityPanelEnv() {
+        try {
+             imgSun = ImageIO.read(new File("Images/suntest.png"));
+             imgMercury = ImageIO.read(new File("Images/Mercury.png"));
+             imgVenus = ImageIO.read(new File("Images/Venus.png"));
+             imgEarth = ImageIO.read(new File("Images/earth.png"));
+             imgMoon = ImageIO.read(new File("Images/Moon.png"));
+             imgMars = ImageIO.read(new File("Images/Mars.png"));
+             imgJupiter = ImageIO.read(new File("Images/Jupiter.png"));
+             imgSaturn = ImageIO.read(new File("Images/Saturn.png"));
+             imgTitan = ImageIO.read(new File("Images/Titan.png"));
+             imgNeptune = ImageIO.read(new File("Images/Neptune.png"));
+             imgurAnus = ImageIO.read(new File("Images/Uranus.png"));
+             imgSpaceShip = ImageIO.read(new File("Images/Banana.png"));
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+         Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,50, imgSun);
+         Mercury = new Planet(new double[]{7.83e06,4.49e07,2.87e06},new double[] {-5.75e01, 1.15e01, 6.22e00},3.30E+23,20,imgMercury);
+         Venus = new Planet(new double[]{-2.82e07,1.04e08,3.01e06},new double[] {-3.40e01, -8.97e00, 1.84e00},4.87E+24,10,imgVenus);
+         Earth = new Planet(new double[]{-1.48e08,-2.78e07,3.37e04},new double[] {5.05e00, -2.94e01, 1.71e-03}, 5.97E+24, 10,  imgEarth);
+         Moon = new Planet(new double[]{-1.48e08,-2.75e07,7.02e04},new double[] {4.34e00, -3.00e01, -1.16e-02},7.35E+22,30,imgMoon);
+         Mars = new Planet(new double[]{-1.59e08, 1.89e08, 7.87e06 },new double[] {-1.77e01, -1.35e01, 1.52e-01},6.42E+23,60,imgMars);
+         Jupiter = new Planet(new double[]{6.93e08, 2.59e08, -1.66e07 },new double[] {-4.71e00, 1.29e01, 5.22e-02},1.90E+27,70,imgJupiter);
+         Saturn = new Planet(new double[]{1.25e09, -7.60e08, -3.67e07 },new double[] {4.47e00, 8.24e00, -3.21e-01},5.68E+26,10, imgSaturn);
+         Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,25,imgTitan);
+         Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02E+26,35,imgNeptune);
+         urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68E+25,56,imgurAnus);
+         spaceship= new Planet(new double[]{-1.48E+08,-2.78E+07,3.37E+04 },new double[] {34.64,34.64,34.64},8.68e25,56,imgurAnus);
+    }
+
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        this.setBackground(Color.black);
+        Sun.draw(g);
+        Earth.draw(g);
+        Venus.draw(g);
+        Moon.draw(g);
+    }
+
+    public void updateEntityPosition() {
+
+        Earth.move(Sun);
+        Moon.move(Earth);
+        Venus.move(Sun);
+
+    }
+
+}
