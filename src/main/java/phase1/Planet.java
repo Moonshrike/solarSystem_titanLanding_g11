@@ -1,23 +1,28 @@
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
+
+import java.awt.*;
+import java.awt.geom.Ellipse2D;
 
 public class Planet {
     private double[] position;
     private double[] velocity;
     private double mass;
     private double radius;
+    private Image image;
 
-
-    public Planet(double[] position, double[] velocity, double mass, double radius ) {
+    public Planet(double[] position, double[] velocity, double mass, double radius, Image image) {
         this.position = position;
         this.velocity = velocity;
         this.mass = mass;
         this.radius = radius;
+        this.image = image;
     }
 
     public double[] getPosition() {
         return position;
     }
 
-    public double[] getVelocity(){
+    public double[] getVelocity() {
         return velocity;
     }
 
@@ -28,6 +33,7 @@ public class Planet {
     public double getRadius() {
         return radius;
     }
+
     public void setPosition(double[] position) {
         this.position = position;
     }
@@ -36,17 +42,33 @@ public class Planet {
         this.velocity = velocity;
     }
 
-   /*  public static void main(String[] args) {
-        Planet Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,696340);
-        Planet Mercury = new Planet(new double[]{7.83e06,4.49e07,2.87e06},new double[] {-5.75e01, 1.15e01, 6.22e00},13.30e23,2440);
-        Planet Venus = new Planet(new double[]{-2.82e07,1.04e08,3.01e06},new double[] {-3.40e01, -8.97e00, 1.84e00},4.87e24,6052);
-        Planet Earth = new Planet(new double[]{-1.48e08,-2.78e07,3.37e04},new double[] {5.05e00, -2.94e01, 1.71e-03},5.97e24,6371);
-        Planet Moon = new Planet(new double[]{-1.48e08,-2.75e07,7.02e04},new double[] {4.34e00, -3.00e01, -1.16e-02},7.35e22,1737);
-        Planet Mars = new Planet(new double[]{-1.59e08, 1.89e08, 7.87e06 },new double[] {-1.77e01, -1.35e01, 1.52e-01},6.42e23,3390);
-        Planet Jupiter = new Planet(new double[]{6.93e08, 2.59e08, -1.66e07 },new double[] {-4.71e00, 1.29e01, 5.22e-02},1.90e27,69911);
-        Planet Saturn = new Planet(new double[]{1.25e09, -7.60e08, -3.67e07 },new double[] {4.47e00, 8.24e00, -3.21e-01},5.68e26,58232);
-        Planet Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35e23,2575);
-        Planet Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02e26,24622);
-        Planet urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68e25,25362);
-    }*/
+    public void draw(Graphics g) {
+        Graphics2D g2 = (Graphics2D) g;
+        Shape shape = new Ellipse2D.Double(position[0], position[1], radius * 2, radius * 2);
+
+        if (image != null) {
+            int imgWidth = (int) (this.radius * 2);
+            int imgHeight = (int) (this.radius * 2);
+            double imgX = this.position[0];
+            double imgY = this.position[1];
+
+            g.drawImage(image, (int) ((int) imgX / 1000000 + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) ((int) imgY / 1000000 + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
+        }
+    }
+
+    public void move(Planet sun) {
+        double dt = 50000;
+
+        double dist = Math.sqrt(Math.pow(position[0] - sun.getPosition()[0], 2) + Math.pow(position[1] - sun.getPosition()[1], 2));
+        double F = (CosmicEntityPanelEnv.G * this.getMass() * sun.getMass()) / (dist * dist);
+        double Fx = -F * (position[0] - sun.getPosition()[0]) / dist; // x-component of gravitational force
+        double Fy = -F * (position[1] - sun.getPosition()[1]) / dist;
+        double ax = Fx / this.getMass(); // x-component of acceleration
+        double ay = Fy / this.getMass(); // y-component of acceleration
+        this.velocity[0] += ax * dt; // update x-velocity
+        this.velocity[1] += ay * dt; // update y-velocity
+        this.position[0] += this.velocity[0] * dt; // update x-position
+        this.position[1] += this.velocity[1] * dt; // update y-position
+
+    }
 }
