@@ -71,7 +71,7 @@ public class CosmicEntityPanelEnv extends JPanel {
          Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,25,"Titan",imgTitan);
          Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02E+26,35,"Neptune",imgNeptune);
          urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68E+25,56,"Uranus",imgurAnus);
-         spaceship= new Planet(new double[]{-1.48E+08,-2.78E+07,3.37E+04 },new double[] {34.64,34.64,34.64},8.68e25,56,"Spaceship",imgurAnus);
+         spaceship= new Planet(new double[]{-1.48E+08,-2.78E+07,3.37E+04 },new double[] {34.64,34.64,34.64},8.68e25,56,"Spaceship",imgSpaceShip);
          
          planetsList=new ArrayList<>();
          planetsList.add(Sun);
