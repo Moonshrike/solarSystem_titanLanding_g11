@@ -33,7 +33,7 @@ public class EulerSolverHelper {
         return accelerationVector;//we obtain a 3d vector 
     }
     public static void main(String[] args) {
-        EulerSolverHelper helper=new EulerSolverHelper();
+        EulerSolverHelper helper = new EulerSolverHelper();
         Planet Mercury = new Planet(new double[]{7.83E+06,4.49E+07,2.87E+06},new double[] {-5.75E+01, 1.15E+01, 6.22E+00},13.30E+23,2440);
         double[] array=helper.getGravitationalForce(Mercury);
         for (int i = 0; i < array.length; i++) {

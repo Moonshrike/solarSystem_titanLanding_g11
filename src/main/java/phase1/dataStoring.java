@@ -12,6 +12,7 @@ public class dataStoring {
    public static Planet Titan = new Planet(new double[]{1.25E+09, -7.61E+08, -3.63E+07},new double[] {9.00E+00, 1.11E+01, -2.25E+00},1.35E+23,2575);
    public static Planet Neptune = new Planet(new double[]{4.45E+09, -3.98E+08, -9.45E+07},new double[] {4.48E-01, 5.45E+00, -1.23E-01},1.02E+26,24622);
    public static Planet urAnus = new Planet(new double[]{1.96E+09, 2.19E+09, -1.72E+07 },new double[] {-5.13E+00, 4.22E+00, 8.21E-02},8.68E+25,25362);
+   public static Planet missile = new Planet(new double[]{-1.48E+08,-2.78E+07,3.37E+04},new double[] {5.05E+00, -2.94E+01, 1.71E-03},50000, 0);
 
    public static Planet[] getAllPlanets() {
       Planet[] planets = {Sun, Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Titan, Neptune, urAnus};
