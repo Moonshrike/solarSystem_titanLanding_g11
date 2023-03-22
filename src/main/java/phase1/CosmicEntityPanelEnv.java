@@ -1,4 +1,4 @@
-//package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -18,13 +18,13 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public CosmicEntityPanelEnv() {
         try {
-            imgSun = ImageIO.read(new File("/Users/mariamasternak/Documents/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
-            imgEarth = ImageIO.read(new File("/Users/mariamasternak/Documents/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
+            imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
+            imgEarth = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
-        sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,50, imgSun);
-        earth = new Planet(new double[]{-1.48e08,-2.78e07,3.37e04},new double[] {5.05e00, -2.94e01, 1.71e-03}, 5.05e+00, 10,  imgEarth);
+        sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,700000, imgSun);
+        earth = new Planet(new double[]{-1.48e08,-2.78e07,3.37e04},new double[] {5.05e00, -2.94e01, 1.71e-03}, 5.97e24, 6400,  imgEarth);
     }
 
     public void paintComponent(Graphics g) {
