@@ -50,10 +50,10 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
 
     public void runSimulation() {
-        double[] arr= solver.getCurrentPosition(solver.env.Earth,14*24*60*60);
+        double[] arr= solver.getPosition(solver.env.Earth,14*24*60*60);
         //ArrayList<double[]> otherPlanets = new ArrayList<>();
         for (int i = 0; i < 26; i++) {
-            solver.getCurrentPosition(solver.env.Earth,14*24*60*60);
+            solver.getPosition(solver.env.Earth,14*24*60*60);
             for (Planet planets : solver.collection) {
                     planets.getPosition();
                     mainFrame();
