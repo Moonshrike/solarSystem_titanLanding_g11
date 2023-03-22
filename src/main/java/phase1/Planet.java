@@ -1,4 +1,3 @@
-package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
@@ -9,12 +8,14 @@ public class Planet {
     private double mass;
     private double radius;
     private Image image;
+    private String name;
 
-    public Planet(double[] position, double[] velocity, double mass, double radius, Image image) {
+    public Planet(double[] position, double[] velocity, double mass, double radius,String name,Image image) {
         this.position = position;
         this.velocity = velocity;
         this.mass = mass;
         this.radius = radius;
+        this.name=name;
         this.image = image;
     }
 
@@ -32,6 +33,9 @@ public class Planet {
 
     public double getRadius() {
         return radius;
+    }
+    public String getName(){
+        return name;
     }
 
     public void setPosition(double[] position) {
