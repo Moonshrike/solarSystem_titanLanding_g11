@@ -2,6 +2,7 @@
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Collection;
 
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
@@ -50,11 +51,20 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
     public void runSimulation() {
 
-        String planet233 = "Earth";
-      double[] arr= solver.getPosition(solver.env.planet233,14*24*60*60);
-        for (int i = 0; i < arr.length-1; i++) {
-            System.out.println(arr[i]);
-        }
+      for (int index = 0; index < 26; index++) {
+        double[] arr= solver.getPosition(solver.env.Earth,14*24*60*60);
+      double[] merArr = solver.env.Mercury.getPosition();
+      double[] venArr = solver.env.Venus.getPosition();
+      double[] marArr = solver.env.Mars.getPosition();
+      double[] mooArr = solver.env.Moon.getPosition();
+      double[] jupArr = solver.env.Jupiter.getPosition();
+      double[] satArr = solver.env.Saturn.getPosition();
+      double[] titArr = solver.env.Titan.getPosition();
+      double[] nepArr = solver.env.Neptune.getPosition();
+      double[] urAnusArr = solver.env.urAnus.getPosition();
+        
+      }
+      
 
     }
 
