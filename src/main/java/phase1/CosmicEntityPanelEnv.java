@@ -11,8 +11,8 @@ import java.io.IOException;
  */
 public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
-    CosmicEntity sun;
-    CosmicEntity earth;
+    Planet sun;
+    Planet earth;
     Image imgSun;
     Image imgEarth;
 
@@ -23,8 +23,8 @@ public class CosmicEntityPanelEnv extends JPanel {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        sun = new CosmicEntity(0, 0, 0, 0,50,1.99e+30, imgSun);
-        earth = new CosmicEntity(-1.48e+08, -2.78e+07, 5.05e+00, -2.94e+01, 10, 5.97e+24, imgEarth);
+        sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,50, imgSun);
+        earth = new Planet(new double[]{-1.48e08,-2.78e07,3.37e04},new double[] {5.05e00, -2.94e01, 1.71e-03}, 5.05e+00, 10,  imgEarth);
     }
 
     public void paintComponent(Graphics g) {
