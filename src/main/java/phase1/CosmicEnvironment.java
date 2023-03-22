@@ -1,4 +1,4 @@
-//package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;//package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.swing.*;
 import java.awt.*;
@@ -6,7 +6,7 @@ import java.awt.*;
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
     final static int FRAME_HEIGHT = 800;
-//    private CosmicEntity Sun = new CosmicEntity(0, 0, 100, 100, "src/main/resources/phase1/suntest.png");
+//    private Planet Sun = new CosmicEntity(0, 0, 100, 100, "src/main/resources/phase1/suntest.png");
     public static void main(String[] args) {
 
         CosmicEnvironment game = new CosmicEnvironment();
