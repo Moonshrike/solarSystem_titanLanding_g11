@@ -36,7 +36,7 @@ public class Planet {
         this.velocity = velocity;
     }
 
-    public static void main(String[] args) {
+   /*  public static void main(String[] args) {
         Planet Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,696340);
         Planet Mercury = new Planet(new double[]{7.83e06,4.49e07,2.87e06},new double[] {-5.75e01, 1.15e01, 6.22e00},13.30e23,2440);
         Planet Venus = new Planet(new double[]{-2.82e07,1.04e08,3.01e06},new double[] {-3.40e01, -8.97e00, 1.84e00},4.87e24,6052);
@@ -48,5 +48,5 @@ public class Planet {
         Planet Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35e23,2575);
         Planet Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02e26,24622);
         Planet urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68e25,25362);
-    }
+    }*/
 }

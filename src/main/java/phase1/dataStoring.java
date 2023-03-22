@@ -1,4 +1,3 @@
-package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 public class dataStoring {
    public static Planet Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99E+30,696340);
@@ -46,7 +45,9 @@ public class dataStoring {
          return "Neptune";
       } else if (planet == urAnus) {
          return "Uranus";
-      } else {
+      }
+         
+      else {
          return "Unknown planet";
       }
    }
