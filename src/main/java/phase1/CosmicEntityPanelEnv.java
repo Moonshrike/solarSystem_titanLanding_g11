@@ -1,4 +1,4 @@
-package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
+//package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -18,8 +18,8 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public CosmicEntityPanelEnv() {
         try {
-            imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
-            imgEarth = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
+            imgSun = ImageIO.read(new File("/Users/mariamasternak/Documents/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
+            imgEarth = ImageIO.read(new File("/Users/mariamasternak/Documents/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
