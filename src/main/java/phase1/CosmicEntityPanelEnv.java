@@ -65,11 +65,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
-        double[] missilePos = new double[]{(-1.48E+08) + Math.sqrt(6370),(-2.78E+07) + Math.sqrt(6370),3.37E+04 };
-        double[] missileVel = new double[]{ 0, 0, 0 };
-
-        Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,50,"Sun",imgSun);
+         Sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,50,"Sun",imgSun);
          Mercury = new Planet(new double[]{7.83e06,4.49e07,2.87e06},new double[] {-5.75e01, 1.15e01, 6.22e00},3.30E+23,10,"Mercury",imgMercury);
          Venus = new Planet(new double[]{-2.82e07,1.04e08,3.01e06},new double[] {-3.40e01, -8.97e00, 1.84e00},4.87E+24,10,"Venus",imgVenus);
          Earth = new Planet(new double[]{-1.48e08,-2.78e07,3.37e04},new double[] {5.05e00, -2.94e01, 1.71e-03}, 5.97E+24, 10,"Earth",imgEarth);
@@ -80,7 +76,7 @@ public class CosmicEntityPanelEnv extends JPanel {
          Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,30,"Titan",imgTitan);
          Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02E+26,20,"Neptune",imgNeptune);
          urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68E+25,20,"Uranus",imgurAnus);
-         spaceship= new Planet(missilePos, missileVel,50000,10,"Spaceship",imgSpaceShip);
+         spaceship= new Planet(new double[]{-1.48E+08,-2.78E+07,3.37E+04 },new double[] {0,34.64,0},50000,10,"Spaceship",imgSpaceShip);
          
          planetsList=new ArrayList<>();
          planetsList.add(Sun);
