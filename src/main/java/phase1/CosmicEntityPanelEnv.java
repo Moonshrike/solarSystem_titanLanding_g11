@@ -14,16 +14,16 @@ public class CosmicEntityPanelEnv extends JPanel {
 
 
      Planet Sun;
-    static Planet Mercury;
-    static Planet Venus;
-    static Planet Earth;
-    static Planet Moon;
-    static Planet Mars;
-    static Planet Jupiter;
-    static Planet Saturn;
-    static Planet Titan;
-    static Planet Neptune;
-    static Planet urAnus;
+     Planet Mercury;
+     Planet Venus;
+     Planet Earth;
+     Planet Moon;
+     Planet Mars;
+     Planet Jupiter;
+     Planet Saturn;
+     Planet Titan;
+     Planet Neptune;
+     Planet urAnus;
     Planet spaceship;
     static ArrayList<Planet> planetsList;
 
@@ -59,6 +59,7 @@ public class CosmicEntityPanelEnv extends JPanel {
              imgNeptune = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Neptune.png"));
              imgurAnus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Uranus.png"));
              imgSpaceShip = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Banana.png"));
+
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -175,15 +176,23 @@ public class CosmicEntityPanelEnv extends JPanel {
         Earth.draw(g);
         Venus.draw(g);
         Moon.draw(g);
+        Neptune.draw(g);
+        Mars.draw(g);
+        urAnus.draw(g);
+        Jupiter.draw(g);
+        Titan.draw(g);
+        Saturn.draw(g);
+        spaceship.draw(g);
+        Mercury.draw(g);
     }
 
     public void updateEntityPosition(){
-        for (int i = 0; i < 26; i++) {
+       
              for (Planet planets: planetsList) {
             double[] positionArr=getPositionVector(planets, 14*24*60*60);
-            planets.getPosition()[0]=positionArr[0];
-            planets.getPosition()[1]=positionArr[1];
+            planets.getPosition()[0]=positionArr[0]/1.01;
+            planets.getPosition()[1]=positionArr[1]/1.01;
             }
-        }
+        
     }
 }
