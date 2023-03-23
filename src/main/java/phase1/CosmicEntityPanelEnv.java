@@ -142,18 +142,20 @@ public class CosmicEntityPanelEnv extends JPanel {
 
         for (int i = 0; i < nrSteps; i++) {   // in this loop the velocity and position of the planet is calculated for each time step
             // Calculate new positions for each planet
-
+            ArrayList<Planet> newPos = planetsList;
             for (int j = 0; j < planetsList.size(); j++) {
 
                 Planet planets = planetsList.get(j);
-                double[] acceleration = getAccelerationVector(planets); //we need the acceleration here
+                Planet planetscopy = newPos.get(j);
+
+                double[] acceleration = getAccelerationVector(planetscopy); //we need the acceleration here
 
                 // Calculate the new velocity
                 double[] newVelocity = new double[3];
                 for (int k = 0; k < 3; k++) {
                     newVelocity[k] = planets.getVelocity()[k] + acceleration[k] * timeStep;
                 }
-                planets.setVelocity(newVelocity);
+                planetscopy.setVelocity(newVelocity);
 
                 // Calculate the new position
                 double[] newPosition = new double[3];
@@ -161,12 +163,17 @@ public class CosmicEntityPanelEnv extends JPanel {
                     newPosition[g] = planets.getPosition()[g] + planets.getVelocity()[g] * timeStep;
                 }
 
-                planets.setPosition(newPosition);
+
+                planetscopy.setPosition(newPosition);
+
+                planetsList = newPos;
 //                planets.move(newVelocity[0], newVelocity[1], timeStep);
 
                 // Print new position for planets
-                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0], newPosition[1], newPosition[2]);
+                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planetscopy.getName(), newPosition[0], newPosition[1], newPosition[2]);
             }
+
+
         }
     }
 
