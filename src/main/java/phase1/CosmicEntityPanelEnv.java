@@ -17,7 +17,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     Planet Sun;
     Planet Mercury;
     Planet Venus;
-    Planet Earth;
+    static Planet Earth;
     Planet Moon;
     Planet Mars;
     Planet Jupiter;
@@ -26,7 +26,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     Planet Neptune;
     Planet urAnus;
     Planet spaceship;
-    ArrayList<Planet> planetsList;
+    static ArrayList<Planet> planetsList;
 
     /////////////////
     Image imgSun ;
@@ -75,7 +75,7 @@ public class CosmicEntityPanelEnv extends JPanel {
          Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,25,"Titan",imgTitan);
          Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02E+26,35,"Neptune",imgNeptune);
          urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68E+25,56,"Uranus",imgurAnus);
-         spaceship= new Planet(new double[]{-1.48E+08,-2.78E+07,3.37E+04 },new double[] {34.64,34.64,34.64},8.68e25,56,"Spaceship",imgurAnus);
+         spaceship= new Planet(new double[]{-1.48E+08,-2.78E+07,3.37E+04 },new double[] {34.64,34.64,34.64},8.68e25,56,"Spaceship",imgSpaceShip);
          
          planetsList=new ArrayList<>();
          planetsList.add(Sun);
@@ -91,6 +91,70 @@ public class CosmicEntityPanelEnv extends JPanel {
          planetsList.add(urAnus);
          planetsList.add(spaceship);
     }
+
+    public double[] getGravitationalForce(Planet planet){
+        double[] gravitionVector=new double[3];
+        final double G=6.6743 * Math.pow(10, -20);
+        for (int i = 0; i < 3; i++) {
+            for (Planet otherPlanets : planetsList){
+                if(otherPlanets.getPosition()[i]-planet.getPosition()[i]!=0 && (int)otherPlanets.getMass()!=50000 && !planet.getName().equals("Sun")){
+                    gravitionVector[i]+=(G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(Math.pow(planet.getPosition()[i]-otherPlanets.getPosition()[i],2)),3));
+                }
+            }
+        }
+        for (int i = 0; i < gravitionVector.length; i++) {
+            gravitionVector[i]=-gravitionVector[i];
+        }
+        return gravitionVector;//we obtain a 3d vector
+    }
+
+    public double[] getAccelerationVector(Planet planet){
+        double[] array=getGravitationalForce(planet);
+        double mass=planet.getMass();
+        double[] accelerationVector=new double[3];
+        for(int i=0;i<array.length;i++){
+            accelerationVector[i]=array[i]/mass;
+        }
+        return accelerationVector;//we obtain a 3d vector
+    }
+    public void eulerMethod(int nrSteps, double timeStep) {
+
+        for (int i = 0; i < nrSteps; i++) {   // in this loop the velocity and position of the planet is calculated for each time step
+            // Calculate new positions for each planet
+            for (int j = 0; j < planetsList.size(); j++) {
+                Planet planet = planetsList.get(j);
+                double[] acceleration =getAccelerationVector(planet); //we need the acceleration here
+
+                // Calculate the new velocity
+                double[] newVelocity = new double[3];
+                for (int k = 0; k < 3; k++) {
+                    newVelocity[k] = planet.getVelocity()[k] + acceleration[k] * timeStep;
+                }
+                planet.setVelocity(newVelocity);
+
+                // Calculate the new position
+                double[] newPosition = new double[3];
+                for (int g = 0; g < 3; g++) {
+                    newPosition[g] = planet.getPosition()[g] + planet.getVelocity()[g] * timeStep;
+                }
+                planet.setPosition(newPosition);
+
+                // Print new position for planets
+                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planet.getName(), newPosition[0] , newPosition[1], newPosition[2]);
+            }
+        }
+    }
+    public double[] getPosition(Planet planet,double timeStep){
+        double[] arr=new double[3];
+        for (Planet planets : planetsList) {
+            if(planet.getName().equals(planets.getName())){
+                eulerMethod(1, timeStep);
+                arr=planets.getPosition();
+            }
+        }
+        return arr;
+    }
+
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);

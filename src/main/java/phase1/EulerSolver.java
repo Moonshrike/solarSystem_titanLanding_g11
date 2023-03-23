@@ -53,7 +53,7 @@ public class EulerSolver {
                 planet.setPosition(newPosition);
 
                 // Print new position for planets
-               System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planet.getName(), newPosition[0] , newPosition[1], newPosition[2]);
+               // System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planet.getName(), newPosition[0] , newPosition[1], newPosition[2]);
             }
         }
     }

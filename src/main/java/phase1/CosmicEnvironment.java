@@ -1,15 +1,21 @@
 
+
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
     final static int FRAME_HEIGHT = 800;
-//    private Planet Sun = new CosmicEntity(0, 0, 100, 100, "src/main/resources/phase1/suntest.png");
+    public ArrayList<Double[]> positions;
+    private EulerSolver solver = new EulerSolver();
+
+    //    private CosmicEntity Sun = new CosmicEntity(0, 0, 100, 100, "src/main/resources/phase1/suntest.png");
     public static void main(String[] args) {
 
         CosmicEnvironment game = new CosmicEnvironment();
         game.mainFrame();
+        game.runSimulation();
 
     }
 
@@ -18,7 +24,6 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         this.setBackground(Color.black);
 
     }
-
 
     public void mainFrame(){
         JFrame frame = new JFrame("Entity Example");
@@ -29,19 +34,37 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         frame.add(panel);
         frame.setVisible(true);
 
-        while (true) {
-            panel.repaint(); // Redraw the panel
+      while (true) {
+           panel.repaint(); // Redraw the panel
 
             // Move the entity
-            panel.updateEntityPosition();
+           panel.updateEntityPosition();
 
-            try {
-                Thread.sleep(10); // Pause for 50 milliseconds
+           try {
+               Thread.sleep(10); // Pause for 50 milliseconds
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
 
+    }
+
+
+    public void runSimulation() {
+        
+        for (int index = 0; index < 26; index++) {
+          double[] arr= solver.getPosition(solver.env.Earth,14*24*60*60);
+          double[] merArr = solver.env.Mercury.getPosition();
+          double[] venArr = solver.env.Venus.getPosition();
+          double[] marArr = solver.env.Mars.getPosition();
+          double[] mooArr = solver.env.Moon.getPosition();
+          double[] jupArr = solver.env.Jupiter.getPosition();
+          double[] satArr = solver.env.Saturn.getPosition();
+          double[] titArr = solver.env.Titan.getPosition();
+          double[] nepArr = solver.env.Neptune.getPosition();
+          double[] urAnusArr = solver.env.urAnus.getPosition();
+
+        }
     }
 
 
