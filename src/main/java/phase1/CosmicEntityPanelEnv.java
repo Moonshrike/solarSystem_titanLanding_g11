@@ -13,7 +13,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
 
 
-     Planet Sun;
+    static Planet Sun;
     static Planet Mercury;
     static Planet Venus;
     static Planet Earth;
@@ -24,7 +24,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     static Planet Titan;
     static Planet Neptune;
     static Planet urAnus;
-    Planet spaceship;
+    static Planet spaceship;
     static ArrayList<Planet> planetsList;
 
     /////////////////
@@ -175,15 +175,22 @@ public class CosmicEntityPanelEnv extends JPanel {
         Earth.draw(g);
         Venus.draw(g);
         Moon.draw(g);
+        Mars.draw(g);
+        Mercury.draw(g);
+        Jupiter.draw(g);
+        urAnus.draw(g);
+        Titan.draw(g);
+        Saturn.draw(g);
+        Neptune.draw(g);
+        spaceship.draw(g);     
     }
 
     public void updateEntityPosition(){
-        for (int i = 0; i < 26; i++) {
-             for (Planet planets: planetsList) {
+            for (Planet planets: planetsList) {
             double[] positionArr=getPositionVector(planets, 14*24*60*60);
             planets.getPosition()[0]=positionArr[0];
             planets.getPosition()[1]=positionArr[1];
             }
-        }
+        
     }
 }
