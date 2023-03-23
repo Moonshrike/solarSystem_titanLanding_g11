@@ -169,7 +169,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         }
     }
 
-    public double[] getCurrentPosition(Planet planet,double timeStep){
+    public double[] getCurrentPosition(Planet planet,double timeStep){ //small change
         double[] arr=new double[3];
         eulerMethod(1, timeStep);
         arr=planet.getPosition();
