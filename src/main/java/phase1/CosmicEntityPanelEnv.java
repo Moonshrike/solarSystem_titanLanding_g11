@@ -1,4 +1,3 @@
-package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -14,17 +13,17 @@ public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
 
 
-    Planet Sun;
-    Planet Mercury;
-    Planet Venus;
-    Planet Earth;
-    Planet Moon;
-    Planet Mars;
-    Planet Jupiter;
-    Planet Saturn;
-    Planet Titan;
-    Planet Neptune;
-    Planet urAnus;
+     Planet Sun;
+    static Planet Mercury;
+    static Planet Venus;
+    static Planet Earth;
+    static Planet Moon;
+    static Planet Mars;
+    static Planet Jupiter;
+    static Planet Saturn;
+    static Planet Titan;
+    static Planet Neptune;
+    static Planet urAnus;
     Planet spaceship;
     static ArrayList<Planet> planetsList;
 
@@ -42,10 +41,10 @@ public class CosmicEntityPanelEnv extends JPanel {
     Image imgurAnus;
     Image imgSpaceShip;
 
-    EulerSolver pos;
+    //EulerSolver pos;
 
     public CosmicEntityPanelEnv() {
-        this.pos = new EulerSolver();
+        //this.pos = new EulerSolver();
 
         try {
              imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
@@ -180,24 +179,11 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition(){
         for (int i = 0; i < 26; i++) {
-        Sun.move(Sun);
-        Mercury.move(Mercury);
-        Venus.move(Venus);
-        Earth.move(Earth);
-        Moon.move(Moon);
-        Mars.move(Mars);
-        Jupiter.move(Jupiter);
-        Saturn.move(Saturn);
-        Titan.move(Titan);
-        Neptune.move(Neptune);
-        urAnus.move(urAnus);
-        spaceship.move(spaceship);
-        for (Planet planet : planetsList) {
-            double[] arr= getPositionVector(planet,14*24*60*60);
-            for (int index = 0; index < 3; index++) {
-                planet.getPosition()[index] = arr[index];     
-            }          
-        }    
+             for (Planet planets: planetsList) {
+            double[] positionArr=getPositionVector(planets, 14*24*60*60);
+            planets.getPosition()[0]=positionArr[0];
+            planets.getPosition()[1]=positionArr[1];
+            }
         }
     }
 }

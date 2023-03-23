@@ -2,19 +2,18 @@
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
     final static int FRAME_HEIGHT = 800;
-    private EulerSolver solver = new EulerSolver();
+   // private EulerSolver solver = new EulerSolver();
 
     //    private CosmicEntity Sun = new CosmicEntity(0, 0, 100, 100, "src/main/resources/phase1/suntest.png");
     public static void main(String[] args) {
 
         CosmicEnvironment game = new CosmicEnvironment();
         game.mainFrame();
-        game.runSimulation();
+        //game.runSimulation();
 
     }
 
