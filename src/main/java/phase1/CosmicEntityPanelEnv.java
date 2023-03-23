@@ -189,8 +189,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition(){
             for (Planet planets: planetsList) {
             double[] positionArr=getPositionVector(planets, 14*24*60*60);
-            planets.getPosition()[0]=positionArr[0]/1.01;
-            planets.getPosition()[1]=positionArr[1]/1.01;
+            planets.getPosition()[0]=positionArr[0]/1.1;
+            planets.getPosition()[1]=positionArr[1]/1.1;
             }
         
     }
