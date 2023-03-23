@@ -1,4 +1,4 @@
-
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -42,20 +42,24 @@ public class CosmicEntityPanelEnv extends JPanel {
     Image imgurAnus;
     Image imgSpaceShip;
 
+    EulerSolver pos;
+
     public CosmicEntityPanelEnv() {
+        this.pos = new EulerSolver();
+
         try {
-             imgSun = ImageIO.read(new File("main\\resources\\phase1\\suntest.png"));
-             imgMercury = ImageIO.read(new File("main\\resources\\phase1\\Mercury.png"));
-             imgVenus = ImageIO.read(new File("main\\resources\\phase1\\Venus.png"));
-             imgEarth = ImageIO.read(new File("main\\resources\\phase1\\earth.png"));
-             imgMoon = ImageIO.read(new File("main\\resources\\phase1\\Moon.png"));
-             imgMars = ImageIO.read(new File("main\\resources\\phase1\\Mars.png"));
-             imgJupiter = ImageIO.read(new File("main\\resources\\phase1\\Jupiter.png"));
-             imgSaturn = ImageIO.read(new File("main\\resources\\phase1\\Saturn.png"));
-             imgTitan = ImageIO.read(new File("main\\resources\\phase1\\Titan.png"));
-             imgNeptune = ImageIO.read(new File("main\\resources\\phase1\\Neptune.png"));
-             imgurAnus = ImageIO.read(new File("main\\resources\\phase1\\Uranus.png"));
-             imgSpaceShip = ImageIO.read(new File("main\\resources\\phase1\\Banana.png"));
+             imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
+             imgMercury = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
+             imgVenus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Venus.png"));
+             imgEarth = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
+             imgMoon = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Moon.png"));
+             imgMars = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/mars.png"));
+             imgJupiter = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Jupiter.png"));
+             imgSaturn = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Saturn.png"));
+             imgTitan = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Titan.png"));
+             imgNeptune = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Neptune.png"));
+             imgurAnus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Uranus.png"));
+             imgSpaceShip = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Banana.png"));
 
         } catch (IOException e) {
             e.printStackTrace();
