@@ -45,7 +45,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     Image backgroundImage;
 
     //EulerSolver pos;
-
+    
     public double closestDistance = 1605599076;  //initial distance between Titan and the spaceship
 
     public CosmicEntityPanelEnv() {
