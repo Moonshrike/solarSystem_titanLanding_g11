@@ -8,7 +8,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     final static int FRAME_HEIGHT = 800;
    // private EulerSolver solver = new EulerSolver();
 
-    //    private CosmicEntity Sun = new CosmicEntity(0, 0, 100, 100, "src/main/resources/phase1/suntest.png");
+    //    private CosmicEntity Sun = new CosmicEntity(0, 0, 100, 100, "src/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1.png");
     public static void main(String[] args) {
 
         CosmicEnvironment game = new CosmicEnvironment();
@@ -32,18 +32,18 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         frame.add(panel);
         frame.setVisible(true);
 
-      for (int index = 0; index < 26; index++) {
+        for (int index = 0; index < 2000000006; index++) {
 
-          panel.repaint(); // Redraw the panel
+            panel.repaint(); // Redraw the panel
 
          // Move the entity
-          panel.updateEntityPosition();
+            panel.updateEntityPosition();
 
-          try {
-              Thread.sleep(260); // Pause for 50 milliseconds
-          } catch (InterruptedException e) {
-              e.printStackTrace();
-          }
+            try {
+                Thread.sleep(1); // Pause for 50 milliseconds
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
       }
 
 

@@ -1,3 +1,4 @@
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -132,7 +133,7 @@ public class EulerSolver {
             //this.pos = new EulerSolver();
 
             try {
-                 imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
+                 imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1.png"));
                  imgMercury = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mercury.png"));
                  imgVenus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Venus.png"));
                  imgEarth = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
