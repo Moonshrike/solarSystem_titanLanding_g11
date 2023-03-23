@@ -57,16 +57,16 @@ public class EulerSolver {
             }
         }
     }
-    public double[] getPosition(Planet planet,double timeStep){
-        double[] arr=new double[3];
-        for (Planet planets : collection) {
-            if(planet.getName().equals(planets.getName())){
-                eulerMethod(1, timeStep);
-                arr=planets.getPosition();
-            }
-        }
-        return arr;
-    }
+    // public double[] getPosition(Planet planet,double timeStep){
+    //     double[] arr=new double[3];
+    //     for (Planet planets : collection) {
+    //         if(planet.getName().equals(planets.getName())){
+    //             eulerMethod(1, timeStep);
+    //             arr=planets.getPosition();
+    //         }
+    //     }
+    //     return arr;
+    // }
 
     public static void main(String[] args) {
         EulerSolver helper=new EulerSolver();

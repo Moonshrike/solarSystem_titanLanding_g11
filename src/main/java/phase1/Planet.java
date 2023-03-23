@@ -9,6 +9,7 @@ public class Planet {
     private double radius;
     private Image image;
     private String name;
+    private CosmicEntityPanelEnv env=new CosmicEntityPanelEnv();
 
     public Planet(double[] position, double[] velocity, double mass, double radius,String name,Image image) {
         this.position = position;
@@ -60,19 +61,22 @@ public class Planet {
         }
     }
 
-    public void move(Planet sun) {
-        double dt = 50000;
-
-        double dist = Math.sqrt(Math.pow(position[0] - sun.getPosition()[0], 2) + Math.pow(position[1] - sun.getPosition()[1], 2));
-        double F = (CosmicEntityPanelEnv.G * this.getMass() * sun.getMass()) / (dist * dist);
-        double Fx = -F * (position[0] - sun.getPosition()[0]) / dist; // x-component of gravitational force
-        double Fy = -F * (position[1] - sun.getPosition()[1]) / dist;
-        double ax = Fx / this.getMass(); // x-component of acceleration
-        double ay = Fy / this.getMass(); // y-component of acceleration
-        this.velocity[0] += ax * dt; // update x-velocity
-        this.velocity[1] += ay * dt; // update y-velocity
-        this.position[0] += this.velocity[0] * dt; // update x-position
-        this.position[1] += this.velocity[1] * dt; // update y-position
+    public void move(Planet planet) {
+        double[] positionArr=env.getPositionVector(planet, 14*24*60*60);
+        this.position[0]=positionArr[0];
+        this.position[1]=positionArr[1];
+        // double dt = 50000;
+        
+        // double dist = Math.sqrt(Math.pow(position[0] - sun.getPosition()[0], 2) + Math.pow(position[1] - sun.getPosition()[1], 2));
+        // double F = (CosmicEntityPanelEnv.G * this.getMass() * sun.getMass()) / (dist * dist);
+        // double Fx = -F * (position[0] - sun.getPosition()[0]) / dist; // x-component of gravitational force
+        // double Fy = -F * (position[1] - sun.getPosition()[1]) / dist;
+        // double ax = Fx / this.getMass(); // x-component of acceleration
+        // double ay = Fy / this.getMass(); // y-component of acceleration
+        // this.velocity[0] += ax * dt; // update x-velocity
+        // this.velocity[1] += ay * dt; // update y-velocity
+        // this.position[0] += this.velocity[0] * dt; // update x-position
+        // this.position[1] += this.velocity[1] * dt; // update y-position
 
     }
 }

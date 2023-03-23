@@ -17,7 +17,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     Planet Sun;
     Planet Mercury;
     Planet Venus;
-    static Planet Earth;
+    Planet Earth;
     Planet Moon;
     Planet Mars;
     Planet Jupiter;
@@ -112,13 +112,30 @@ public class CosmicEntityPanelEnv extends JPanel {
             accelerationVector[i]=array[i]/mass;
         }
         return accelerationVector;//we obtain a 3d vector
+    } 
+    public double[] getVelocityVector(Planet planet,double timeStep){
+        double[] acceleration=getAccelerationVector(planet);
+        double[] newVelocity=new double[3];
+        for (int i= 0; i < 3; i++) {
+            newVelocity[i]=planet.getVelocity()[i]+acceleration[i]*timeStep;
+        }
+     
+        return newVelocity;
     }
-    public void eulerMethod(int nrSteps, double timeStep) {
+
+    public double[] getPositionVector(Planet planet,double timeStep){
+        double[] velocity=getVelocityVector(planet, timeStep);
+        double[] newPosition=new double[3];
+        for (int i = 0; i < 3; i++) {
+            newPosition[i]= planet.getPosition()[i] + planet.getVelocity()[i] * timeStep;
+        }
+        return newPosition;
+    }
+    
+    public void eulerMethod(Planet planet,int nrSteps, double timeStep) {
 
         for (int i = 0; i < nrSteps; i++) {   // in this loop the velocity and position of the planet is calculated for each time step
             // Calculate new positions for each planet
-            for (int j = 0; j < planetsList.size(); j++) {
-                Planet planet = planetsList.get(j);
                 double[] acceleration =getAccelerationVector(planet); //we need the acceleration here
 
                 // Calculate the new velocity
@@ -139,15 +156,11 @@ public class CosmicEntityPanelEnv extends JPanel {
                 System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planet.getName(), newPosition[0] , newPosition[1], newPosition[2]);
             }
         }
-    }
-    public double[] getPosition(Planet planet,double timeStep){
+
+    public double[] getCurrentPosition(Planet planet,double timeStep){
         double[] arr=new double[3];
-        for (Planet planets : planetsList) {
-            if(planet.getName().equals(planets.getName())){
-                eulerMethod(1, timeStep);
-                arr=planets.getPosition();
-            }
-        }
+        eulerMethod(planet,1, timeStep);
+        arr=planet.getPosition();
         return arr;
     }
 
@@ -161,12 +174,26 @@ public class CosmicEntityPanelEnv extends JPanel {
         Moon.draw(g);
     }
 
-    public void updateEntityPosition() {
-
-        Earth.move(Sun);
-        Moon.move(Earth);
-        Venus.move(Sun);
-
+    public void updateEntityPosition(){
+        for (int i = 0; i < 26; i++) {
+        Sun.move(Sun);
+        Mercury.move(Mercury);
+        Venus.move(Venus);
+        Earth.move(Earth);
+        Moon.move(Moon);
+        Mars.move(Mars);
+        Jupiter.move(Jupiter);
+        Saturn.move(Saturn);
+        Titan.move(Titan);
+        Neptune.move(Neptune);
+        urAnus.move(urAnus);
+        spaceship.move(spaceship);
+        for (Planet planet : planetsList) {
+            double[] arr= getPositionVector(planet,14*24*60*60);
+            for (int index = 0; index < 3; index++) {
+                planet.getPosition()[index] = arr[index];     
+            }          
+        }    
+        }
     }
-
 }
