@@ -1,4 +1,4 @@
-
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.swing.*;
 import java.awt.*;
@@ -32,7 +32,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         frame.add(panel);
         frame.setVisible(true);
 
-      for (int index = 0; index < 26; index++) {
+      for (int index = 0; index < 100000; index++) {
         
       
            panel.repaint(); // Redraw the panel

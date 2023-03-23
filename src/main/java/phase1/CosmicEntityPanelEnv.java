@@ -1,3 +1,4 @@
+package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -47,18 +48,18 @@ public class CosmicEntityPanelEnv extends JPanel {
         //this.pos = new EulerSolver();
 
         try {
-             imgSun = ImageIO.read(new File("main/resources/phase1/suntest.png"));
-             imgMercury = ImageIO.read(new File("main/resources/phase1/Mercury.png"));
-             imgVenus = ImageIO.read(new File("main/resources/phase1/Venus.png"));
-             imgEarth = ImageIO.read(new File("main/resources/phase1/earth.png"));
-             imgMoon = ImageIO.read(new File("main/resources/phase1/Moon.png"));
-             imgMars = ImageIO.read(new File("main/resources/phase1/Mars.png"));
-             imgJupiter = ImageIO.read(new File("main/resources/phase1/Jupiter.png"));
-             imgSaturn = ImageIO.read(new File("main/resources/phase1/Saturn.png"));
-             imgTitan = ImageIO.read(new File("main/resources/phase1/Titan.png"));
-             imgNeptune = ImageIO.read(new File("main/resources/phase1/Neptune.png"));
-             imgurAnus = ImageIO.read(new File("main/resources/phase1/Uranus.png"));
-             imgSpaceShip = ImageIO.read(new File("main/resources/phase1/Banana.png"));
+             imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
+             imgMercury = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mercury.png"));
+             imgVenus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Venus.png"));
+             imgEarth = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
+             imgMoon = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Moon.png"));
+             imgMars = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mars.png"));
+             imgJupiter = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Jupiter.png"));
+             imgSaturn = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Saturn.png"));
+             imgTitan = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Titan.png"));
+             imgNeptune = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Neptune.png"));
+             imgurAnus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Uranus.png"));
+             imgSpaceShip = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Banana.png"));
 
 
         } catch (IOException e) {
@@ -97,8 +98,8 @@ public class CosmicEntityPanelEnv extends JPanel {
         final double G=6.6743 * Math.pow(10, -20);
         for (int i = 0; i < 3; i++) {
             for (Planet otherPlanets : planetsList){
-                if(otherPlanets.getPosition()[i]-planet.getPosition()[i]!=0 && (int)otherPlanets.getMass()!=50000 && !planet.getName().equals("Sun")){
-                    gravitionVector[i]+=(G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(Math.pow(planet.getPosition()[i]-otherPlanets.getPosition()[i],2)),3));
+                if(!otherPlanets.getName().equals(otherPlanets.getName()) && !planet.getName().equals("Spaceship") && !planet.getName().equals("Sun")){
+                    gravitionVector[i]+= - (G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(Math.pow(planet.getPosition()[i]-otherPlanets.getPosition()[i],2)),3));
                 }
             }
         }
@@ -139,27 +140,32 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void eulerMethod(Planet planet,int nrSteps, double timeStep) {
 
         for (int i = 0; i < nrSteps; i++) {   // in this loop the velocity and position of the planet is calculated for each time step
+            for (int j = 0; j < planetsList.size(); j++) {
+                Planet planets = planetsList.get(j);
+
             // Calculate new positions for each planet
-                double[] acceleration =getAccelerationVector(planet); //we need the acceleration here
+                double[] acceleration = getAccelerationVector(planets); //we need the acceleration here
 
                 // Calculate the new velocity
                 double[] newVelocity = new double[3];
                 for (int k = 0; k < 3; k++) {
-                    newVelocity[k] = planet.getVelocity()[k] + acceleration[k] * timeStep;
+                    newVelocity[k] = planets.getVelocity()[k] + acceleration[k] * timeStep;
                 }
-                planet.setVelocity(newVelocity);
+                planets.setVelocity(newVelocity);
 
                 // Calculate the new position
                 double[] newPosition = new double[3];
                 for (int g = 0; g < 3; g++) {
-                    newPosition[g] = planet.getPosition()[g] + planet.getVelocity()[g] * timeStep;
+                    newPosition[g] = planets.getPosition()[g] + planets.getVelocity()[g] * timeStep;
                 }
-                planet.setPosition(newPosition);
+                planets.setPosition(newPosition);
 
                 // Print new position for planets
-                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planet.getName(), newPosition[0] , newPosition[1], newPosition[2]);
+                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0] , newPosition[1], newPosition[2]);
             }
+
         }
+    }
 
     public double[] getCurrentPosition(Planet planet,double timeStep){
         double[] arr=new double[3];
@@ -187,11 +193,13 @@ public class CosmicEntityPanelEnv extends JPanel {
     }
 
     public void updateEntityPosition(){
-            for (Planet planets: planetsList) {
-            double[] positionArr=getPositionVector(planets, 14*24*60*60);
-            planets.getPosition()[0]=positionArr[0]/1.01;
-            planets.getPosition()[1]=positionArr[1]/1.01;
-            }
-        
+        for (Planet planets: planetsList) {
+            eulerMethod(planets, 1,1000);
+
+//            double[] positionArr=getPositionVector(planets, 14*24*60*60);
+//            planets.getPosition()[0]=positionArr[0];
+//            planets.getPosition()[1]=positionArr[1];
+        }
+
     }
 }
