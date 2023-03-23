@@ -46,24 +46,27 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     //EulerSolver pos;
 
+    public double closestDistance = 1605599076;  //initial distance between Titan and the spaceship
+
     public CosmicEntityPanelEnv() {
         //this.pos = new EulerSolver();
 
         try {
-             imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
-             imgMercury = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mercury.png"));
-             imgVenus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Venus.png"));
-             imgEarth = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
-             imgMoon = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Moon.png"));
-             imgMars = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mars.png"));
-             imgJupiter = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Jupiter.png"));
-             imgSaturn = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Saturn.png"));
-             imgTitan = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Titan.png"));
-             imgNeptune = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Neptune.png"));
-             imgurAnus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Uranus.png"));
-             imgSpaceShip = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Banana.png"));
 
-             backgroundImage = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Background.png"));
+            imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
+            imgMercury = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mercury.png"));
+            imgVenus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Venus.png"));
+            imgEarth = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
+            imgMoon = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Moon.png"));
+            imgMars = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mars.png"));
+            imgJupiter = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Jupiter.png"));
+            imgSaturn = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Saturn.png"));
+            imgTitan = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Titan.png"));
+            imgNeptune = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Neptune.png"));
+            imgurAnus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Uranus.png"));
+            imgSpaceShip = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Banana.png"));
+
+            backgroundImage = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Background.png"));
 
 
         } catch (IOException e) {
@@ -202,7 +205,7 @@ public class CosmicEntityPanelEnv extends JPanel {
             }
             planetsList =  (ArrayList<Planet>) newPos.clone();
 //            System.out.println(Arrays.toString(spaceship.getVelocity()));
-
+        getClosestDistance();
 
         }
     }
@@ -242,9 +245,20 @@ public class CosmicEntityPanelEnv extends JPanel {
 //            planets.getPosition()[1]=positionArr[1];
 
     }
-    public double getClosestDistance() {
-        return 0;
-    }
+
+    public void getClosestDistance() {
+    
+        double newDistance = Math.sqrt(Math.pow(spaceship.getPosition()[0]-Titan.getPosition()[0], 2) + Math.pow(spaceship.getPosition()[1]-Titan.getPosition()[1], 2) + Math.pow(spaceship.getPosition()[2]-Titan.getPosition()[2], 2));
+
+
+        if(newDistance < closestDistance ) {
+            closestDistance = newDistance;
+            System.out.println(closestDistance);
+        }
+
+
+        //System.out.println(newDistance);
+}
 
 
 }
