@@ -61,7 +61,7 @@ public class CosmicEntityPanelEnv extends JPanel {
              imgTitan = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Titan.png"));
              imgNeptune = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Neptune.png"));
              imgurAnus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Uranus.png"));
-             imgSpaceShip = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Banana.png"));
+             imgSpaceShip = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/rocket.png"));
 
              backgroundImage = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Background.png"));
 
@@ -77,7 +77,7 @@ public class CosmicEntityPanelEnv extends JPanel {
          Mars = new Planet(new double[]{-1.59e08, 1.89e08, 7.87e06 },new double[] {-1.77e01, -1.35e01, 1.52e-01},6.42E+23,10,"Mars",imgMars);
          Jupiter = new Planet(new double[]{6.93e08, 2.59e08, -1.66e07 },new double[] {-4.71e00, 1.29e01, 5.22e-02},1.90E+27,20,"Jupiter",imgJupiter);
          Saturn = new Planet(new double[]{1.25e09, -7.60e08, -3.67e07 },new double[] {4.47e00, 8.24e00, -3.21e-01},5.68E+26,20,"Saturn",imgSaturn);
-         Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,30,"Titan",imgTitan);
+         Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,10,"Titan",imgTitan);
          Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02E+26,20,"Neptune",imgNeptune);
          urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68E+25,20,"Uranus",imgurAnus);
          spaceship= new Planet(new double[]{-1.48E+08-6730,-2.78E+07,3.37E+04 },new double[] {24,40,0},50000,10,"Spaceship",imgSpaceShip);
@@ -198,8 +198,13 @@ public class CosmicEntityPanelEnv extends JPanel {
 //                planets.move(newVelocity[0], newVelocity[1], timeStep);
 
                 // Print new position for planets
+                if(i % 365 == 1){
+                    System.out.println(i);
+                    System.out.printf("Planet %s position: (%.2f)\n", planets.getName(), newPosition[0]);
+                }
 //                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0] , newPosition[1], newPosition[2]);
             }
+
             planetsList =  (ArrayList<Planet>) newPos.clone();
 //            System.out.println(Arrays.toString(spaceship.getVelocity()));
 
@@ -235,7 +240,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition(){
 
-        eulerMethod(1,3600);
+        eulerMethod(1,60*60*24);
 
 //            double[] positionArr=getPositionVector(planets, 14*24*60*60);
 //            planets.getPosition()[0]=positionArr[0];

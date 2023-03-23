@@ -31,7 +31,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         frame.add(panel);
         frame.setVisible(true);
 
-        for (int index = 0; index < 2000000006; index++) {
+        for (int index = 0; index < 365; index++) {
 
             panel.repaint(); // Redraw the panel
 
@@ -39,7 +39,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             panel.updateEntityPosition();
 
             try {
-                Thread.sleep(1); // Pause for 50 milliseconds
+                Thread.sleep(10); // Pause for 50 milliseconds
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
