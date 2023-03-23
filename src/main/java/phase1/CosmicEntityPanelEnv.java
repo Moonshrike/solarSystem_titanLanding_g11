@@ -98,7 +98,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         final double G=6.6743 * Math.pow(10, -20);
         for (int i = 0; i < 3; i++) {
             for (Planet otherPlanets : planetsList){
-                if(!otherPlanets.getName().equals(planet.getName()) && !otherPlanets.getName().equals("Spaceship") && !planet.getName().equals("Sun")){
+                if(otherPlanets.getPosition()[i]-planet.getPosition()[i]!=0 && !otherPlanets.getName().equals("Spaceship") && !planet.getName().equals("Sun")){ //!otherPlanets.getName().equals(planet.getName()) && !otherPlanets.getName().equals("Spaceship") && !planet.getName().equals("Sun")
                     gravitionVector[i]+=(G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(Math.pow(planet.getPosition()[i]-otherPlanets.getPosition()[i],2)),3));
                 }
             }
@@ -143,8 +143,9 @@ public class CosmicEntityPanelEnv extends JPanel {
             // Calculate new positions for each planet
 
             for (int j = 0; j < planetsList.size(); j++) {
+
                 Planet planets = planetsList.get(j);
-                double[] acceleration = getAccelerationVector(planet); //we need the acceleration here
+                double[] acceleration = getAccelerationVector(planets); //we need the acceleration here
 
                 // Calculate the new velocity
                 double[] newVelocity = new double[3];
@@ -158,6 +159,7 @@ public class CosmicEntityPanelEnv extends JPanel {
                 for (int g = 0; g < 3; g++) {
                     newPosition[g] = planets.getPosition()[g] + planets.getVelocity()[g] * timeStep;
                 }
+
                 planets.setPosition(newPosition);
 //                planets.move(newVelocity[0], newVelocity[1], timeStep);
 
@@ -194,7 +196,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition(){
         for (Planet planets: planetsList) {
-            eulerMethod(planets, 1,100);
+            eulerMethod(planets, 1,10);
 
 //            double[] positionArr=getPositionVector(planets, 14*24*60*60);
 //            planets.getPosition()[0]=positionArr[0];
