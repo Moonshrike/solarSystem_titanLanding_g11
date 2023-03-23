@@ -6,6 +6,7 @@ import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * The class CosmicEntityPanelEnv is created to store celestial objects and manipulate them
@@ -80,7 +81,7 @@ public class CosmicEntityPanelEnv extends JPanel {
          Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,30,"Titan",imgTitan);
          Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02E+26,20,"Neptune",imgNeptune);
          urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68E+25,20,"Uranus",imgurAnus);
-         spaceship= new Planet(new double[]{-1.48E+08-6730,-2.78E+07,3.37E+04 },new double[] {25,40,0},50000,10,"Spaceship",imgSpaceShip);
+         spaceship= new Planet(new double[]{-1.48E+08-6730,-2.78E+07,3.37E+04 },new double[] {24,40,0},50000,10,"Spaceship",imgSpaceShip);
 
 
 
@@ -109,7 +110,21 @@ public class CosmicEntityPanelEnv extends JPanel {
         double[] gravitionVector=new double[3];
         final double G=6.6743 * Math.pow(10, -20);
 
-        for (Planet otherPlanets : planetsList){
+        outer: for (Planet otherPlanets : planetsList){
+             if((planet.equals("Moon") )) {
+                 double euclideanDist = Math.pow(planet.getPosition()[0] - Earth.getPosition()[0], 2) + Math.pow(planet.getPosition()[1] - Earth.getPosition()[1], 2) + Math.pow(planet.getPosition()[2] - Earth.getPosition()[2], 2);
+                 for (int i = 0; i < 3; i++) {
+                     gravitionVector[i] += (G * Earth.getMass() * planet.getMass()) * ((planet.getPosition()[i] - Earth.getPosition()[i]) / Math.pow(Math.sqrt(euclideanDist), 3));
+                 }
+                 continue outer;
+             }
+            if((planet.equals("Titan") )) {
+                double euclideanDist = Math.pow(planet.getPosition()[0] - Titan.getPosition()[0], 2) + Math.pow(planet.getPosition()[1] - Titan.getPosition()[1], 2) + Math.pow(planet.getPosition()[2] - Titan.getPosition()[2], 2);
+                for (int i = 0; i < 3; i++) {
+                    gravitionVector[i] += (G * Titan.getMass() * planet.getMass()) * ((planet.getPosition()[i] - Titan.getPosition()[i]) / Math.pow(Math.sqrt(euclideanDist), 3));
+                }
+                continue outer;
+            }
             if(!otherPlanets.getName().equals(planet.getName())){
                 double euclideanDist=Math.pow(planet.getPosition()[0]-otherPlanets.getPosition()[0],2)+Math.pow(planet.getPosition()[1]-otherPlanets.getPosition()[1],2)+Math.pow(planet.getPosition()[2]-otherPlanets.getPosition()[2],2);
                 for (int i = 0; i < 3; i++) {
@@ -187,6 +202,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 //                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0] , newPosition[1], newPosition[2]);
             }
             planetsList =  (ArrayList<Planet>) newPos.clone();
+            System.out.println(Arrays.toString(spaceship.getVelocity()));
 
 
         }
