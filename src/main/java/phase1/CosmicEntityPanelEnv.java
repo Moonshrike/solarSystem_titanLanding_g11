@@ -147,27 +147,12 @@ public class CosmicEntityPanelEnv extends JPanel {
         }
         return accelerationVector; //we obtain a 3d vector
     }
-    public double[] getVelocityVector(Planet planet,double timeStep){
-        double[] acceleration=getAccelerationVector(planet);
-        double[] newVelocity=new double[3];
-        for (int i= 0; i < 3; i++) {
-            newVelocity[i]=planet.getVelocity()[i]+acceleration[i]*timeStep;
-        }
-     
-        return newVelocity;
-    }
 
-    public double[] getPositionVector(Planet planet,double timeStep){
-        double[] velocity=getVelocityVector(planet, timeStep);
-        double[] newPosition=new double[3];
-        for (int i = 0; i < 3; i++) {
-            newPosition[i]= planet.getPosition()[i] + planet.getVelocity()[i] * timeStep;
-        }
-        return newPosition;
-    }
 
     public double[] getPositionsOfThePlanets(){
         double[] pos = null;
+
+        System.out.println("The Earth position is the following: ");
 
         pos = Earth.getPosition();
 
@@ -219,12 +204,6 @@ public class CosmicEntityPanelEnv extends JPanel {
     }
 
 
-    public double[] getCurrentPosition(Planet planet,double timeStep){ //small change
-        double[] arr=new double[3];
-        eulerMethod(1, timeStep);
-        arr=planet.getPosition();
-        return arr;
-    }
 
 
     public void paintComponent(Graphics g) {

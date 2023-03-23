@@ -28,13 +28,6 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(FRAME_WIDTH, FRAME_HEIGHT);
 
-//        try{
-//            frame.setContentPane(new JLabel(new ImageIcon(ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Background.png")))));
-//
-//        }catch(IOException e) {
-//            e.printStackTrace();
-//
-//        }
 
 
         CosmicEntityPanelEnv panel = new CosmicEntityPanelEnv();
