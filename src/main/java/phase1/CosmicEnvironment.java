@@ -32,7 +32,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         frame.add(panel);
         frame.setVisible(true);
 
-      for (int index = 0; index < 10000; index++) {
+      for (int index = 0; index < 26; index++) {
 
           panel.repaint(); // Redraw the panel
 
@@ -40,7 +40,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
           panel.updateEntityPosition();
 
           try {
-              Thread.sleep(1); // Pause for 50 milliseconds
+              Thread.sleep(260); // Pause for 50 milliseconds
           } catch (InterruptedException e) {
               e.printStackTrace();
           }
@@ -52,7 +52,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
     public void runSimulation() {
         
-        for (int index = 0; index < 26; index++) {
+        for (int index = 0; index < 1000; index++) {
         //   double[] arr= solver.getPosition(solver.env.Earth,14*24*60*60);
         //   double[] merArr = solver.env.Mercury.getPosition();
         //   double[] venArr = solver.env.Venus.getPosition();
