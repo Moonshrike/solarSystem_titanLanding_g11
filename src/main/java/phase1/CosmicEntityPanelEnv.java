@@ -42,6 +42,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     Image imgurAnus;
     Image imgSpaceShip;
 
+    Image backgroundImage;
+
     //EulerSolver pos;
 
     public CosmicEntityPanelEnv() {
@@ -61,6 +63,8 @@ public class CosmicEntityPanelEnv extends JPanel {
              imgurAnus = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Uranus.png"));
              imgSpaceShip = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Banana.png"));
 
+             backgroundImage = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Background.png"));
+
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -76,9 +80,11 @@ public class CosmicEntityPanelEnv extends JPanel {
          Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,30,"Titan",imgTitan);
          Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02E+26,20,"Neptune",imgNeptune);
          urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68E+25,20,"Uranus",imgurAnus);
-         spaceship= new Planet(new double[]{-1.48E+08-6730,-2.78E+07,3.37E+04 },new double[] {0,0,0},50000,10,"Spaceship",imgSpaceShip);
-         
-         planetsList=new ArrayList<>();
+         spaceship= new Planet(new double[]{-1.48E+08-6730,-2.78E+07,3.37E+04 },new double[] {25,40,0},50000,10,"Spaceship",imgSpaceShip);
+
+
+
+        planetsList=new ArrayList<>();
          planetsList.add(Sun);
          planetsList.add(Mercury);
          planetsList.add(Venus);
@@ -92,7 +98,13 @@ public class CosmicEntityPanelEnv extends JPanel {
          planetsList.add(urAnus);
          planetsList.add(spaceship);
     }
- 
+
+    @Override
+    public void paintComponents(Graphics g) {
+        super.paintComponents(g);
+        g.drawImage(backgroundImage, 0, 0, null);
+    }
+
     public double[] getGravitationalForce(Planet planet){
         double[] gravitionVector=new double[3];
         final double G=6.6743 * Math.pow(10, -20);
@@ -204,7 +216,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition(){
 
-        eulerMethod(1,14*24);
+        eulerMethod(1,14*240);
 
 //            double[] positionArr=getPositionVector(planets, 14*24*60*60);
 //            planets.getPosition()[0]=positionArr[0];
