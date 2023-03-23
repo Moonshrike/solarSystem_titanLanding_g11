@@ -37,8 +37,8 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
       
            panel.repaint(); // Redraw the panel
 
-            // Move the entity
-           panel.updateEntityPosition();
+         // Move the entity
+        panel.updateEntityPosition();
 
            try {
                Thread.sleep(5); // Pause for 50 milliseconds
@@ -46,6 +46,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
                 e.printStackTrace();
             }
       }
+
 
     }
 
