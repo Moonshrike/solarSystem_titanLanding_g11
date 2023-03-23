@@ -137,7 +137,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         return newPosition;
     }
     
-    public void eulerMethod(Planet planet,int nrSteps, double timeStep) {
+    public void eulerMethod(int nrSteps, double timeStep) {
 
         for (int i = 0; i < nrSteps; i++) {   // in this loop the velocity and position of the planet is calculated for each time step
             // Calculate new positions for each planet
@@ -171,7 +171,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public double[] getCurrentPosition(Planet planet,double timeStep){
         double[] arr=new double[3];
-        eulerMethod(planet,1, timeStep);
+        eulerMethod(1, timeStep);
         arr=planet.getPosition();
         return arr;
     }
@@ -195,13 +195,13 @@ public class CosmicEntityPanelEnv extends JPanel {
     }
 
     public void updateEntityPosition(){
-        for (Planet planets: planetsList) {
-            eulerMethod(planets, 1,10);
+
+        eulerMethod(1,1000);
 
 //            double[] positionArr=getPositionVector(planets, 14*24*60*60);
 //            planets.getPosition()[0]=positionArr[0];
 //            planets.getPosition()[1]=positionArr[1];
-        }
+
 
 
     }

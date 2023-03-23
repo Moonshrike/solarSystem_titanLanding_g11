@@ -55,10 +55,10 @@ public class Planet {
         if (image != null) {
             int imgWidth = (int) (this.radius * 2);
             int imgHeight = (int) (this.radius * 2);
-            double imgX = this.position[0];
-            double imgY = this.position[1];
+            double imgX = this.position[0] / 1000000;
+            double imgY = this.position[1] / 1000000;
 
-            g.drawImage(image, (int) ((int) imgX / 10000000 + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) ((int) imgY / 10000000 + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
+            g.drawImage(image, (int) ( imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
         }
     }
 
