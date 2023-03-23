@@ -158,7 +158,8 @@ public class CosmicEntityPanelEnv extends JPanel {
                 for (int g = 0; g < 3; g++) {
                     newPosition[g] = planets.getPosition()[g] + planets.getVelocity()[g] * timeStep;
                 }
-                planets.setPosition(newPosition);
+//                planets.setPosition(newPosition);
+                planets.move(newVelocity[0], newVelocity[1], timeStep);
 
                 // Print new position for planets
                 System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0] , newPosition[1], newPosition[2]);
@@ -194,7 +195,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition(){
         for (Planet planets: planetsList) {
-            eulerMethod(planets, 1,1000);
+            eulerMethod(planets, 1,100);
 
 //            double[] positionArr=getPositionVector(planets, 14*24*60*60);
 //            planets.getPosition()[0]=positionArr[0];
