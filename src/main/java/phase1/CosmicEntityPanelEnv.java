@@ -6,7 +6,6 @@ import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 /**
  * The class CosmicEntityPanelEnv is created to store celestial objects and manipulate them
@@ -202,7 +201,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 //                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0] , newPosition[1], newPosition[2]);
             }
             planetsList =  (ArrayList<Planet>) newPos.clone();
-            System.out.println(Arrays.toString(spaceship.getVelocity()));
+//            System.out.println(Arrays.toString(spaceship.getVelocity()));
 
 
         }
