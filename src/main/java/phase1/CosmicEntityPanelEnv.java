@@ -108,10 +108,11 @@ public class CosmicEntityPanelEnv extends JPanel {
     public double[] getGravitationalForce(Planet planet){
         double[] gravitionVector=new double[3];
         final double G=6.6743 * Math.pow(10, -20);
-        for (int i = 0; i < 3; i++) {
-            for (Planet otherPlanets : planetsList){
-                if(otherPlanets.getPosition()[i]-planet.getPosition()[i]!=0 && !planet.getName().equals("Sun")){
-                    double euclideanDist=Math.pow(planet.getPosition()[0]-otherPlanets.getPosition()[0],2)+Math.pow(planet.getPosition()[1]-otherPlanets.getPosition()[1],2)+Math.pow(planet.getPosition()[2]-otherPlanets.getPosition()[2],2);
+
+        for (Planet otherPlanets : planetsList){
+            if(!otherPlanets.getName().equals(planet.getName())){
+                double euclideanDist=Math.pow(planet.getPosition()[0]-otherPlanets.getPosition()[0],2)+Math.pow(planet.getPosition()[1]-otherPlanets.getPosition()[1],2)+Math.pow(planet.getPosition()[2]-otherPlanets.getPosition()[2],2);
+                for (int i = 0; i < 3; i++) {
                     gravitionVector[i] += (G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(euclideanDist),3));
                 }
             }
@@ -130,7 +131,7 @@ public class CosmicEntityPanelEnv extends JPanel {
             accelerationVector[i]=array[i]/mass;
         }
         return accelerationVector; //we obtain a 3d vector
-    } 
+    }
     public double[] getVelocityVector(Planet planet,double timeStep){
         double[] acceleration=getAccelerationVector(planet);
         double[] newVelocity=new double[3];
@@ -177,7 +178,6 @@ public class CosmicEntityPanelEnv extends JPanel {
                 planetscopy.setPosition(newPosition);
 
 //                planetsList = newPos;
-                 planetsList =  (ArrayList<Planet>) newPos.clone();
 
 
 //                planets.setPosition(newPosition);
@@ -186,6 +186,8 @@ public class CosmicEntityPanelEnv extends JPanel {
                 // Print new position for planets
 //                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0] , newPosition[1], newPosition[2]);
             }
+            planetsList =  (ArrayList<Planet>) newPos.clone();
+
 
         }
     }
