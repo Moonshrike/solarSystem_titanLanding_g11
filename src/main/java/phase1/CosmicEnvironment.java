@@ -31,29 +31,27 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         frame.add(panel);
         frame.setVisible(true);
 
-      for (int index = 0; index < 100000; index++) {
-        
-      
-           panel.repaint(); // Redraw the panel
+      for (int index = 0; index < 26; index++) {
+
+          panel.repaint(); // Redraw the panel
 
          // Move the entity
-        panel.updateEntityPosition();
+          panel.updateEntityPosition();
 
-        try {
-            Thread.sleep(10); // Pause for 50 milliseconds
-         } catch (InterruptedException e) {
-             e.printStackTrace();
-         }}
-        
-     
-      
+          try {
+              Thread.sleep(260); // Pause for 50 milliseconds
+          } catch (InterruptedException e) {
+              e.printStackTrace();
+          }
+      }
+
 
     }
 
 
     public void runSimulation() {
         
-        for (int index = 0; index < 26; index++) {
+        for (int index = 0; index < 1000; index++) {
         //   double[] arr= solver.getPosition(solver.env.Earth,14*24*60*60);
         //   double[] merArr = solver.env.Mercury.getPosition();
         //   double[] venArr = solver.env.Venus.getPosition();

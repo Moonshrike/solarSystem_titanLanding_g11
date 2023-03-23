@@ -98,7 +98,8 @@ public class CosmicEntityPanelEnv extends JPanel {
         for (int i = 0; i < 3; i++) {
             for (Planet otherPlanets : planetsList){
                 if(!otherPlanets.getName().equals(otherPlanets.getName()) && !planet.getName().equals("Spaceship") && !planet.getName().equals("Sun")){
-                    gravitionVector[i]+=  (G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(Math.pow(planet.getPosition()[i]-otherPlanets.getPosition()[i],2)),3));
+                    double euclideanDist=Math.pow(planet.getPosition()[0]-otherPlanets.getPosition()[0],2)+Math.pow(planet.getPosition()[1]-otherPlanets.getPosition()[1],2)+Math.pow(planet.getPosition()[2]-otherPlanets.getPosition()[2],2);
+                    gravitionVector[i]+=  (G*otherPlanets.getMass()*planet.getMass())*((planet.getPosition()[i]-otherPlanets.getPosition()[i])/Math.pow(Math.sqrt(euclideanDist),3));
                 }
             }
         }
@@ -199,6 +200,9 @@ public class CosmicEntityPanelEnv extends JPanel {
 //            planets.getPosition()[0]=positionArr[0];
 //            planets.getPosition()[1]=positionArr[1];
         }
+
+    }
+    public double getClosestDistance(){
 
     }
 
