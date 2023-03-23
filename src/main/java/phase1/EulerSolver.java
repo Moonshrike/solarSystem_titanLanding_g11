@@ -250,7 +250,11 @@ public class EulerSolver {
     //                planets.move(newVelocity[0], newVelocity[1], timeStep);
 
                     // Print new position for planets
-                    System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0], newPosition[1], newPosition[2]);
+                    System.out.println(31%i);
+                    if (31%i == 0){
+                        System.out.printf("Planet %s position: (%.2f)\n", planets.getName(), newPosition[0]);
+                    }
+//                    System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0], newPosition[1], newPosition[2]);
                 }
             }
         }

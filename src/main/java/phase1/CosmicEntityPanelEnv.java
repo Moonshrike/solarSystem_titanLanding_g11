@@ -51,6 +51,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     public CosmicEntityPanelEnv() {
         //this.pos = new EulerSolver();
 
+
         try {
              imgSun = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
              imgMercury = ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mercury.png"));
@@ -80,7 +81,7 @@ public class CosmicEntityPanelEnv extends JPanel {
          Titan = new Planet(new double[]{1.25e09, -7.61e08, -3.63e07},new double[] {9.00e00, 1.11e01, -2.25e00},1.35E+23,10,"Titan",imgTitan);
          Neptune = new Planet(new double[]{4.45e09, -3.98e08, -9.45e07},new double[] {4.48e-01, 5.45e00, -1.23e-01},1.02E+26,20,"Neptune",imgNeptune);
          urAnus = new Planet(new double[]{1.96e09, 2.19e09, -1.72e07 },new double[] {-5.13e00, 4.22e00, 8.21e-02},8.68E+25,20,"Uranus",imgurAnus);
-         spaceship= new Planet(new double[]{-1.48E+08-6730,-2.78E+07,3.37E+04 },new double[] {24,40,0},50000,10,"Spaceship",imgSpaceShip);
+         spaceship= new Planet(new double[]{-1.48E+08,-2.78E+07+6730,3.37E+04 },new double[] {29,39,0},50000,10,"Spaceship",imgSpaceShip);
 
 
 
@@ -164,6 +165,14 @@ public class CosmicEntityPanelEnv extends JPanel {
         }
         return newPosition;
     }
+
+    public double[] getPositionsOfThePlanets(){
+        double[] pos = null;
+
+        pos = Earth.getPosition();
+
+        return pos;
+    }
     
     public void eulerMethod(int nrSteps, double timeStep) {
 
@@ -198,10 +207,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 //                planets.move(newVelocity[0], newVelocity[1], timeStep);
 
                 // Print new position for planets
-                if(i % 365 == 1){
-                    System.out.println(i);
-                    System.out.printf("Planet %s position: (%.2f)\n", planets.getName(), newPosition[0]);
-                }
+
 //                System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n", planets.getName(), newPosition[0] , newPosition[1], newPosition[2]);
             }
 
@@ -224,6 +230,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         this.setBackground(Color.black);
+
         Sun.draw(g);
         Earth.draw(g);
         Venus.draw(g);

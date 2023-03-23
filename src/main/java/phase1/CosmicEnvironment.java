@@ -2,6 +2,7 @@ package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Arrays;
 
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
@@ -27,6 +28,15 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(FRAME_WIDTH, FRAME_HEIGHT);
 
+//        try{
+//            frame.setContentPane(new JLabel(new ImageIcon(ImageIO.read(new File("GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Background.png")))));
+//
+//        }catch(IOException e) {
+//            e.printStackTrace();
+//
+//        }
+
+
         CosmicEntityPanelEnv panel = new CosmicEntityPanelEnv();
         frame.add(panel);
         frame.setVisible(true);
@@ -35,8 +45,13 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
             panel.repaint(); // Redraw the panel
 
+
          // Move the entity
             panel.updateEntityPosition();
+
+            if(index%31 == 0){
+                System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
+            }
 
             try {
                 Thread.sleep(10); // Pause for 50 milliseconds
