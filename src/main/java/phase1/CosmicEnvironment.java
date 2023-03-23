@@ -40,7 +40,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
           panel.updateEntityPosition();
 
           try {
-              Thread.sleep(260); // Pause for 50 milliseconds
+              Thread.sleep(50); // Pause for 50 milliseconds
           } catch (InterruptedException e) {
               e.printStackTrace();
           }
