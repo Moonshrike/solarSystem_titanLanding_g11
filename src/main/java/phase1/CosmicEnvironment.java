@@ -20,7 +20,6 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     public CosmicEnvironment(){ // for now its empty
         this.setPreferredSize(new Dimension(FRAME_WIDTH, FRAME_HEIGHT));
         this.setBackground(Color.black);
-
     }
 
     public void mainFrame(){
@@ -44,7 +43,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-      }
+        }
 
 
     }
