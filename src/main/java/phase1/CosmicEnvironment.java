@@ -43,6 +43,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             panel.updateEntityPosition();
 
             if(index%31 == 0){
+                System.out.println("It is the " + index + "day");
                 System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
             }
 
@@ -69,7 +70,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         //   double[] satArr = solver.env.Saturn.getPosition();
         //   double[] titArr = solver.env.Titan.getPosition();
         //   double[] nepArr = solver.env.Neptune.getPosition();
-        //   double[] urAnusArr = solver.env.urAnus.getPosition();
+        //   double[] UranusArr = solver.env.Uranus.getPosition();
 
         }
     }
