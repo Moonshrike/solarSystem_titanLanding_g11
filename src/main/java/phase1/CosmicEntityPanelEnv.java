@@ -89,7 +89,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         Uranus = new Planet(new double[] { 1.96e09, 2.19e09, -1.72e07 }, new double[] { -5.13e00, 4.22e00, 8.21e-02 },
                 8.68E+25, 20, "Uranus", imgUranus);
         spaceship = new Planet(new double[] { -1.48E+08, -2.78E+07 + 6730, 3.37E+04 }, new double[] { 41, 39, 0 },
-                50000E+20, 10, "Spaceship", imgSpaceShip);
+                50000, 10, "Spaceship", imgSpaceShip);
 
         planetsList = new ArrayList<>();
         planetsList.add(Sun);
