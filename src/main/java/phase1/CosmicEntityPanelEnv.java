@@ -117,28 +117,10 @@ public class CosmicEntityPanelEnv extends JPanel {
         final double G = 6.6743 * Math.pow(10, -20);
 
         outer: for (Planet otherPlanets : planetsList) {
-            if ((planet.equals("Moon"))) {
-                double euclideanDist = Math.pow(planet.getPosition()[0] - Earth.getPosition()[0], 2)
-                        + Math.pow(planet.getPosition()[1] - Earth.getPosition()[1], 2)
-                        + Math.pow(planet.getPosition()[2] - Earth.getPosition()[2], 2);
-                for (int i = 0; i < 3; i++) {
-                    gravitionVector[i] += (G * Earth.getMass() * planet.getMass())
-                            * ((planet.getPosition()[i] - Earth.getPosition()[i])
-                                    / Math.pow(Math.sqrt(euclideanDist), 3));
-                }
+            if ((planet.getName().equals("Sun"))) {
                 continue outer;
             }
-            if ((planet.equals("Titan"))) {
-                double euclideanDist = Math.pow(planet.getPosition()[0] - Titan.getPosition()[0], 2)
-                        + Math.pow(planet.getPosition()[1] - Titan.getPosition()[1], 2)
-                        + Math.pow(planet.getPosition()[2] - Titan.getPosition()[2], 2);
-                for (int i = 0; i < 3; i++) {
-                    gravitionVector[i] += (G * Titan.getMass() * planet.getMass())
-                            * ((planet.getPosition()[i] - Titan.getPosition()[i])
-                                    / Math.pow(Math.sqrt(euclideanDist), 3));
-                }
-                continue outer;
-            }
+
             if (!otherPlanets.getName().equals(planet.getName())) {
                 double euclideanDist = Math.pow(planet.getPosition()[0] - otherPlanets.getPosition()[0], 2)
                         + Math.pow(planet.getPosition()[1] - otherPlanets.getPosition()[1], 2)
@@ -169,9 +151,9 @@ public class CosmicEntityPanelEnv extends JPanel {
     public double[] getPositionsOfThePlanets() {
         double[] pos = null;
 
-        System.out.println("The Earth position is the following: ");
+        System.out.println("The Sun position is the following: ");
 
-        pos = Earth.getPosition();
+        pos = Sun.getPosition();
 
         return pos;
     }
