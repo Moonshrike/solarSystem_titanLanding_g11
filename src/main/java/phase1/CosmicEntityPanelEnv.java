@@ -182,12 +182,13 @@ public class CosmicEntityPanelEnv extends JPanel {
                 double[] acceleration = getAccelerationVector(planets); // we need the acceleration here
 
                 // Calculate the new velocity
-                double[] newVelocity = EulersMethod.eulersMethod(planetscopy.getVelocity(), acceleration, timeStep);
+                double[] newVelocity = NumericalMethods.eulersMethod(planetscopy.getVelocity(), acceleration, timeStep);
 
                 planetscopy.setVelocity(newVelocity);
 
                 // Calculate the new position
-                double[] newPosition = EulersMethod.eulersMethod(planetscopy.getPosition(), planetscopy.getVelocity(),
+                double[] newPosition = NumericalMethods.eulersMethod(planetscopy.getPosition(),
+                        planetscopy.getVelocity(),
                         timeStep);
 
                 planetscopy.setPosition(newPosition);
