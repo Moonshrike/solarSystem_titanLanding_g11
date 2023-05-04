@@ -28,10 +28,10 @@ public class NumericalMethods {
             temp[i] = funcVal[i] + h * derVal[i];
         }
 
-        // double[] eulersIntermediate = eulersMethod(funcVal, temp, h);
+        double[] eulersIntermediate = eulersMethod(funcVal, temp, h);
 
         for (int i = 0; i < 3; i++) {
-            funcUpd[i] = funcVal[i] + (h / 2) * (derVal[i] + temp[i]);
+            funcUpd[i] = funcVal[i] + (h / 2) * (derVal[i] + eulersIntermediate[i]);
         }
 
         return funcUpd;

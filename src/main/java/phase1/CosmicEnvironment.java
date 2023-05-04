@@ -7,37 +7,40 @@ import java.util.Arrays;
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
     final static int FRAME_HEIGHT = 800;
+
     public static void main(String[] args) {
 
         CosmicEnvironment game = new CosmicEnvironment();
         game.mainFrame();
     }
 
-    public CosmicEnvironment(){ // for now its empty
+    public CosmicEnvironment() { // for now its empty
         this.setPreferredSize(new Dimension(FRAME_WIDTH, FRAME_HEIGHT));
         this.setBackground(Color.black);
     }
 
-    public void mainFrame(){
+    public void mainFrame() {
         JFrame frame = new JFrame("Entity Example");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(FRAME_WIDTH, FRAME_HEIGHT);
-
-
 
         CosmicEntityPanelEnv panel = new CosmicEntityPanelEnv();
         frame.add(panel);
         frame.setVisible(true);
 
+        gameLoop(panel);
+
+    }
+
+    public void gameLoop(CosmicEntityPanelEnv panel) {
         for (int index = 0; index < 365; index++) {
 
             panel.repaint(); // Redraw the panel
 
-
-         // Move the entity
+            // Move the entity
             panel.updateEntityPosition();
 
-            if(index%31 == 0){
+            if (index % 31 == 0) {
                 System.out.println("It is the " + index + "day");
                 System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
             }
@@ -48,7 +51,5 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
                 e.printStackTrace();
             }
         }
-
-
     }
 }
