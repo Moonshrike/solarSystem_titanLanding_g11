@@ -6,10 +6,10 @@ import java.awt.geom.Ellipse2D;
 public class Planet {
     private double[] position;
     private double[] velocity;
-    private double mass;
-    private double radius;
-    private Image image;
-    private String name;
+    private final double mass;
+    private final double radius;
+    private final Image image;
+    private final String name;
     //private CosmicEntityPanelEnv env=new CosmicEntityPanelEnv();
 
     public Planet(double[] position, double[] velocity, double mass, double radius,String name,Image image) {

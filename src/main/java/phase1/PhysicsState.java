@@ -29,8 +29,6 @@ public class PhysicsState {
     }
 
 
-
-
     public static double[] getAccelerationVector(Planet planet) {
         double[] array = getGravitationalForce(planet);
         double mass = planet.getMass();

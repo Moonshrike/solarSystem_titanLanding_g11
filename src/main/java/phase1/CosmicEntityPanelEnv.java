@@ -106,6 +106,10 @@ public class CosmicEntityPanelEnv extends JPanel {
         planetsList.add(spaceship);
     }
 
+
+
+
+
     @Override
     public void paintComponents(Graphics g) {
         super.paintComponents(g);
@@ -189,11 +193,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
         eulerMethod(1, 60 * 60 * 24);
-
-        // double[] positionArr=getPositionVector(planets, 14*24*60*60);
-        // planets.getPosition()[0]=positionArr[0];
-        // planets.getPosition()[1]=positionArr[1];
-
+       // RungeKutta.rungeKutta4(60*60*24);
     }
 
     public void getClosestDistance() {
