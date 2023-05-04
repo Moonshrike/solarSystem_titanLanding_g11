@@ -51,18 +51,18 @@ public class CosmicEntityPanelEnv extends JPanel {
         // this.pos = new EulerSolver();
 
         try {
-            imgSun = ImageIO.read(new File("src\\main\\resources\\phase1\\suntest.png"));
-            imgMercury = ImageIO.read(new File("src\\main\\resources\\phase1\\Mercury.png"));
-            imgVenus = ImageIO.read(new File("src\\main\\resources\\phase1\\Venus.png"));
-            imgEarth = ImageIO.read(new File("src\\main\\resources\\phase1\\earth.png"));
-            imgMoon = ImageIO.read(new File("src\\main\\resources\\phase1\\Moon.png"));
-            imgMars = ImageIO.read(new File("src\\main\\resources\\phase1\\Mars.png"));
-            imgJupiter = ImageIO.read(new File("src\\main\\resources\\phase1\\Jupiter.png"));
-            imgSaturn = ImageIO.read(new File("src\\main\\resources\\phase1\\Saturn.png"));
-            imgTitan = ImageIO.read(new File("src\\main\\resources\\phase1\\Titan.png"));
-            imgNeptune = ImageIO.read(new File("src\\main\\resources\\phase1\\Neptune.png"));
-            imgUranus = ImageIO.read(new File("src\\main\\resources\\phase1\\Uranus.png"));
-            imgSpaceShip = ImageIO.read(new File("src\\main\\resources\\phase1\\Banana.png"));
+            imgSun = ImageIO.read(new File("src/main/resources/phase1/suntest.png"));
+            imgMercury = ImageIO.read(new File("src/main/resources/phase1/Mercury.png"));
+            imgVenus = ImageIO.read(new File("src/main/resources/phase1/Venus.png"));
+            imgEarth = ImageIO.read(new File("src/main/resources/phase1/earth.png"));
+            imgMoon = ImageIO.read(new File("src/main/resources/phase1/Moon.png"));
+            imgMars = ImageIO.read(new File("src/main/resources/phase1/Mars.png"));
+            imgJupiter = ImageIO.read(new File("src/main/resources/phase1/Jupiter.png"));
+            imgSaturn = ImageIO.read(new File("src/main/resources/phase1/Saturn.png"));
+            imgTitan = ImageIO.read(new File("src/main/resources/phase1/Titan.png"));
+            imgNeptune = ImageIO.read(new File("src/main/resources/phase1/Neptune.png"));
+            imgUranus = ImageIO.read(new File("src/main/resources/phase1/Uranus.png"));
+            imgSpaceShip = ImageIO.read(new File("src/main/resources/phase1/Banana.png"));
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -112,41 +112,6 @@ public class CosmicEntityPanelEnv extends JPanel {
         g.drawImage(backgroundImage, 0, 0, null);
     }
 
-    public double[] getGravitationalForce(Planet planet) {
-        double[] gravitionVector = new double[3];
-        final double G = 6.6743 * Math.pow(10, -20);
-
-        outer: for (Planet otherPlanets : planetsList) {
-            if ((planet.getName().equals("Sun"))) {
-                continue outer;
-            }
-
-            if (!otherPlanets.getName().equals(planet.getName())) {
-                double euclideanDist = Math.pow(planet.getPosition()[0] - otherPlanets.getPosition()[0], 2)
-                        + Math.pow(planet.getPosition()[1] - otherPlanets.getPosition()[1], 2)
-                        + Math.pow(planet.getPosition()[2] - otherPlanets.getPosition()[2], 2);
-                for (int i = 0; i < 3; i++) {
-                    gravitionVector[i] += (G * otherPlanets.getMass() * planet.getMass())
-                            * ((planet.getPosition()[i] - otherPlanets.getPosition()[i])
-                                    / Math.pow(Math.sqrt(euclideanDist), 3));
-                }
-            }
-        }
-        for (int i = 0; i < gravitionVector.length; i++) {
-            gravitionVector[i] = -gravitionVector[i];
-        }
-        return gravitionVector;// we obtain a 3d vector
-    }
-
-    public double[] getAccelerationVector(Planet planet) {
-        double[] array = getGravitationalForce(planet);
-        double mass = planet.getMass();
-        double[] accelerationVector = new double[3];
-        for (int i = 0; i < array.length; i++) {
-            accelerationVector[i] = array[i] / mass;
-        }
-        return accelerationVector; // we obtain a 3d vector
-    }
 
     public double[] getPositionsOfThePlanets() {
         double[] pos = null;
@@ -156,14 +121,6 @@ public class CosmicEntityPanelEnv extends JPanel {
         pos = Sun.getPosition();
 
         return pos;
-    }
-
-    public void getVelocity(int[] acc) {
-
-    }
-
-    public void getPosition(int[] vel) {
-
     }
 
     public void eulerMethod(int nrSteps, double timeStep) {
@@ -179,7 +136,7 @@ public class CosmicEntityPanelEnv extends JPanel {
                 Planet planets = planetsList.get(j);
                 Planet planetscopy = newPos.get(j);
 
-                double[] acceleration = getAccelerationVector(planets); // we need the acceleration here
+                double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
                 // Calculate the new velocity
                 double[] newVelocity = NumericalMethods.eulersMethod(planetscopy.getVelocity(), acceleration, timeStep);
