@@ -51,6 +51,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         // this.pos = new EulerSolver();
 
         try {
+<<<<<<< Updated upstream
             imgSun = ImageIO.read(new File("src/main/resources/phase1/suntest.png"));
             imgMercury = ImageIO.read(new File("src/main/resources/phase1/Mercury.png"));
             imgVenus = ImageIO.read(new File("src/main/resources/phase1/Venus.png"));
@@ -63,10 +64,16 @@ public class CosmicEntityPanelEnv extends JPanel {
             imgNeptune = ImageIO.read(new File("src/main/resources/phase1/Neptune.png"));
             imgUranus = ImageIO.read(new File("src/main/resources/phase1/Uranus.png"));
             imgSpaceShip = ImageIO.read(new File("src/main/resources/phase1/Banana.png"));
+=======
+            imgSun = ImageIO.read(new File("/Users/mariamasternak/Documents/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/suntest.png"));
+            imgEarth = ImageIO.read(new File("/Users/mariamasternak/Documents/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/earth.png"));
+            imgMercury = ImageIO.read(new File("/Users/mariamasternak/Documents/GitHub/solarSystem_titanLanding_g11/src/main/resources/phase1/Mercury.png"));
+>>>>>>> Stashed changes
 
         } catch (IOException e) {
             e.printStackTrace();
         }
+<<<<<<< Updated upstream
         Sun = new Planet(new double[] { 0, 0, 0 }, new double[] { 0, 0, 0 }, 1.99e30, 50, "Sun", imgSun);
         Mercury = new Planet(new double[] { 7.83e06, 4.49e07, 2.87e06 }, new double[] { -5.75e01, 1.15e01, 6.22e00 },
                 3.30E+23, 10, "Mercury", imgMercury);
@@ -166,11 +173,17 @@ public class CosmicEntityPanelEnv extends JPanel {
             getClosestDistance();
 
         }
+=======
+        sun = new Planet(new double[]{0,0,0},new double[] {0,0,0},1.99e30,50, imgSun);
+        earth = new Planet(new double[]{-1.48e08,-2.78e07,3.37e04},new double[] {5.05e00, -2.94e01, 1.71e-03}, 7.35e22, 10,  imgEarth);
+        mercury = new Planet(new double[]{7.83E+06,4.49E+07,2.87E+06},new double[] {-5.75E+01, 1.15E+01, 6.22E+00}, 13.30E+23, 10, imgMercury);
+>>>>>>> Stashed changes
     }
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         this.setBackground(Color.black);
+<<<<<<< Updated upstream
 
         Sun.draw(g);
         Earth.draw(g);
@@ -184,15 +197,25 @@ public class CosmicEntityPanelEnv extends JPanel {
         Saturn.draw(g);
         Neptune.draw(g);
         spaceship.draw(g);
+=======
+        sun.draw(g);
+        earth.draw(g);
+        mercury.draw(g);
+>>>>>>> Stashed changes
     }
 
     public void updateEntityPosition() {
 
+<<<<<<< Updated upstream
         eulerMethod(1, 60 * 60 * 24);
 
         // double[] positionArr=getPositionVector(planets, 14*24*60*60);
         // planets.getPosition()[0]=positionArr[0];
         // planets.getPosition()[1]=positionArr[1];
+=======
+        earth.move(sun);
+        mercury.move(sun);
+>>>>>>> Stashed changes
 
     }
 

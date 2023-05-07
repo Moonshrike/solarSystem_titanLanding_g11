@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 package main.java.phase1;
+=======
+// package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
+>>>>>>> Stashed changes
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
