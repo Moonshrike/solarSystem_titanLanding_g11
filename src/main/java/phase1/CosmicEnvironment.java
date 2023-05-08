@@ -1,8 +1,4 @@
-<<<<<<< Updated upstream
 package main.java.phase1;
-=======
-//package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
->>>>>>> Stashed changes
 
 import javax.swing.*;
 import java.awt.*;

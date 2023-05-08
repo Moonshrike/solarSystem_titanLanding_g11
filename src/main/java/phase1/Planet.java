@@ -1,8 +1,5 @@
-<<<<<<< Updated upstream
 package main.java.phase1;
-=======
 // package GitHub.solarSystem_titanLanding_g11.src.main.java.phase1;
->>>>>>> Stashed changes
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
@@ -14,14 +11,14 @@ public class Planet {
     private final double radius;
     private final Image image;
     private final String name;
-    //private CosmicEntityPanelEnv env=new CosmicEntityPanelEnv();
+    // private CosmicEntityPanelEnv env=new CosmicEntityPanelEnv();
 
-    public Planet(double[] position, double[] velocity, double mass, double radius,String name,Image image) {
+    public Planet(double[] position, double[] velocity, double mass, double radius, String name, Image image) {
         this.position = position;
         this.velocity = velocity;
         this.mass = mass;
         this.radius = radius;
-        this.name=name;
+        this.name = name;
         this.image = image;
     }
 
@@ -40,7 +37,8 @@ public class Planet {
     public double getRadius() {
         return radius;
     }
-    public String getName(){
+
+    public String getName() {
         return name;
     }
 
@@ -62,8 +60,9 @@ public class Planet {
             double imgX = this.position[0] / 3000000;
             double imgY = this.position[1] / 3000000;
 
-            g.drawImage(image, (int) ( imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
+            g.drawImage(image, (int) (imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius),
+                    (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
         }
     }
-    
+
 }
