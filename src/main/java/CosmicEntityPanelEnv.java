@@ -51,18 +51,18 @@ public class CosmicEntityPanelEnv extends JPanel {
         // this.pos = new EulerSolver();
 
         try {
-            imgSun = ImageIO.read(new File("src/main/resources/phase1/suntest.png"));
-            imgMercury = ImageIO.read(new File("src/main/resources/phase1/Mercury.png"));
-            imgVenus = ImageIO.read(new File("src/main/resources/phase1/Venus.png"));
-            imgEarth = ImageIO.read(new File("src/main/resources/phase1/earth.png"));
-            imgMoon = ImageIO.read(new File("src/main/resources/phase1/Moon.png"));
-            imgMars = ImageIO.read(new File("src/main/resources/phase1/Mars.png"));
-            imgJupiter = ImageIO.read(new File("src/main/resources/phase1/Jupiter.png"));
-            imgSaturn = ImageIO.read(new File("src/main/resources/phase1/Saturn.png"));
-            imgTitan = ImageIO.read(new File("src/main/resources/phase1/Titan.png"));
-            imgNeptune = ImageIO.read(new File("src/main/resources/phase1/Neptune.png"));
-            imgUranus = ImageIO.read(new File("src/main/resources/phase1/Uranus.png"));
-            imgSpaceShip = ImageIO.read(new File("src/main/resources/phase1/Banana.png"));
+            imgSun = ImageIO.read(new File("src/main/resources/suntest.png"));
+            imgMercury = ImageIO.read(new File("src/main/resources/Mercury.png"));
+            imgVenus = ImageIO.read(new File("src/main/resources/Venus.png"));
+            imgEarth = ImageIO.read(new File("src/main/resources/earth.png"));
+            imgMoon = ImageIO.read(new File("src/main/resources/Moon.png"));
+            imgMars = ImageIO.read(new File("src/main/resources/Mars.png"));
+            imgJupiter = ImageIO.read(new File("src/main/resources/Jupiter.png"));
+            imgSaturn = ImageIO.read(new File("src/main/resources/Saturn.png"));
+            imgTitan = ImageIO.read(new File("src/main/resources/Titan.png"));
+            imgNeptune = ImageIO.read(new File("src/main/resources/Neptune.png"));
+            imgUranus = ImageIO.read(new File("src/main/resources/Uranus.png"));
+            imgSpaceShip = ImageIO.read(new File("src/main/resources/Banana.png"));
 
         } catch (IOException e) {
             e.printStackTrace();
