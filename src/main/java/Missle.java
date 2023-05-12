@@ -1,4 +1,4 @@
-package main.java.phase1;
+package main.java;
 
 public class Missle {
 

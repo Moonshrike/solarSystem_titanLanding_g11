@@ -1,4 +1,4 @@
-package main.java.phase1;
+package main.java;
 
 import javax.swing.*;
 import java.awt.*;

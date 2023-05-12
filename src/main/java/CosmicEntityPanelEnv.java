@@ -1,4 +1,4 @@
-package main.java.phase1;
+package main.java;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -123,7 +123,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         return pos;
     }
 
-    public void eulerMethod(int nrSteps, double timeStep) {
+    public void implementationOfNumericalMethod(int nrSteps, double timeStep) {
 
         for (int i = 0; i < nrSteps; i++) {// in this loop the velocity and position of the planet is calculated for
                                            // each time step
@@ -139,12 +139,12 @@ public class CosmicEntityPanelEnv extends JPanel {
                 double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
                 // Calculate the new velocity
-                double[] newVelocity = NumericalMethods.eulersMethod(planetscopy.getVelocity(), acceleration, timeStep);
+                double[] newVelocity = NumericalMethods.improvedEulersMethod(planetscopy.getVelocity(), acceleration, timeStep);
 
                 planetscopy.setVelocity(newVelocity);
 
                 // Calculate the new position
-                double[] newPosition = NumericalMethods.eulersMethod(planetscopy.getPosition(),
+                double[] newPosition = NumericalMethods.improvedEulersMethod(planetscopy.getPosition(),
                         planetscopy.getVelocity(),
                         timeStep);
 
@@ -188,7 +188,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition() {
 
-        eulerMethod(1, 60 * 60 * 24);
+        implementationOfNumericalMethod(1, 60 * 60 * 24);
 
         // double[] positionArr=getPositionVector(planets, 14*24*60*60);
         // planets.getPosition()[0]=positionArr[0];

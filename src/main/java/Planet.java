@@ -1,4 +1,4 @@
-package main.java.phase1;
+package main.java;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
