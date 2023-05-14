@@ -1,4 +1,4 @@
-package main.java;
+package main.java.PrematureSUStem;
 
 import javax.swing.*;
 import java.awt.*;

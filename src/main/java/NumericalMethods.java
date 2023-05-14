@@ -1,5 +1,7 @@
 package main.java;
 
+import java.util.ArrayList;
+
 public class NumericalMethods {
 
     /**
@@ -19,6 +21,47 @@ public class NumericalMethods {
         }
 
         return funcUpd;
+    }
+
+    public static void implementationOfNumericalMethod(double timeStep) {
+
+        // in this loop the velocity and position of the planet is calculated for
+        // each time step
+        ArrayList<Planet> newPos = null;
+        newPos = (ArrayList<Planet>) CosmicEntityPanelEnv.planetsList.clone();
+
+        for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
+            // Calculate new positions for each planet
+            Planet planets = CosmicEntityPanelEnv.planetsList.get(j);
+            Planet planetscopy = newPos.get(j);
+             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
+
+            // Calculate the new velocity
+            double[] newVelocity = NumericalMethods.eulersMethod(planetscopy.getVelocity(), acceleration, timeStep);
+             planetscopy.setVelocity(newVelocity);
+
+                // Calculate the new position
+            double[] newPosition = NumericalMethods.eulersMethod(planetscopy.getPosition(),
+                    planetscopy.getVelocity(),
+                    timeStep);
+
+            planetscopy.setPosition(newPosition);
+
+                // planetsList = newPos;
+
+                // planets.setPosition(newPosition);
+                // planets.move(newVelocity[0], newVelocity[1], timeStep);
+
+                // Print new position for planets
+
+                // System.out.printf("Planet %s position: (%.2f, %.2f, %.2f)\n",
+                // planets.getName(), newPosition[0] , newPosition[1], newPosition[2]);
+        }
+
+        CosmicEntityPanelEnv.planetsList = (ArrayList<Planet>) newPos.clone();
+            // System.out.println(Arrays.toString(spaceship.getVelocity()));
+
+
     }
 
     public static double[] improvedEulersMethod(double[] funcVal, double[] derVal, double h) {
