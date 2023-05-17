@@ -145,7 +145,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition() {
 
-        NumericalMethods.implementationOfNumericalMethod( 60 * 60 * 24);
+        NumericalMethods.improvedEulersMethod( 60 * 60);
 
         // double[] positionArr=getPositionVector(planets, 14*24*60*60);
         // planets.getPosition()[0]=positionArr[0];
