@@ -1,0 +1,116 @@
+package main.java;
+
+public class Spaceship {
+    private double[] position;
+    private double[] velocity;
+    private final double thrust=30000000;
+    public Spaceship(double[] position,double[] velocity){
+        this.position=position;
+        this.velocity=velocity;
+    }
+    public double[] getPosition(){
+        return this.position;
+    }
+    public double[] getVelocity(){
+        return this.velocity;
+    }
+    public double getMass(){
+        return 50000;
+    }
+    public double fuelConsumed(double stepSize){
+        return (stepSize * this.thrust);
+        //units are different
+        //this is what we need to optimize 
+        //optimize calling this method
+       }
+    
+       public  double distTravelled(){
+        return 0;
+       }
+    
+       public  double getImpulse(double stepSize){
+        double imp = (stepSize)*this.thrust;
+        return imp;
+       }
+    
+       // integration in manual
+       public double getVelImp(double stepSize){
+        double vel = (getImpulse(stepSize))/getMass();
+        return vel;
+        //add this velocity to velocity calcuated from Euler or other solvers
+       }
+       public void updateVelocity(double stepSize){
+
+       }
+       public void updatePosition(double stepSize){
+
+       }
+    
+    public double[] getTotalForce(){
+        double[] forceVector=new double[3];
+        final double G = 6.6743 * Math.pow(10, -20);
+    
+            outer: for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList){
+                    double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
+                            + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
+                            + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
+                    for (int i = 0; i < 3; i++) {
+                        forceVector[i] += (G * otherPlanets.getMass() * getMass())
+                                * ((getPosition()[i] - otherPlanets.getPosition()[i])
+                                / Math.pow(Math.sqrt(euclideanDist), 3));
+                    }
+                }
+            for (int i = 0; i < forceVector.length; i++) {
+                forceVector[i] = -forceVector[i];
+            }
+            if(shouldApplyThrustForce()){
+                for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList) {
+                    forceVector=updateForceVector(forceVector,otherPlanets);
+                }
+            }
+            
+            return forceVector;// we obtain a 3d vector
+    }
+     private double[] updateForceVector(double[] forceVector,Planet planet) {
+        double differenceXCoordinate=Math.abs(getVelocity()[0]-planet.getVelocity()[0]);
+        double differenceYCoordinate=Math.abs(getVelocity()[1]-planet.getVelocity()[1]);
+        double differenceZCoordinate=Math.abs(getVelocity()[2]-planet.getVelocity()[2]);
+        double add=Math.sqrt(2)*thrust;
+        if(differenceXCoordinate>=differenceYCoordinate && differenceXCoordinate>=differenceZCoordinate){
+            forceVector[1]+=add;
+            forceVector[2]+=add;
+        }
+        else if(differenceYCoordinate>=differenceXCoordinate && differenceYCoordinate>=differenceZCoordinate){
+            forceVector[0]+=add;
+            forceVector[2]+=add;
+        }
+        else{
+            forceVector[0]+=add;
+            forceVector[1]+=add;
+        }
+        return forceVector;                             
+     }
+
+     public boolean shouldApplyThrustForce(){
+        for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList){
+            if(otherPlanets.getName().equals("Earth")){
+                double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
+                + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
+                + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
+                if(euclideanDist<=otherPlanets.getRadius()){ //check 
+                    return true;
+                }
+            }
+            if(otherPlanets.getName().equals("Titan")){
+                double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
+                + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
+                + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
+                if(euclideanDist<=200){  //check 
+                    return true;
+                }
+            } 
+        }
+        return false;
+    }
+    
+}
