@@ -25,6 +25,7 @@ public class NumericalMethods {
 
     public static void eulersMethod(double timeStep) {
 
+
         // in this loop the velocity and position of the planet is calculated for
         // each time step
         ArrayList<Planet> newPos = null;
@@ -48,6 +49,8 @@ public class NumericalMethods {
             planetscopy.setPosition(newPosition);
 
 
+
+
         }
 
         CosmicEntityPanelEnv.planetsList = (ArrayList<Planet>) newPos.clone();
@@ -58,6 +61,7 @@ public class NumericalMethods {
         ArrayList<Planet> newPlanets = null;
         newPlanets = (ArrayList<Planet>) CosmicEntityPanelEnv.planetsList.clone();
 
+
         for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
             // Calculate new positions for each planet
             Planet planet = CosmicEntityPanelEnv.planetsList.get(j);
@@ -66,21 +70,24 @@ public class NumericalMethods {
 
             // Calculate the new velocity
             double[] newVelocity = NumericalMethods.nextStep(planetsCopy.getVelocity(), acceleration, timeStep);
-            planetsCopy.setVelocity(newVelocity);
+//            planetsCopy.setVelocity(newVelocity);
 
             // Calculate the new position
             double[] newPosition = NumericalMethods.nextStep(planetsCopy.getPosition(), planetsCopy.getVelocity(),
                     timeStep);
 
-            planetsCopy.setPosition(newPosition);
+//            planetsCopy.setPosition(newPosition);
 
-            double[] nextAcceleration = PhysicsState.getAccelerationVector(planetsCopy);
+            Planet dummyPlanet = new Planet(newPosition, newVelocity, planetsCopy.getMass(), planetsCopy.getMass(), planetsCopy.getName(), null);
+
+            double[] nextAcceleration = PhysicsState.getAccelerationVector(dummyPlanet);
             double[] nextNewVelocity = new double[3];
             double[] nextNewPosition = new double[3];
 
             for (int i = 0; i < nextNewPosition.length; i++) {
                 nextNewVelocity[i] = planet.getVelocity()[i] + ((timeStep/2) * (acceleration[i] + nextAcceleration[i]));
-                nextNewPosition[i] = planet.getPosition()[i] + ((timeStep/2) * (newVelocity[i] + nextNewVelocity[i]));
+                nextNewPosition[i] = planet.getPosition()[i] + ((timeStep/2) * (planet.getVelocity()[i] + nextNewVelocity[i]));
+
             }
             planetsCopy.setVelocity(nextNewVelocity);
             planetsCopy.setPosition(nextNewPosition);
@@ -89,5 +96,36 @@ public class NumericalMethods {
 
         CosmicEntityPanelEnv.planetsList = (ArrayList<Planet>) newPlanets.clone();
 
+    }
+
+    public static void taylorsSeriesSecond(int timeStep){
+        ArrayList<Planet> newPos = null;
+        newPos = (ArrayList<Planet>) CosmicEntityPanelEnv.planetsList.clone();
+
+        for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
+            // Calculate new positions for each planet
+            Planet planets = CosmicEntityPanelEnv.planetsList.get(j);
+            Planet planetscopy = newPos.get(j);
+            double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
+
+            // Calculate the new velocity
+            double[] newVelocity = NumericalMethods.nextStep(planetscopy.getVelocity(),  acceleration, timeStep);
+            planetscopy.setVelocity(newVelocity);
+
+            // Calculate the new position
+            double[] newPosition = new double[3];
+
+            for (int i = 0; i < newPosition.length; i++) {
+                newPosition[i] = planetscopy.getPosition()[i] + timeStep*planets.getVelocity()[i] + (Math.pow(timeStep, 2)/2) * acceleration[i];
+            }
+
+            planetscopy.setPosition(newPosition);
+
+
+
+
+        }
+
+        CosmicEntityPanelEnv.planetsList = (ArrayList<Planet>) newPos.clone();
     }
 }

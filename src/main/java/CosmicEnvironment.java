@@ -33,7 +33,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     }
 
     public void gameLoop(CosmicEntityPanelEnv panel) {
-        for (int index = 0; index < 365 * 24; index++) {
+        for (int index = 0; index < 366 * 24; index++) {
 
             panel.repaint(); // Redraw the panel
 
