@@ -1,4 +1,4 @@
-package main.java.phase1;
+package main.java;
 
 public class PhysicsStateSpaceship {
     public static double[] getGravitationalForce(Planet planet,double time) {
