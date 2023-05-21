@@ -33,7 +33,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     }
 
     public void gameLoop(CosmicEntityPanelEnv panel) {
-        for (int index = 0; index < 366 * 24; index++) {
+        for (int index = 0; index < 366 * 24*100; index++) {
 
             panel.repaint(); // Redraw the panel
 
@@ -41,12 +41,12 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             panel.updateEntityPosition();
 
             if (index % (31*24) == 0) {
-                System.out.println("It is the " + (index/24) + "day");
+                System.out.println("It is the " + (index/(60*24)) + "day");
                 System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
             }
 
             try {
-                Thread.sleep(1); // Pause for 50 milliseconds
+                Thread.sleep(0); // Pause for 50 milliseconds
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

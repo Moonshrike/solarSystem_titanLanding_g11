@@ -66,7 +66,7 @@ public class GetData {
     private Planet createPlanet(String line) throws IOException {
         Planet planet;
         String[] tempSplit = line.split("\\|");
-        System.out.println("loading : " + line);
+//        System.out.println("loading : " + line);
         String name = tempSplit[0];
         double[] position = { Double.valueOf(tempSplit[1]), Double.valueOf(tempSplit[2]),
                 Double.valueOf(tempSplit[3]) };
