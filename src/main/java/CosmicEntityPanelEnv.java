@@ -38,7 +38,7 @@ public class CosmicEntityPanelEnv extends JPanel {
             System.out.println("Error occurred: " + e.getMessage());
         }
 
-        CollisionBody spaceship = new Spaceship(new double[] {-8.82e07, -3.82e07, 0}, new double[] {0, 0, 0}, 1000000, 10, "Spaceship", image);
+        CollisionBody spaceship = new Spaceship(new double[] {-8.82e07, -3.82e07, 0}, new double[] {5.75e01, 0, 0}, 1000000000, 10, "Spaceship", image);
         planetsList.add(spaceship);
     }
 

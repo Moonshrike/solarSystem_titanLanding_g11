@@ -58,8 +58,8 @@ public class NumericalMethods {
     }
 
     public static void improvedEulersMethod(double timeStep) {
-        ArrayList<Planet> newPlanets = null;
-        newPlanets = (ArrayList<Planet>) CosmicEntityPanelEnv.planetsList.clone();
+        ArrayList<CollisionBody> newPlanets = null;
+        newPlanets = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
 
 
         for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
@@ -76,9 +76,14 @@ public class NumericalMethods {
             double[] newPosition = NumericalMethods.nextStep(planetsCopy.getPosition(), planetsCopy.getVelocity(),
                     timeStep);
 
+            CollisionBody dummyPlanet = null;
 //            planetsCopy.setPosition(newPosition);
+            if (planetsCopy.getName().equals("Spaceship")) {
+                dummyPlanet = new Spaceship(newPosition, newVelocity, planetsCopy.getMass(), planetsCopy.getMass(), planetsCopy.getName(), null);
 
-            Planet dummyPlanet = new Planet(newPosition, newVelocity, planetsCopy.getMass(), planetsCopy.getMass(), planetsCopy.getName(), null);
+            } else {
+                dummyPlanet = new Planet(newPosition, newVelocity, planetsCopy.getMass(), planetsCopy.getMass(), planetsCopy.getName(), null);
+            }
 
             double[] nextAcceleration = PhysicsState.getAccelerationVector(dummyPlanet);
             double[] nextNewVelocity = new double[3];
