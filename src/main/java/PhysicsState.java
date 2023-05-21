@@ -5,7 +5,6 @@ public class PhysicsState {
     public static double[] getGravitationalForce(CollisionBody planet) {
         double[] gravitionVector = new double[3];
         final double G = 6.6743 * Math.pow(10, -20);
-
         outer: for (CollisionBody otherPlanet : CosmicEntityPanelEnv.planetsList) {
             if ((planet.getName().equals("Sun"))) {
                 continue outer;
@@ -20,6 +19,14 @@ public class PhysicsState {
                             * ((planet.getPosition()[i] - otherPlanet.getPosition()[i])
                             / Math.pow(Math.sqrt(euclideanDist), 3));
                 }
+            }
+            if(planet.getName().equals("Spaceship")){
+                for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
+                    if(planet.shouldApplyThrustForce(otherPlanets)){
+                        gravitionVector=planet.updateForceVector(gravitionVector,otherPlanets);
+                        break;
+                    }
+                }  
             }
         }
 

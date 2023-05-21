@@ -107,7 +107,7 @@ public class Spaceship implements CollisionBody {
             }  
             return forceVector;// we obtain a 3d vector
     }
-    private boolean shouldApplyThrustForce(CollisionBody otherPlanets) {
+    public boolean shouldApplyThrustForce(CollisionBody otherPlanets) {
         double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
         + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
         + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);

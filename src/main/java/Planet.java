@@ -66,4 +66,16 @@ public class Planet implements CollisionBody{
     public boolean collide() {
         return false;
     }
+
+    @Override
+    public boolean shouldApplyThrustForce(CollisionBody body) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'shouldApplyThrustForce'");
+    }
+
+    @Override
+    public double[] updateForceVector(double[] arr, CollisionBody body) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'updateForceVector'");
+    }
 }

@@ -16,4 +16,8 @@ public interface CollisionBody {
     void setVelocity(double[] vel);
     void setPosition(double[] pos);
 
+    boolean shouldApplyThrustForce(CollisionBody body);
+    double[] updateForceVector(double[] arr,CollisionBody body);
+
+
 }
