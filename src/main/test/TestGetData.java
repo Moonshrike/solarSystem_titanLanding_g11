@@ -16,7 +16,7 @@ public class TestGetData {
     public void testGetData() throws IOException {
         
         GetData getData = new GetData();
-        Planet sun = getData.getDataPlanet(GetData.PlanetName.SUN);
+        Planet sun = getData.getPlanet(GetData.PlanetName.SUN);
         
         assertNotNull("Sun should not be null",sun);
         assertEquals("Sun", sun.getName());
