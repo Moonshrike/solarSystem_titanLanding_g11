@@ -1,6 +1,7 @@
 package main.java;
 
 import java.awt.*;
+import java.awt.geom.Ellipse2D;
 
 public class Spaceship implements CollisionBody {
 
@@ -150,7 +151,17 @@ public class Spaceship implements CollisionBody {
 
     @Override
     public void draw(Graphics g) {
+        Graphics2D g2 = (Graphics2D) g;
+        Shape shape = new Ellipse2D.Double(position[0], position[1], radius * 2, radius * 2);
 
+        if (image != null) {
+            int imgWidth = (int) (this.radius * 2);
+            int imgHeight = (int) (this.radius * 2);
+            double imgX = this.position[0] / 3000000;
+            double imgY = this.position[1] / 3000000;
+
+            g.drawImage(image, (int) ( imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
+        }
     }
 
     //  public boolean shouldApplyThrustForce(){

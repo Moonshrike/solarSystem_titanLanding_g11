@@ -33,12 +33,12 @@ public class CosmicEntityPanelEnv extends JPanel {
         BufferedImage image = null;
         try {
             // Read image from file
-            image = ImageIO.read(new File("src/main/resources/suntest.png"));
+            image = ImageIO.read(new File("src/main/resources/Uranus.png"));
         } catch (IOException e) {
             System.out.println("Error occurred: " + e.getMessage());
         }
 
-        CollisionBody spaceship = new Spaceship(new double[] {-3.82e07, -3.82e07, 0}, new double[] {0, 0, 0}, 1000000, 50, "Spaceship", image);
+        CollisionBody spaceship = new Spaceship(new double[] {-8.82e07, -3.82e07, 0}, new double[] {0, 0, 0}, 1000000, 10, "Spaceship", image);
         planetsList.add(spaceship);
     }
 
