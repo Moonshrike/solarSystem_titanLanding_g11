@@ -5,7 +5,7 @@ import java.awt.geom.Ellipse2D;
 
 public class Spaceship implements CollisionBody {
 
-    private double mass;
+    private double mass = 50000;
     private double radius;
     private String name = "Spaceship";
     private Image image;
@@ -29,16 +29,16 @@ public class Spaceship implements CollisionBody {
 
     @Override
     public void setVelocity(double[] vel) {
-
+        this.velocity = vel;
     }
 
     @Override
     public void setPosition(double[] pos) {
-
+        this.position = pos;
     }
 
     public double getMass(){
-        return 50000;
+        return mass;
     }
 
     @Override
