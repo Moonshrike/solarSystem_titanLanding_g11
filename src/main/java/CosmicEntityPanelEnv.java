@@ -27,20 +27,6 @@ public class CosmicEntityPanelEnv extends JPanel {
     Planet spaceship;
     public static ArrayList<Planet> planetsList;
 
-    /////////////////
-    Image imgSun;
-    Image imgMercury;
-    Image imgVenus;
-    Image imgEarth;
-    Image imgMoon;
-    Image imgMars;
-    Image imgJupiter;
-    Image imgSaturn;
-    Image imgTitan;
-    Image imgNeptune;
-    Image imgUranus;
-    Image imgSpaceShip;
-
     Image backgroundImage;
 
     // EulerSolver pos;
