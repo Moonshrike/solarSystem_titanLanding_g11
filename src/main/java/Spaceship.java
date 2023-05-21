@@ -27,22 +27,24 @@ public class Spaceship {
        public  double distTravelled(){
         return 0;
        }
-    
+       
+       //check 
        public  double getImpulse(double stepSize){
         double imp = (stepSize)*this.thrust;
         return imp;
        }
-    
+       // use impulse only when thrust is applied
        // integration in manual
        public double getVelImp(double stepSize){
         double vel = (getImpulse(stepSize))/getMass();
-        return vel;
+        return vel; 
         //add this velocity to velocity calcuated from Euler or other solvers
        }
        public void updateVelocity(double stepSize){
-
+        
        }
        public void updatePosition(double stepSize){
+
 
        }
     
@@ -63,15 +65,32 @@ public class Spaceship {
             for (int i = 0; i < forceVector.length; i++) {
                 forceVector[i] = -forceVector[i];
             }
-            if(shouldApplyThrustForce()){
-                for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList) {
+            for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList) {
+                if(shouldApplyThrustForce(otherPlanets)){
                     forceVector=updateForceVector(forceVector,otherPlanets);
+                    break;
                 }
-            }
-            
+            }  
             return forceVector;// we obtain a 3d vector
     }
-     private double[] updateForceVector(double[] forceVector,Planet planet) {
+    private boolean shouldApplyThrustForce(Planet otherPlanets) {
+        double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
+        + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
+        + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
+        if(otherPlanets.getName().equals("Earth")){
+            if(euclideanDist<=otherPlanets.getRadius()){   //check 
+                return true;
+            }
+        }
+        if(otherPlanets.getName().equals("Titan")){
+            if(euclideanDist<=200){  //check 
+                return true;
+            }
+        } 
+        return false;
+    }
+          
+    private double[] updateForceVector(double[] forceVector,Planet planet) {
         double differenceXCoordinate=Math.abs(getVelocity()[0]-planet.getVelocity()[0]);
         double differenceYCoordinate=Math.abs(getVelocity()[1]-planet.getVelocity()[1]);
         double differenceZCoordinate=Math.abs(getVelocity()[2]-planet.getVelocity()[2]);
@@ -91,26 +110,22 @@ public class Spaceship {
         return forceVector;                             
      }
 
-     public boolean shouldApplyThrustForce(){
-        for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList){
-            if(otherPlanets.getName().equals("Earth")){
-                double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
-                + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
-                + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
-                if(euclideanDist<=otherPlanets.getRadius()){ //check 
-                    return true;
-                }
-            }
-            if(otherPlanets.getName().equals("Titan")){
-                double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
-                + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
-                + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
-                if(euclideanDist<=200){  //check 
-                    return true;
-                }
-            } 
-        }
-        return false;
-    }
-    
+    //  public boolean shouldApplyThrustForce(){
+    //     for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList){
+    //         double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
+    //             + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
+    //             + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
+    //         if(otherPlanets.getName().equals("Earth")){
+    //             if(euclideanDist<=otherPlanets.getRadius()){ //check 
+    //                 return true;
+    //             }
+    //         }
+    //         if(otherPlanets.getName().equals("Titan")){
+    //             if(euclideanDist<=200){  //check 
+    //                 return true;
+    //             }
+    //         } 
+    //     }
+    //     return false;
+    // }   
 }
