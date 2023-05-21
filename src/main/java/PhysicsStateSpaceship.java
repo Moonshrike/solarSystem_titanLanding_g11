@@ -4,7 +4,7 @@ public class PhysicsStateSpaceship {
     public static double[] getGravitationalForce(Planet planet,double time) {
         double[] gravitionVector = new double[3];
         final double G = 6.6743 * Math.pow(10, -20);
-        outer: for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList) {
+        outer: for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
             if ((planet.getName().equals("Sun"))) {
                 continue outer;
             }

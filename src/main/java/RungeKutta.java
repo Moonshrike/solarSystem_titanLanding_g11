@@ -2,7 +2,7 @@ package main.java;
 
 public class RungeKutta {
         public static void rungeKutta4(int timeStep) {
-            for (Planet planets : CosmicEntityPanelEnv.planetsList) {
+            for (CollisionBody planets : CosmicEntityPanelEnv.planetsList) {
                 double[] force = PhysicsState.getGravitationalForce(planets);
                 double[] accel = new double[3];
                 double[] oldVelocity = planets.getVelocity();

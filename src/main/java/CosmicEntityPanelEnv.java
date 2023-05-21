@@ -16,7 +16,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     final GetData getData = new GetData();
 
 
-    public static ArrayList<Planet> planetsList;
+    public static ArrayList<CollisionBody> planetsList;
 
     Image backgroundImage;
 
@@ -27,7 +27,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     public CosmicEntityPanelEnv() {
         // this.pos = new EulerSolver();
 
-        planetsList = new GetData().getPlanetList();         
+        planetsList = new GetData().getPlanetList();
+//        planetsList.add;
     }
 
     @Override
@@ -54,7 +55,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         super.paintComponent(g);
         this.setBackground(Color.black);
 
-        for(Planet p : planetsList) {
+        for(CollisionBody p : planetsList) {
             p.draw(g);
         }
     }

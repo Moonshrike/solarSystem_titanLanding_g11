@@ -2,11 +2,11 @@ package main.java;
 
 public class PhysicsState {
 
-    public static double[] getGravitationalForce(Planet planet) {
+    public static double[] getGravitationalForce(CollisionBody planet) {
         double[] gravitionVector = new double[3];
         final double G = 6.6743 * Math.pow(10, -20);
 
-        outer: for (Planet otherPlanet : CosmicEntityPanelEnv.planetsList) {
+        outer: for (CollisionBody otherPlanet : CosmicEntityPanelEnv.planetsList) {
             if ((planet.getName().equals("Sun"))) {
                 continue outer;
             }
@@ -27,7 +27,7 @@ public class PhysicsState {
     }
 
 
-    public static double[] getAccelerationVector(Planet planet) {
+    public static double[] getAccelerationVector(CollisionBody planet) {
         double[] gravity = getGravitationalForce(planet);
         double mass = planet.getMass();
         double[] accelerationVector = new double[3];

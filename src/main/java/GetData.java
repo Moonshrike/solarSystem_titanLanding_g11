@@ -38,9 +38,9 @@ public class GetData {
 
     }
 
-    public ArrayList<Planet> getPlanetList() {
+    public ArrayList<CollisionBody> getPlanetList() {
 
-        ArrayList<Planet> planets = new ArrayList<>();
+        ArrayList<CollisionBody> planets = new ArrayList<>();
 
         try {
 
