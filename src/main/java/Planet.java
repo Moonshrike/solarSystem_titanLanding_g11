@@ -3,7 +3,7 @@ package main.java;
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
 
-public class Planet {
+public class Planet implements CollisionBody{
     private double[] position;
     private double[] velocity;
     private final double mass;
@@ -61,5 +61,9 @@ public class Planet {
             g.drawImage(image, (int) ( imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
         }
     }
-    
+
+    @Override
+    public boolean collide() {
+        return false;
+    }
 }

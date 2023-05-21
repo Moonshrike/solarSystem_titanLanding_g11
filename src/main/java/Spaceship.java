@@ -1,12 +1,23 @@
 package main.java;
 
-public class Spaceship {
+import java.awt.*;
+
+public class Spaceship implements CollisionBody {
+
+    private double mass;
+    private double radius;
+    private String name = "Spaceship";
+    private Image image;
     private double[] position;
     private double[] velocity;
     private final double thrust=30000000;
-    public Spaceship(double[] position,double[] velocity){
-        this.position=position;
-        this.velocity=velocity;
+    public Spaceship(double[] position, double[] velocity, double mass, double radius, String name, Image image){
+        this.position = position;
+        this.velocity = velocity;
+        this.mass = mass;
+        this.radius = radius;
+        this.name=name;
+        this.image = image;
     }
     public double[] getPosition(){
         return this.position;
@@ -109,6 +120,11 @@ public class Spaceship {
         }
         return forceVector;                             
      }
+
+    @Override
+    public boolean collide() {
+        return false;
+    }
 
     //  public boolean shouldApplyThrustForce(){
     //     for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList){
