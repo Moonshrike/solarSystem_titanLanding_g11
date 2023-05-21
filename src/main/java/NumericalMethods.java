@@ -65,7 +65,7 @@ public class NumericalMethods {
         for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
             // Calculate new positions for each planet
             CollisionBody planet = CosmicEntityPanelEnv.planetsList.get(j);
-            Planet planetsCopy = newPlanets.get(j);
+            CollisionBody planetsCopy = newPlanets.get(j);
             double[] acceleration = PhysicsState.getAccelerationVector(planet); // we need the acceleration here
 
             // Calculate the new velocity
@@ -105,7 +105,7 @@ public class NumericalMethods {
         for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
             // Calculate new positions for each planet
             CollisionBody planets = CosmicEntityPanelEnv.planetsList.get(j);
-            Planet planetscopy = newPos.get(j);
+            CollisionBody planetscopy = newPos.get(j);
             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
             // Calculate the new velocity

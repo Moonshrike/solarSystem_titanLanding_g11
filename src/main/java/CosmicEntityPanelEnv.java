@@ -3,6 +3,7 @@ package main.java;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -28,7 +29,17 @@ public class CosmicEntityPanelEnv extends JPanel {
         // this.pos = new EulerSolver();
 
         planetsList = new GetData().getPlanetList();
-//        planetsList.add;
+
+        BufferedImage image = null;
+        try {
+            // Read image from file
+            image = ImageIO.read(new File("src/main/resources/suntest.png"));
+        } catch (IOException e) {
+            System.out.println("Error occurred: " + e.getMessage());
+        }
+
+        CollisionBody spaceship = new Spaceship(new double[] {-3.82e07, -3.82e07, 0}, new double[] {0, 0, 0}, 1000000, 50, "Spaceship", image);
+        planetsList.add(spaceship);
     }
 
     @Override
