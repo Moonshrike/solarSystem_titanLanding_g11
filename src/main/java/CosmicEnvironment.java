@@ -41,8 +41,9 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             panel.updateEntityPosition();
 
             if (index % (31*24) == 0) {
-                System.out.println("It is the " + (index/(60*24)) + "day");
-                System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
+//                System.out.println("It is the " + (index/(60*24)) + "day");
+//                System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
+                panel.getClosestDistance();
             }
 
             try {

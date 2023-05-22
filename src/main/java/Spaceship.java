@@ -124,7 +124,7 @@ public class Spaceship implements CollisionBody {
         return false;
     }
           
-    private double[] updateForceVector(double[] forceVector,CollisionBody planet) {
+    public double[] updateForceVector(double[] forceVector,CollisionBody planet) {
         double differenceXCoordinate=Math.abs(getVelocity()[0]-planet.getVelocity()[0]);
         double differenceYCoordinate=Math.abs(getVelocity()[1]-planet.getVelocity()[1]);
         double differenceZCoordinate=Math.abs(getVelocity()[2]-planet.getVelocity()[2]);

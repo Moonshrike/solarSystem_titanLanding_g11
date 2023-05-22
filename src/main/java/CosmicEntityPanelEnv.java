@@ -16,6 +16,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
     final GetData getData = new GetData();
 
+    public static CollisionBody spaceship;
+
 
     public static ArrayList<CollisionBody> planetsList;
 
@@ -33,12 +35,12 @@ public class CosmicEntityPanelEnv extends JPanel {
         BufferedImage image = null;
         try {
             // Read image from file
-            image = ImageIO.read(new File("src/main/resources/Uranus.png"));
+            image = ImageIO.read(new File("src/main/resources/Banana.png"));
         } catch (IOException e) {
             System.out.println("Error occurred: " + e.getMessage());
         }
 
-        CollisionBody spaceship = new Spaceship(new double[] {-8.82e07, -3.82e07, 0}, new double[] {5.75e01, 0, 0}, 1000000000, 10, "Spaceship", image);
+        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {41,39,0}, 50000,10, "Spaceship", image);
         planetsList.add(spaceship);
     }
 
@@ -74,17 +76,15 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
         NumericalMethods.improvedEulersMethod( 60);
+
 //        RungeKutta.rungeKutta4(60*60);
-        // double[] positionArr=getPositionVector(planets, 14*24*60*60);
-        // planets.getPosition()[0]=positionArr[0];
-        // planets.getPosition()[1]=positionArr[1];
 
     }
 
     public void getClosestDistance() {
 
-        Planet spaceship = getData.getPlanet(GetData.PlanetName.SPACESHIP);
-        Planet Titan = getData.getPlanet(GetData.PlanetName.TITAN);
+//        CollisionBody spaceship;
+        CollisionBody Titan = getData.getPlanet(GetData.PlanetName.TITAN);
 
 
         double newDistance = Math.sqrt(Math.pow(spaceship.getPosition()[0] - Titan.getPosition()[0], 2)

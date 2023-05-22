@@ -14,11 +14,27 @@ public class NumericalMethods {
      * @return funcUpd updated state of \3D value\
      */
 
-    public static double[] nextStep(double[] funcVal, double[] derVal, double h) {
+    public static double[] nextEulersStep(double[] funcVal, double[] derVal, double h) {
         double[] funcUpd = new double[3];
         for (int i = 0; i < 3; i++) {
             funcUpd[i] = funcVal[i] + derVal[i] * h;
         }
+
+        return funcUpd;
+    }
+
+    public static double[] nextImprovedEulersStep(double[] funcVal, double[] derVal, double h){
+        double[] funcUpd = new double[3];
+        double[] funcUpdNext = new double[3];
+        for (int i = 0; i < 3; i++) {
+            funcUpd[i] = funcVal[i] + derVal[i] * h;
+        }
+
+        for (int i = 0; i < 3; i++) {
+            funcUpdNext[i] = funcUpd[i] + derVal[i] * h;
+        }
+
+
 
         return funcUpd;
     }
@@ -38,18 +54,15 @@ public class NumericalMethods {
             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
             // Calculate the new velocity
-            double[] newVelocity = NumericalMethods.nextStep(planetscopy.getVelocity(),  acceleration, timeStep);
+            double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
              planetscopy.setVelocity(newVelocity);
 
              // Calculate the new position
-            double[] newPosition = NumericalMethods.nextStep(planetscopy.getPosition(),
+            double[] newPosition = NumericalMethods.nextEulersStep(planetscopy.getPosition(),
                     planetscopy.getVelocity(),
                     timeStep);
 
             planetscopy.setPosition(newPosition);
-
-
-
 
         }
 
@@ -69,11 +82,11 @@ public class NumericalMethods {
             double[] acceleration = PhysicsState.getAccelerationVector(planet); // we need the acceleration here
 
             // Calculate the new velocity
-            double[] newVelocity = NumericalMethods.nextStep(planetsCopy.getVelocity(), acceleration, timeStep);
+            double[] newVelocity = NumericalMethods.nextEulersStep(planetsCopy.getVelocity(), acceleration, timeStep);
 //            planetsCopy.setVelocity(newVelocity);
 
             // Calculate the new position
-            double[] newPosition = NumericalMethods.nextStep(planetsCopy.getPosition(), planetsCopy.getVelocity(),
+            double[] newPosition = NumericalMethods.nextEulersStep(planetsCopy.getPosition(), planetsCopy.getVelocity(),
                     timeStep);
 
             CollisionBody dummyPlanet = null;
@@ -114,7 +127,7 @@ public class NumericalMethods {
             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
             // Calculate the new velocity
-            double[] newVelocity = NumericalMethods.nextStep(planetscopy.getVelocity(),  acceleration, timeStep);
+            double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
             planetscopy.setVelocity(newVelocity);
 
             // Calculate the new position
@@ -126,8 +139,33 @@ public class NumericalMethods {
 
             planetscopy.setPosition(newPosition);
 
+        }
 
+        CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPos.clone();
+    }
 
+    public static void updateValues(double timeStep){
+        // in this loop the velocity and position of the planet is calculated for
+        // each time step
+        ArrayList<CollisionBody> newPos = null;
+        newPos = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
+
+        for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
+            // Calculate new positions for each planet
+            CollisionBody planets = CosmicEntityPanelEnv.planetsList.get(j);
+            CollisionBody planetscopy = newPos.get(j);
+            double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
+
+            // Calculate the new velocity
+            double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
+            planetscopy.setVelocity(newVelocity);
+
+            // Calculate the new position
+            double[] newPosition = NumericalMethods.nextEulersStep(planetscopy.getPosition(),
+                    planetscopy.getVelocity(),
+                    timeStep);
+
+            planetscopy.setPosition(newPosition);
 
         }
 

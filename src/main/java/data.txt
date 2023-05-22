@@ -10,4 +10,3 @@ Saturn|1.25e09|-7.60e08|-3.67e07|4.47e00| 8.24e00|-3.21e-01|5.68E+26|20|src/main
 Titan|1.25e09|-7.61e08|-3.63e07|9.00e00|1.11e01|-2.25e00|1.35E+23|10|src/main/resources/Titan.png
 Neptune|4.45e09|-3.98e08|-9.45e07|4.48e-01|5.45e00|-1.23e-01|1.02E+26|20|src/main/resources/Neptune.png
 Uranus|1.96e09|2.19e09|-1.72e07|-5.13e00|4.22e00|8.21e-02|8.68E+25|20|src/main/resources/Uranus.png
-spaceShip|-1.48E+08|-27793270|3.37E+04|41|39|0|50000|10|src/main/resources/Banana.png
