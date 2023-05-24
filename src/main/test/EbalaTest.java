@@ -7,11 +7,11 @@ public class EbalaTest {
    public void testEuler() {
     double[] funcVal = {1.0, 2.0, 3.0};
     double[] derVal = {2.0, 3.0, 4.0};
-    double[] ev = {1.2, 2.3, 3.4};
-    double[] result = NumericalMethods.eulersMethod(fv, dv, 0.1);
+    double[] expected = {1.2, 2.3, 3.4};
+    double[] result = NumericalMethods.eulersMethod(funcVal, derVal, 0.1);
 
     for (int i = 0; i < expected.length; i++) {
-        assertEquals(ev[i], result[i], 0.0001);
+        assertEquals(expected[i], result[i], 0.0001);
     }
 }
 
@@ -23,7 +23,7 @@ public class EbalaTest {
     double[] result = NumericalMethods.eulersMethod(funcVal, derVal, 0.1);
 
     for (int i = 0; i < expected.length; i++) {
-        assertEquals(ev[i], result[i], 0.0001); 
+        assertEquals(expected[i], result[i], 0.0001); 
     }
 }
 @Test
@@ -35,6 +35,8 @@ public class EbalaTest {
 
     for (int i = 0; i < expected.length; i++) {
         assertEquals(expected[i], result[i], 0.0001); 
+    }
+}
 @Test
    public void testEuler4() {
     double[] funcVal = {61623723, 616263, 81829211};
@@ -56,6 +58,7 @@ public class EbalaTest {
     for (int i = 0; i < expected.length; i++) {
         assertEquals(expected[i], result[i], 0.0001); 
 }
+   }
 @Test void testImprovedEuler(){
     double[] funcVal = {1.0, 2.0, 3.0};
     double[] derVal = {2.0, 3.0, 4.0};
