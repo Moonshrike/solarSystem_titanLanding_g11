@@ -74,13 +74,7 @@ public class Spaceship implements CollisionBody {
         return vel; 
         //add this velocity to velocity calcuated from Euler or other solvers
        }
-       public void updateVelocity(double stepSize){
-        
-       }
-       public void updatePosition(double stepSize){
 
-
-       }
     
     public double[] getTotalForce(){
         double[] forceVector=new double[3];
@@ -181,5 +175,16 @@ public class Spaceship implements CollisionBody {
     //         } 
     //     }
     //     return false;
-    // }   
+    // }
+
+    public double[] getDesiredVelocity(double[] vel, double time){
+
+        double[] desVel = new double[3];
+
+        for (int i = 0; i < desVel.length; i++) {
+            desVel[i] = vel[i]/time;
+        }
+
+        return null;
+    }
 }
