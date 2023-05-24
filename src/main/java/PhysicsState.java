@@ -43,4 +43,10 @@ public class PhysicsState {
         }
         return accelerationVector; // we obtain a 3d vector
     }
+
+    public static double euclideanDist(double x, double y, double z){
+        double result = Math.sqrt(Math.pow(x,2) + Math.pow(y, 2)+ Math.pow(z, 2));
+
+        return result;
+    }
 }

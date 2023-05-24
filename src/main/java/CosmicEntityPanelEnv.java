@@ -14,7 +14,7 @@ import java.util.ArrayList;
  */
 public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
-    final GetData getData = new GetData();
+    final static GetData getData = new GetData();
 
     public static CollisionBody spaceship;
 
@@ -40,7 +40,7 @@ public class CosmicEntityPanelEnv extends JPanel {
             System.out.println("Error occurred: " + e.getMessage());
         }
 
-        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {41,39,0}, 50000,10, "Spaceship", image);
+        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,10, "Spaceship", image);
         planetsList.add(spaceship);
     }
 

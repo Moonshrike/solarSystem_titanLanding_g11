@@ -110,6 +110,7 @@ public class NumericalMethods {
 
             }
             planetsCopy.setVelocity(nextNewVelocity);
+
             planetsCopy.setPosition(nextNewPosition);
 
         }
