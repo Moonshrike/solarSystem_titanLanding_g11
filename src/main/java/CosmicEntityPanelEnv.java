@@ -14,7 +14,7 @@ import java.util.ArrayList;
  */
 public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
-    final GetData getData = new GetData();
+    final PlanetFactory planetFactory = new PlanetFactory();
 
     public static CollisionBody spaceship;
 
@@ -30,7 +30,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     public CosmicEntityPanelEnv() {
         // this.pos = new EulerSolver();
 
-        planetsList = new GetData().getPlanetList();
+        planetsList = new PlanetFactory().getPlanetList();
 
         BufferedImage image = null;
         try {
@@ -56,7 +56,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
         System.out.println("The Sun position is the following: ");
 
-        Planet Sun = getData.getPlanet(GetData.PlanetName.SUN);
+        Planet Sun = planetFactory.getPlanet(PlanetFactory.PlanetName.SUN);
         pos = Sun.getPosition();
 
         return pos;
@@ -84,7 +84,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void getClosestDistance() {
 
 //        CollisionBody spaceship;
-        CollisionBody Titan = getData.getPlanet(GetData.PlanetName.TITAN);
+        CollisionBody Titan = planetFactory.getPlanet(PlanetFactory.PlanetName.TITAN);
 
 
         double newDistance = Math.sqrt(Math.pow(spaceship.getPosition()[0] - Titan.getPosition()[0], 2)
