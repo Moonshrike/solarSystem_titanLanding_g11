@@ -23,18 +23,11 @@ public class NumericalMethods {
         return funcUpd;
     }
 
-    public static double[] nextImprovedEulersStep(double[] funcVal, double[] derVal, double h){
+    public static double[] nextImprovedEulersStep(double[] funcVal, double[] derVal, double[] derValNextApprox, double h){
         double[] funcUpd = new double[3];
-        double[] funcUpdNext = new double[3];
         for (int i = 0; i < 3; i++) {
-            funcUpd[i] = funcVal[i] + derVal[i] * h;
+            funcUpd[i] = funcVal[i] + (h/2)*(derVal[i] + derValNextApprox[i]);
         }
-
-        for (int i = 0; i < 3; i++) {
-            funcUpdNext[i] = funcUpd[i] + derVal[i] * h;
-        }
-
-
 
         return funcUpd;
     }
@@ -55,12 +48,20 @@ public class NumericalMethods {
 
             // Calculate the new velocity
             double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
+//            if(){
+//                double[] thrustVel = calculateThrust();
+//                for(){
+//                    newVelocity[i] += thrustVel[i];
+//                }
+//            }
              planetscopy.setVelocity(newVelocity);
 
              // Calculate the new position
             double[] newPosition = NumericalMethods.nextEulersStep(planetscopy.getPosition(),
                     planetscopy.getVelocity(),
                     timeStep);
+
+
 
             planetscopy.setPosition(newPosition);
 
@@ -79,6 +80,7 @@ public class NumericalMethods {
             // Calculate new positions for each planet
             CollisionBody planet = CosmicEntityPanelEnv.planetsList.get(j);
             CollisionBody planetsCopy = newPlanets.get(j);
+
             double[] acceleration = PhysicsState.getAccelerationVector(planet); // we need the acceleration here
 
             // Calculate the new velocity
