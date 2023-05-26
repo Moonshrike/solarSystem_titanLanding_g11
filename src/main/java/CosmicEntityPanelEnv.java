@@ -17,7 +17,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     final static GetData getData = new GetData();
 
     public static CollisionBody spaceship;
-
+    public static CollisionBody Titan;
+    public static double[] spaceshipVelocity = {41, 39, 0} ;
 
     public static ArrayList<CollisionBody> planetsList;
 
@@ -28,6 +29,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     public double closestDistance = 1605599076; // initial distance between Titan and the spaceship
 
     public CosmicEntityPanelEnv() {
+
         // this.pos = new EulerSolver();
 
         planetsList = new GetData().getPlanetList();
@@ -40,8 +42,10 @@ public class CosmicEntityPanelEnv extends JPanel {
             System.out.println("Error occurred: " + e.getMessage());
         }
 
-        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,10, "Spaceship", image);
+        Titan = getData.getPlanet(GetData.PlanetName.TITAN);
+        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {spaceshipVelocity[0],spaceshipVelocity[1],spaceshipVelocity[2]}, 50000,10, "Spaceship", image);
         planetsList.add(spaceship);
+        
     }
 
     @Override
@@ -84,8 +88,6 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void getClosestDistance() {
 
 //        CollisionBody spaceship;
-        CollisionBody Titan = getData.getPlanet(GetData.PlanetName.TITAN);
-
 
         double newDistance = Math.sqrt(Math.pow(spaceship.getPosition()[0] - Titan.getPosition()[0], 2)
                 + Math.pow(spaceship.getPosition()[1] - Titan.getPosition()[1], 2)
@@ -93,10 +95,14 @@ public class CosmicEntityPanelEnv extends JPanel {
 
         if (newDistance < closestDistance) {
             closestDistance = newDistance;
-            System.out.println(closestDistance);
         }
-
-        // System.out.println(newDistance);
     }
 
+    public void init(double[] velocity) {
+
+        planetsList = new GetData().getPlanetList();
+        spaceship.setPosition(new double[] {-1.48E+08,-27793270,3.37E+04});
+        spaceship.setVelocity(velocity);
+        planetsList.add(spaceship);
+    }
 }
