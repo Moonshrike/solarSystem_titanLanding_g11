@@ -16,6 +16,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
     final static GetData getData = new GetData();
 
+    public static int timeStep = 60;
+
     public static CollisionBody spaceship;
     public static CollisionBody Titan;
     public static double[] spaceshipVelocity = {41, 39, 0} ;
@@ -27,6 +29,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     // EulerSolver pos;
 
     public double closestDistance = 1605599076; // initial distance between Titan and the spaceship
+    public boolean closestDistanceReached = false;
 
     public CosmicEntityPanelEnv() {
 
@@ -79,7 +82,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition() {
 
-        NumericalMethods.improvedEulersMethod( 60);
+        NumericalMethods.improvedEulersMethod(timeStep);
 
 //        RungeKutta.rungeKutta4(60*60);
 
@@ -95,6 +98,8 @@ public class CosmicEntityPanelEnv extends JPanel {
 
         if (newDistance < closestDistance) {
             closestDistance = newDistance;
+        } else{
+            closestDistanceReached = true;
         }
     }
 
@@ -104,5 +109,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         spaceship.setPosition(new double[] {-1.48E+08,-27793270,3.37E+04});
         spaceship.setVelocity(velocity);
         planetsList.add(spaceship);
+        closestDistanceReached = false;
+        closestDistance = 1605599076;
     }
 }
