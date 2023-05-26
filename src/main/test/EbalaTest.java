@@ -1,4 +1,8 @@
+package main.test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import main.java.NumericalMethods;
 import org.junit.jupiter.api.Test;
 public class EbalaTest {
 
