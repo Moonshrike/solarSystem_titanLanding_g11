@@ -7,6 +7,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * The class CosmicEntityPanelEnv is created to store celestial objects and
@@ -20,7 +21,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public static CollisionBody spaceship;
     public static CollisionBody Titan;
-    public static double[] spaceshipVelocity = {41, 39, 0} ;
+    public static double[] spaceshipVelocity = {41, 39, 0} ; // unused to apply thrust
 
     public static ArrayList<CollisionBody> planetsList;
 
@@ -46,8 +47,11 @@ public class CosmicEntityPanelEnv extends JPanel {
         }
 
         Titan = getData.getPlanet(GetData.PlanetName.TITAN);
-        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {spaceshipVelocity[0],spaceshipVelocity[1],spaceshipVelocity[2]}, 50000,10, "Spaceship", image);
+//        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {spaceshipVelocity[0],spaceshipVelocity[1],spaceshipVelocity[2]}, 50000,10, "Spaceship", image);
+        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,10, "Spaceship", image);
+        SpacetripProcess.launch((Spaceship) spaceship);
         planetsList.add(spaceship);
+        System.out.println(Arrays.toString(spaceship.getVelocity()));
         
     }
 
@@ -82,7 +86,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition() {
 
-        NumericalMethods.improvedEulersMethod(timeStep);
+        NumericalMethods.eulersMethod(timeStep);
 
 //        RungeKutta.rungeKutta4(60*60);
 
@@ -101,6 +105,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         } else{
             closestDistanceReached = true;
         }
+        System.out.println(newDistance);
     }
 
     public void init(double[] velocity) {

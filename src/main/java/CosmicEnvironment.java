@@ -8,6 +8,8 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     final static int FRAME_WIDTH = 1200;
     final static int FRAME_HEIGHT = 800;
 
+    public static int time;
+
     public static void main(String[] args) {
 
         CosmicEnvironment game = new CosmicEnvironment();
@@ -32,18 +34,21 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
     }
 
+    public static double getTime(){
+        return time;
+    }
     public void gameLoop(CosmicEntityPanelEnv panel) {
-        for (int index = 0; index < 366 * 24*100; index++) {
+        for (time = 0; time < 366 * 24 * 60; time++) {
 
             panel.repaint(); // Redraw the panel
 
             // Move the entity
             panel.updateEntityPosition();
 
-            if (index % (31*24) == 0) {
-//                System.out.println("It is the " + (index/(60*24)) + "day");
+            if (time % (31*24) == 0) {
+//                System.out.println("It is the day No." + (time/(60*24)) + "!");
 //                System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
-                panel.getClosestDistance();
+//                panel.getClosestDistance();
             }
 
             try {

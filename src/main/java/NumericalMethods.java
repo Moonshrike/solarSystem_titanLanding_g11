@@ -48,13 +48,17 @@ public class NumericalMethods {
 
             // Calculate the new velocity
             double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
-//            if(){
-//                double[] thrustVel = calculateThrust();
-//                for(){
-//                    newVelocity[i] += thrustVel[i];
-//                }
-//            }
-             planetscopy.setVelocity(newVelocity);
+
+
+            if (planetscopy.getName().equals("Spaceship") && CosmicEnvironment.getTime() > 80 && false){
+                planetscopy.setVelocity(SpacetripProcess.thrust((Spaceship) planetscopy,newVelocity, CosmicEnvironment.getTime()));
+//                System.out.println(1);
+            } else {
+                planetscopy.setVelocity(newVelocity);
+//                System.out.println(2);
+            }
+            planetscopy.setVelocity(newVelocity);
+
 
              // Calculate the new position
             double[] newPosition = NumericalMethods.nextEulersStep(planetscopy.getPosition(),

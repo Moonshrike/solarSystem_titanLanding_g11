@@ -201,26 +201,25 @@ public class Spaceship implements CollisionBody {
     public void applyThrust(double[] reqVel){
 
     }
-    public void applyThrustUntilRequiredVelVectorIsReached(double[] reqVel){
+    public double[] impulseApplier(double[] reqVel){
         double[] impulse = new double[3];
         double[] updatedVel = new double[3];
 
         for (int i = 0; i < impulse.length; i++) {
-            impulse[i] = this.getMass() * (this.getVelocity()[i] - reqVel[i]);
+            impulse[i] = this.getMass() * (reqVel[i] - this.getVelocity()[i]);
         }
 
         double impulseNorm = PhysicsState.euclideanDist(impulse[0], impulse[1], impulse[2]);
 
         if (impulseNorm <= thrust*60){
             for (int i = 0; i < impulse.length; i++) {
-                updatedVel[i] = this.getVelocity()[i] + impulse[i];
+                updatedVel[i] = this.getVelocity()[i] + impulse[i]/this.getMass();
             }
         } else { // do the magnitude thing
             for (int i = 0; i < impulse.length; i++) {
-                updatedVel[i] = this.getVelocity()[i] + ((impulse[i]/impulseNorm)*thrust);
+                updatedVel[i] = this.getVelocity()[i] + ((impulse[i]/impulseNorm)*thrust)/this.getMass();
             }
         }
-
-        setVelocity(updatedVel);
+        return updatedVel;
     }
 }
