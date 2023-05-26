@@ -1,5 +1,7 @@
 package main.java;
 
+import java.util.Arrays;
+
 public class PhysicsState {
 
     public static double[] getGravitationalForce(CollisionBody planet) {
@@ -10,16 +12,19 @@ public class PhysicsState {
                 continue outer;
             }
 
-            if (!otherPlanet.getName().equals(planet.getName())) {
+            if (!otherPlanet.getName().equals(planet.getName()) && !otherPlanet.getName().equals("Spaceship")) { // put: !otherPlanet.getName().equals("Spaceship") in emergency
+
                 double euclideanDist = Math.pow(planet.getPosition()[0] - otherPlanet.getPosition()[0], 2)
                         + Math.pow(planet.getPosition()[1] - otherPlanet.getPosition()[1], 2)
                         + Math.pow(planet.getPosition()[2] - otherPlanet.getPosition()[2], 2);
                 for (int i = 0; i < 3; i++) {
                     gravitionVector[i] -= (G * otherPlanet.getMass() * planet.getMass())
-                            * ((planet.getPosition()[i] - otherPlanet.getPosition()[i])
-                            / Math.pow(Math.sqrt(euclideanDist), 3));
+                            * (((planet.getPosition()[i] - otherPlanet.getPosition()[i])
+                            / Math.pow(Math.sqrt(euclideanDist), 3)));
                 }
             }
+//            if(planet.getName().equals("Titan"))
+//                System.out.println(euclideanDist(gravitionVector[0], gravitionVector[1], gravitionVector[2]));
 //            if(planet.getName().equals("Spaceship")){
 //                for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
 //                    if(planet.shouldApplyThrustForce(otherPlanets)){

@@ -16,12 +16,16 @@ public class SpacetripProcess {
         }
     }
 
-    public static double[] thrust(Spaceship s, double currentTime){
-        double[] distance = {1.3587691822324224E9, -4.9851664467095464E8, -4.5062949970974445E7};
+    public static double[] thrustToTitan(Spaceship s, double currentTime){
+
+        CollisionBody Titan = CosmicEntityPanelEnv.planetsList.get(8);
+        double[] pos = Titan.getPosition();
+
+        double[] distance = new double[3]; //{1.3568028806840527E9, -5.065585905876399E8, -4.482037249484805E7};
         for (int i = 0; i < 3; i++) {
-            distance[i] -= s.getPosition()[i];
+            distance[i] = pos[i] - s.getPosition()[i];
         }
-        double timeToReach = 350 - currentTime;
+        double timeToReach = 340 - currentTime;
         if (timeToReach == 0)
             timeToReach = 1;
 

@@ -17,7 +17,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
     final static GetData getData = new GetData();
 
-    public static int timeStep = 60;
+    public static int timeStep = 1 * 60; // one minute
 
     public static CollisionBody spaceship;
     public static CollisionBody Titan;

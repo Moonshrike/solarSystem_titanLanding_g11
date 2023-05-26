@@ -49,9 +49,9 @@ public class NumericalMethods {
 
             // Calculate the new velocity
             double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);;
-            if (planetscopy instanceof Spaceship && (CosmicEnvironment.getTime() >= 150 && CosmicEnvironment.getTime() < 151)) {
+            if (planetscopy instanceof Spaceship && ((CosmicEnvironment.getTime() >= 150 && CosmicEnvironment.getTime() < 151)|| (CosmicEnvironment.getTime() >= 200 && CosmicEnvironment.getTime() < 340))) {
 //                System.out.println(Arrays.toString(planets.getVelocity()));
-                newVelocity = (SpacetripProcess.thrust((Spaceship) planetscopy, CosmicEnvironment.getTime()));
+                newVelocity = (SpacetripProcess.thrustToTitan((Spaceship) planetscopy, CosmicEnvironment.getTime()));
 //                System.out.println(1);
             }
 
