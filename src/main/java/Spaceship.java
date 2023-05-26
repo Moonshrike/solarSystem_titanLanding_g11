@@ -2,6 +2,7 @@ package main.java;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
+import java.util.Arrays;
 
 public class Spaceship implements CollisionBody {
 
@@ -177,12 +178,12 @@ public class Spaceship implements CollisionBody {
     //     return false;
     // }
 
-    public double[] getDesiredVelocity(double[] vel, double time){
+    public double[] getDesiredVelocity(double[] distance, double time){
 
         double[] desVel = new double[3];
 
         for (int i = 0; i < desVel.length; i++) {
-            desVel[i] = vel[i]/time;
+            desVel[i] = distance[i]/(time*60*60*24);
         }
 
         return desVel;
@@ -198,9 +199,6 @@ public class Spaceship implements CollisionBody {
         setVelocity(reqVel);
     }
 
-    public void applyThrust(double[] reqVel){
-
-    }
     public double[] impulseApplier(double[] reqVel){
         double[] impulse = new double[3];
         double[] updatedVel = new double[3];
@@ -220,6 +218,7 @@ public class Spaceship implements CollisionBody {
                 updatedVel[i] = this.getVelocity()[i] + ((impulse[i]/impulseNorm)*thrust)/this.getMass();
             }
         }
+//        System.out.println("Gay");
         return updatedVel;
     }
 }

@@ -51,7 +51,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,10, "Spaceship", image);
         SpacetripProcess.launch((Spaceship) spaceship);
         planetsList.add(spaceship);
-        System.out.println(Arrays.toString(spaceship.getVelocity()));
+//        System.out.println(Arrays.toString(spaceship.getVelocity()));
         
     }
 
@@ -65,11 +65,11 @@ public class CosmicEntityPanelEnv extends JPanel {
     public double[] getPositionsOfThePlanets() {
         double[] pos = null;
 
-        System.out.println("The Sun position is the following: ");
+        System.out.print("The Titan position is the following: ");
 
-        Planet Sun = getData.getPlanet(GetData.PlanetName.SUN);
-        pos = Sun.getPosition();
-
+        CollisionBody Titan = planetsList.get(8);
+        pos = Titan.getPosition();
+        System.out.println(" " + Arrays.toString(pos));
         return pos;
     }
 
@@ -87,6 +87,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
         NumericalMethods.eulersMethod(timeStep);
+//        System.out.println(Arrays.toString(spaceship.getVelocity()));
+
 
 //        RungeKutta.rungeKutta4(60*60);
 
@@ -95,10 +97,12 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void getClosestDistance() {
 
 //        CollisionBody spaceship;
+        CollisionBody Titan = planetsList.get(8);
+        double[] pos = Titan.getPosition();
 
-        double newDistance = Math.sqrt(Math.pow(spaceship.getPosition()[0] - Titan.getPosition()[0], 2)
-                + Math.pow(spaceship.getPosition()[1] - Titan.getPosition()[1], 2)
-                + Math.pow(spaceship.getPosition()[2] - Titan.getPosition()[2], 2));
+        double newDistance = Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
+                + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
+                + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
 
         if (newDistance < closestDistance) {
             closestDistance = newDistance;

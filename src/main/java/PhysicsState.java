@@ -20,14 +20,14 @@ public class PhysicsState {
                             / Math.pow(Math.sqrt(euclideanDist), 3));
                 }
             }
-            if(planet.getName().equals("Spaceship")){
-                for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
-                    if(planet.shouldApplyThrustForce(otherPlanets)){
-                        gravitionVector=planet.updateForceVector(gravitionVector,otherPlanets);
-                        break;
-                    }
-                }  
-            }
+//            if(planet.getName().equals("Spaceship")){
+//                for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
+//                    if(planet.shouldApplyThrustForce(otherPlanets)){
+//                        gravitionVector=planet.updateForceVector(gravitionVector,otherPlanets);
+//                        break;
+//                    }
+//                }
+//            }
         }
 
         return gravitionVector;// we obtain a 3d vector

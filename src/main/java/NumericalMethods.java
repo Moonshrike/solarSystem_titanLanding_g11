@@ -1,6 +1,7 @@
 package main.java;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class NumericalMethods {
 
@@ -47,16 +48,13 @@ public class NumericalMethods {
             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
             // Calculate the new velocity
-            double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
-
-
-            if (planetscopy.getName().equals("Spaceship") && CosmicEnvironment.getTime() > 80 && false){
-                planetscopy.setVelocity(SpacetripProcess.thrust((Spaceship) planetscopy,newVelocity, CosmicEnvironment.getTime()));
+            double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);;
+            if (planetscopy instanceof Spaceship && (CosmicEnvironment.getTime() >= 150 && CosmicEnvironment.getTime() < 151)) {
+//                System.out.println(Arrays.toString(planets.getVelocity()));
+                newVelocity = (SpacetripProcess.thrust((Spaceship) planetscopy, CosmicEnvironment.getTime()));
 //                System.out.println(1);
-            } else {
-                planetscopy.setVelocity(newVelocity);
-//                System.out.println(2);
             }
+
             planetscopy.setVelocity(newVelocity);
 
 
