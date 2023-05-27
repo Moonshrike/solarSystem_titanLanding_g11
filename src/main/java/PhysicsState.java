@@ -1,6 +1,4 @@
-package main.java;
 
-import java.util.Arrays;
 
 public class PhysicsState {
 
@@ -26,7 +24,7 @@ public class PhysicsState {
 //            if(planet.getName().equals("Titan"))
 //                System.out.println(euclideanDist(gravitionVector[0], gravitionVector[1], gravitionVector[2]));
 //            if(planet.getName().equals("Spaceship")){
-//                for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
+//                for (CollisionBody otherPlanets : CosmicEnvironment.CosmicEntityPanelEnv.planetsList) {
 //                    if(planet.shouldApplyThrustForce(otherPlanets)){
 //                        gravitionVector=planet.updateForceVector(gravitionVector,otherPlanets);
 //                        break;

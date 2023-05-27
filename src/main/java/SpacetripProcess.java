@@ -1,6 +1,4 @@
-package main.java;
 
-import java.util.Arrays;
 
 public class SpacetripProcess {
 
@@ -8,7 +6,7 @@ public class SpacetripProcess {
 
         double spaceshipEarthEuclideanDistance = PhysicsState.euclideanDist(CosmicEntityPanelEnv.getData.getPlanet(GetData.PlanetName.EARTH).getPosition()[0]
                 - CosmicEntityPanelEnv.getData.getPlanet(GetData.PlanetName.EARTH).getPosition()[0], CosmicEntityPanelEnv.getData.getPlanet(GetData.PlanetName.EARTH).getPosition()[1]
-                - CosmicEntityPanelEnv.getData.getPlanet(GetData.PlanetName.EARTH).getPosition()[1],CosmicEntityPanelEnv.getData.getPlanet(GetData.PlanetName.EARTH).getPosition()[2]
+                - CosmicEntityPanelEnv.getData.getPlanet(GetData.PlanetName.EARTH).getPosition()[1], CosmicEntityPanelEnv.getData.getPlanet(GetData.PlanetName.EARTH).getPosition()[2]
                 - CosmicEntityPanelEnv.getData.getPlanet(GetData.PlanetName.EARTH).getPosition()[2]);
 
         if (spaceshipEarthEuclideanDistance < 3E6){
@@ -35,6 +33,7 @@ public class SpacetripProcess {
         return s.impulseApplier(desiredVel);
     }
 
+<<<<<<< HEAD
     public static void thrustToStop(Spaceship s){
         CollisionBody Titan = CosmicEntityPanelEnv.planetsList.get(8);
         double spaceshipTitanEuclideanDistance = PhysicsState.euclideanDist(Titan.getPosition()[0]-s.getPosition()[0]
@@ -65,4 +64,6 @@ public class SpacetripProcess {
 
     }
 
+=======
+>>>>>>> db6d19ac1e949a934509d5f88ec08c5be24eaae2
 }

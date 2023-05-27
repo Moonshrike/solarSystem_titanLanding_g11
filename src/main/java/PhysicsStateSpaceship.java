@@ -1,4 +1,4 @@
-package main.java;
+
 
 public class PhysicsStateSpaceship {
     public static double[] getGravitationalForce(Planet planet,double time) {
@@ -27,7 +27,7 @@ public class PhysicsStateSpaceship {
     }
 
 
-    public static double[] getImpulseVector(Planet planet,double time,double timeStep) {
+    public static double[] getImpulseVector(Planet planet, double time, double timeStep) {
         double[] array = getGravitationalForce(planet,time);
         double[] myArr= getGravitationalForce(planet, time+timeStep);
         double[] impulseVector=new double[3];

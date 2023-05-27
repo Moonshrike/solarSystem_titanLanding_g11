@@ -1,8 +1,6 @@
-package main.java;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
-import java.util.Arrays;
 
 public class Spaceship implements CollisionBody {
 
@@ -77,7 +75,71 @@ public class Spaceship implements CollisionBody {
         //add this velocity to velocity calcuated from Euler or other solvers
        }
 
-    @Override
+
+    
+    public double[] getTotalForce(){
+        double[] forceVector=new double[3];
+        final double G = 6.6743 * Math.pow(10, -20);
+    
+            outer: for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList){
+                    double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
+                            + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
+                            + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
+                    for (int i = 0; i < 3; i++) {
+                        forceVector[i] += (G * otherPlanets.getMass() * getMass())
+                                * ((getPosition()[i] - otherPlanets.getPosition()[i])
+                                / Math.pow(Math.sqrt(euclideanDist), 3));
+                    }
+                }
+            for (int i = 0; i < forceVector.length; i++) {
+                forceVector[i] = -forceVector[i];
+            }
+            for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
+                if(shouldApplyThrustForce(otherPlanets)){
+                    forceVector=updateForceVector(forceVector,otherPlanets);
+                    break;
+                }
+            }  
+            return forceVector;// we obtain a 3d vector
+    }
+    public boolean shouldApplyThrustForce(CollisionBody otherPlanets) {
+        double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
+        + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
+        + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
+        if(otherPlanets.getName().equals("Earth")){
+            if(euclideanDist<=otherPlanets.getRadius()){   //check 
+                return true;
+            }
+        }
+        if(otherPlanets.getName().equals("Titan")){
+            if(euclideanDist<=200){  //check 
+                return true;
+            }
+        } 
+        return false;
+    }
+          
+    public double[] updateForceVector(double[] forceVector, CollisionBody planet) {
+        double differenceXCoordinate=Math.abs(getVelocity()[0]-planet.getVelocity()[0]);
+        double differenceYCoordinate=Math.abs(getVelocity()[1]-planet.getVelocity()[1]);
+        double differenceZCoordinate=Math.abs(getVelocity()[2]-planet.getVelocity()[2]);
+        double add=Math.sqrt(2)*thrust;
+        if(differenceXCoordinate>=differenceYCoordinate && differenceXCoordinate>=differenceZCoordinate){
+            forceVector[1]+=add;
+            forceVector[2]+=add;
+        }
+        else if(differenceYCoordinate>=differenceXCoordinate && differenceYCoordinate>=differenceZCoordinate){
+            forceVector[0]+=add;
+            forceVector[2]+=add;
+        }
+        else{
+            forceVector[0]+=add;
+            forceVector[1]+=add;
+        }
+        return forceVector;                             
+     }
+
+
     public boolean collide() {
         return false;
     }
@@ -98,7 +160,7 @@ public class Spaceship implements CollisionBody {
     }
 
     //  public boolean shouldApplyThrustForce(){
-    //     for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList){
+    //     for (Planet otherPlanets : CosmicEnvironment.CosmicEntityPanelEnv.planetsList){
     //         double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
     //             + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
     //             + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);

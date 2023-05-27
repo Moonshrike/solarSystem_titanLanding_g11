@@ -1,7 +1,5 @@
-package main.java;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class NumericalMethods {
 
@@ -15,7 +13,7 @@ public class NumericalMethods {
      * @return funcUpd updated state of \3D value\
      */
 
-    public static double[] nextEulersStep(double[] funcVal, double[] derVal, double h) {
+    public static double[] EulersStep(double[] funcVal, double[] derVal, double h) {
         double[] funcUpd = new double[3];
         for (int i = 0; i < 3; i++) {
             funcUpd[i] = funcVal[i] + derVal[i] * h;
@@ -33,7 +31,7 @@ public class NumericalMethods {
         return funcUpd;
     }
 
-    public static void eulersMethod(double timeStep) {
+    public static void implEulersMethod(double timeStep) {
 
 
         // in this loop the velocity and position of the planet is calculated for
@@ -48,7 +46,7 @@ public class NumericalMethods {
             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
             // Calculate the new velocity
-            double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);;
+            double[] newVelocity = NumericalMethods.EulersStep(planetscopy.getVelocity(),  acceleration, timeStep);;
             if (planetscopy instanceof Spaceship && ((CosmicEnvironment.getTime() >= 150 && CosmicEnvironment.getTime() < 151)|| (CosmicEnvironment.getTime() >= 200 && CosmicEnvironment.getTime() < 340))) {
 //                System.out.println(Arrays.toString(planets.getVelocity()));
                 newVelocity = (SpacetripProcess.thrustToTitan((Spaceship) planetscopy, CosmicEnvironment.getTime()));
@@ -63,7 +61,7 @@ public class NumericalMethods {
 
 
              // Calculate the new position
-            double[] newPosition = NumericalMethods.nextEulersStep(planetscopy.getPosition(),
+            double[] newPosition = NumericalMethods.EulersStep(planetscopy.getPosition(),
                     planetscopy.getVelocity(),
                     timeStep);
 
@@ -90,11 +88,11 @@ public class NumericalMethods {
             double[] acceleration = PhysicsState.getAccelerationVector(planet); // we need the acceleration here
 
             // Calculate the new velocity
-            double[] newVelocity = NumericalMethods.nextEulersStep(planetsCopy.getVelocity(), acceleration, timeStep);
+            double[] newVelocity = NumericalMethods.EulersStep(planetsCopy.getVelocity(), acceleration, timeStep);
 //            planetsCopy.setVelocity(newVelocity);
 
             // Calculate the new position
-            double[] newPosition = NumericalMethods.nextEulersStep(planetsCopy.getPosition(), planetsCopy.getVelocity(),
+            double[] newPosition = NumericalMethods.EulersStep(planetsCopy.getPosition(), planetsCopy.getVelocity(),
                     timeStep);
 
             CollisionBody dummyPlanet = null;
@@ -136,7 +134,7 @@ public class NumericalMethods {
             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
             // Calculate the new velocity
-            double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
+            double[] newVelocity = NumericalMethods.EulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
             planetscopy.setVelocity(newVelocity);
 
             // Calculate the new position
@@ -166,11 +164,11 @@ public class NumericalMethods {
             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
             // Calculate the new velocity
-            double[] newVelocity = NumericalMethods.nextEulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
+            double[] newVelocity = NumericalMethods.EulersStep(planetscopy.getVelocity(),  acceleration, timeStep);
             planetscopy.setVelocity(newVelocity);
 
             // Calculate the new position
-            double[] newPosition = NumericalMethods.nextEulersStep(planetscopy.getPosition(),
+            double[] newPosition = NumericalMethods.EulersStep(planetscopy.getPosition(),
                     planetscopy.getVelocity(),
                     timeStep);
 

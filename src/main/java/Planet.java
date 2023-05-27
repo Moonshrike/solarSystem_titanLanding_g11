@@ -1,16 +1,16 @@
-package main.java;
+
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
 
-public class Planet implements CollisionBody{
+public class Planet implements CollisionBody {
     private double[] position;
     private double[] velocity;
     private final double mass;
     private final double radius;
     private final Image image;
     private final String name;
-    //private CosmicEntityPanelEnv env=new CosmicEntityPanelEnv();
+
 
     public Planet(double[] position, double[] velocity, double mass, double radius,String name,Image image) {
         this.position = position;

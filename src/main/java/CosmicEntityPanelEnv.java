@@ -1,4 +1,3 @@
-package main.java;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -19,7 +18,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public static int timeStep = 1 * 60; // one minute
 
-    public static Spaceship spaceship;
+    public static CollisionBody spaceship;
     public static CollisionBody Titan;
     public static double[] spaceshipVelocity = {41, 39, 0} ; // unused to apply thrust
 
@@ -86,10 +85,14 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition() {
 
+<<<<<<< HEAD
         NumericalMethods.eulersMethod(timeStep);
         SpacetripProcess.thrustToStop(spaceship);
        // SpacetripProcess.
 
+=======
+        NumericalMethods.implEulersMethod(timeStep);
+>>>>>>> db6d19ac1e949a934509d5f88ec08c5be24eaae2
 //        System.out.println(Arrays.toString(spaceship.getVelocity()));
 
 
