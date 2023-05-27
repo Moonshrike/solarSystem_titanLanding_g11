@@ -1,8 +1,5 @@
-package main.java;
-
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
-import java.util.Arrays;
 
 public class Spaceship implements CollisionBody {
 
@@ -119,7 +116,7 @@ public class Spaceship implements CollisionBody {
         return false;
     }
           
-    public double[] updateForceVector(double[] forceVector,CollisionBody planet) {
+    public double[] updateForceVector(double[] forceVector, CollisionBody planet) {
         double differenceXCoordinate=Math.abs(getVelocity()[0]-planet.getVelocity()[0]);
         double differenceYCoordinate=Math.abs(getVelocity()[1]-planet.getVelocity()[1]);
         double differenceZCoordinate=Math.abs(getVelocity()[2]-planet.getVelocity()[2]);
@@ -160,7 +157,7 @@ public class Spaceship implements CollisionBody {
     }
 
     //  public boolean shouldApplyThrustForce(){
-    //     for (Planet otherPlanets : CosmicEntityPanelEnv.planetsList){
+    //     for (Planet otherPlanets : CosmicEnvironment.CosmicEntityPanelEnv.planetsList){
     //         double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
     //             + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
     //             + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);

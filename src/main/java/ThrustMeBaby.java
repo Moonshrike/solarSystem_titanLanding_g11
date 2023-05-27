@@ -1,5 +1,3 @@
-package main.java;
-
 public interface ThrustMeBaby {
 
    public static double getThrustForce(){

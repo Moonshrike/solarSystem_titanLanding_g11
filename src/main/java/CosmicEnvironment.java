@@ -1,12 +1,10 @@
-package main.java;
-
 import javax.swing.*;
 import java.awt.*;
 import java.util.Arrays;
 
 public class CosmicEnvironment extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
-    final static int FRAME_HEIGHT = 800;
+    final static  int FRAME_HEIGHT = 800;
 
     public static int time;
 
@@ -39,7 +37,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         return (double) time /(24*60);
     }
     public void gameLoop(CosmicEntityPanelEnv panel) {
-        for (time = 0; time < 366 * 24 * 60; time++) {
+        for (time = 0; time < 366 * 24 * 60*100; time++) {
 
             panel.repaint(); // Redraw the panel
 

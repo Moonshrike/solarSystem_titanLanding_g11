@@ -1,5 +1,3 @@
-package main.java;
-
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
@@ -10,14 +8,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * The class CosmicEntityPanelEnv is created to store celestial objects and
+ * The class CosmicEnvironment.CosmicEntityPanelEnv is created to store celestial objects and
  * manipulate them
  */
 public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
-    final static GetData getData = new GetData();
+    public final static GetData getData = new GetData();
 
-    public static int timeStep = 1 * 60; // one minute
+    public static double timeStep = 1 * 60; // one minute
 
     public static CollisionBody spaceship;
     public static CollisionBody Titan;
@@ -86,7 +84,8 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition() {
 
-        NumericalMethods.eulersMethod(timeStep);
+        NumericalMethods.implEulersMethod(timeStep);
+       //RungeKutta.implRungeKutta4(timeStep);
 //        System.out.println(Arrays.toString(spaceship.getVelocity()));
 
 
@@ -121,4 +120,6 @@ public class CosmicEntityPanelEnv extends JPanel {
         closestDistanceReached = false;
         closestDistance = 1605599076;
     }
+
+
 }
