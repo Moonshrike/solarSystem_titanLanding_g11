@@ -1,4 +1,3 @@
-package main.java;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
@@ -67,15 +66,4 @@ public class Planet implements CollisionBody{
         return false;
     }
 
-    @Override
-    public boolean shouldApplyThrustForce(CollisionBody body) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'shouldApplyThrustForce'");
-    }
-
-    @Override
-    public double[] updateForceVector(double[] arr, CollisionBody body) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateForceVector'");
-    }
 }
