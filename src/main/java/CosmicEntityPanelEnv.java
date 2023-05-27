@@ -85,14 +85,10 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public void updateEntityPosition() {
 
-<<<<<<< HEAD
-        NumericalMethods.eulersMethod(timeStep);
-        SpacetripProcess.thrustToStop(spaceship);
+        NumericalMethods.implEulersMethod(timeStep);
+        SpacetripProcess.thrustToStop((Spaceship) spaceship);
        // SpacetripProcess.
 
-=======
-        NumericalMethods.implEulersMethod(timeStep);
->>>>>>> db6d19ac1e949a934509d5f88ec08c5be24eaae2
 //        System.out.println(Arrays.toString(spaceship.getVelocity()));
 
 

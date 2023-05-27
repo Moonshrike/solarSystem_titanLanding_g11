@@ -33,7 +33,6 @@ public class SpacetripProcess {
         return s.impulseApplier(desiredVel);
     }
 
-<<<<<<< HEAD
     public static void thrustToStop(Spaceship s){
         CollisionBody Titan = CosmicEntityPanelEnv.planetsList.get(8);
         double spaceshipTitanEuclideanDistance = PhysicsState.euclideanDist(Titan.getPosition()[0]-s.getPosition()[0]
@@ -64,6 +63,5 @@ public class SpacetripProcess {
 
     }
 
-=======
->>>>>>> db6d19ac1e949a934509d5f88ec08c5be24eaae2
+
 }
