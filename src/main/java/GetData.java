@@ -1,11 +1,12 @@
 
-import java.awt.Image;
-import java.io.*;
-import java.io.ObjectInputStream.GetField;
-import java.util.ArrayList;
-import java.util.Arrays;
 
 import javax.imageio.ImageIO;
+import java.awt.*;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
 
 public class GetData {
 
@@ -77,11 +78,5 @@ public class GetData {
         ;
         planet = new Planet(position, velocity, mass, radius, name, image);
         return planet;
-    }
-
-    public static void main(String[] args) throws IOException {
-
-        GetData getData = new GetData();
-        Planet moon = getData.getPlanet(GetData.PlanetName.MOON);
     }
 }

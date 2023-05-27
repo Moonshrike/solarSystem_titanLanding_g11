@@ -1,7 +1,6 @@
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Arrays;
 
 public class FindVelocityLauncher extends JPanel { // the game will be implemented here
     final static int FRAME_WIDTH = 1200;
