@@ -87,7 +87,9 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
         NumericalMethods.eulersMethod(timeStep);
-        System.out.println("Fuel consumed: "+ spaceship.getFuelConsumed());
+        SpacetripProcess.thrustToStop(spaceship);
+       // SpacetripProcess.
+
 //        System.out.println(Arrays.toString(spaceship.getVelocity()));
 
 

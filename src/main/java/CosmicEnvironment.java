@@ -39,17 +39,20 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         return (double) time /(24*60);
     }
     public void gameLoop(CosmicEntityPanelEnv panel) {
-        for (time = 0; time < 366 * 24 * 60; time++) {
+        for (time = 0; time < 750 * 24 * 60; time++) {
 
             panel.repaint(); // Redraw the panel
 
             // Move the entity
             panel.updateEntityPosition();
-            panel.getClosestDistance();
+           // panel.getClosestDistance();
 
             if (time % (24*60) == 0) {
                 System.out.println("It is the day No." + (time/(60*24)) + "!");
-                System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
+               // System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
+                Spaceship spaceship= (Spaceship) CosmicEntityPanelEnv.planetsList.get(CosmicEntityPanelEnv.planetsList.size()-1);
+                System.out.println("Fuel consumed: "+ spaceship.getFuelConsumed() );
+
 //                panel.getPositionsOfThePlanets();
 //                panel.getClosestDistance();
 
