@@ -10,6 +10,7 @@ public class Spaceship implements CollisionBody {
     private double[] position;
     private double[] velocity;
     private final double thrust=30000000;
+    private double fuelConsumed=0;
     public Spaceship(double[] position, double[] velocity, double mass, double radius, String name, Image image){
         this.position = position;
         this.velocity = velocity;
@@ -49,12 +50,12 @@ public class Spaceship implements CollisionBody {
         return 0;
     }
 
-    public double fuelConsumed(double stepSize){
-        return (stepSize * this.thrust);
-        //units are different
-        //this is what we need to optimize 
-        //optimize calling this method
-       }
+    public double getFuelConsumed(){
+        return  this.fuelConsumed;
+    }
+    public void setFuelConsumption(double addFuelConsumption){
+        this.fuelConsumed+=addFuelConsumption;
+    }
     
        public  double distTravelled(){
         return 0;
@@ -72,6 +73,7 @@ public class Spaceship implements CollisionBody {
         return vel; 
         //add this velocity to velocity calcuated from Euler or other solvers
        }
+
 
     
     public double[] getTotalForce(){
@@ -136,7 +138,7 @@ public class Spaceship implements CollisionBody {
         return forceVector;                             
      }
 
-    @Override
+
     public boolean collide() {
         return false;
     }
@@ -196,12 +198,12 @@ public class Spaceship implements CollisionBody {
         setVelocity(reqVel);
     }
 
-    public double[] impulseApplier(double[] reqVel){
+    public double[] impulseApplier(double[] desVel){
         double[] impulse = new double[3];
         double[] updatedVel = new double[3];
 
         for (int i = 0; i < impulse.length; i++) {
-            impulse[i] = this.getMass() * (reqVel[i] - this.getVelocity()[i]);
+            impulse[i] = this.getMass() * (desVel[i] - this.getVelocity()[i]);
         }
 
         double impulseNorm = PhysicsState.euclideanDist(impulse[0], impulse[1], impulse[2]);
@@ -210,12 +212,13 @@ public class Spaceship implements CollisionBody {
             for (int i = 0; i < impulse.length; i++) {
                 updatedVel[i] = this.getVelocity()[i] + impulse[i]/this.getMass();
             }
+            this.fuelConsumed+=impulseNorm*0.001*60;
         } else { // do the magnitude thing
             for (int i = 0; i < impulse.length; i++) {
                 updatedVel[i] = this.getVelocity()[i] + ((impulse[i]/impulseNorm)*thrust)/this.getMass();
             }
+            this.fuelConsumed+=thrust*0.001*60;
         }
-//        System.out.println("Gay");
         return updatedVel;
     }
 }
