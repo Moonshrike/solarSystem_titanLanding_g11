@@ -9,8 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * The class CosmicEntityPanelEnv is created to store celestial objects and
- * manipulate them
+ * The class CosmicEntityPanelEnv is created to draw the simulation
  */
 public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
@@ -53,7 +52,10 @@ public class CosmicEntityPanelEnv extends JPanel {
 //        System.out.println(Arrays.toString(spaceship.getVelocity()));
         
     }
-
+    /**
+     *  paints the component
+     * @param g - graphical parameter
+     * */
     @Override
     public void paintComponents(Graphics g) {
         super.paintComponents(g);
@@ -83,6 +85,10 @@ public class CosmicEntityPanelEnv extends JPanel {
         }
     }
 
+    /**
+     *  Method that passes methods that capable of changing the state of
+     *  the objects
+     * */
     public void updateEntityPosition() {
 
         NumericalMethods.implEulersMethod(timeStep);

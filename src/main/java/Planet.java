@@ -2,7 +2,10 @@
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
-
+/**
+ *  Creates an instance of the planet
+ * @author Alexandru Valah, Pavels Sorocenko
+ * */
 public class Planet implements CollisionBody {
     private double[] position;
     private double[] velocity;
@@ -47,7 +50,10 @@ public class Planet implements CollisionBody {
     public void setVelocity(double[] velocity) {
         this.velocity = velocity;
     }
-
+    /**
+     *  draws an entity based on the provided parameters
+     * @param g - graphical parameter
+     * */
     public void draw(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
         Shape shape = new Ellipse2D.Double(position[0], position[1], radius * 2, radius * 2);

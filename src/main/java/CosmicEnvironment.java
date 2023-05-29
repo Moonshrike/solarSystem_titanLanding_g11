@@ -42,13 +42,17 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
     }
     /**
- *
- *
- * */
+     *  Gets the time of the simulation in days
+     * @return time - time of the simulation in days
+     * */
     public static double getTime(){
 //        System.out.println(time/(24*60));
         return (double) time /(24*60);
     }
+    /**
+     * initialization of the game loop
+     * @param panel - teh information about the space is here
+     * */
     public void gameLoop(CosmicEntityPanelEnv panel) {
         for (time = 0; time < 731 * 24 * 60; time++) {
 
