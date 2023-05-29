@@ -35,15 +35,19 @@ public class SpacetripProcess {
 
     public static void thrustToStop(Spaceship s){
         CollisionBody Titan = CosmicEntityPanelEnv.planetsList.get(8);
-        CollisionBody Earth = CosmicEntityPanelEnv.planetsList.get(4);
+        CollisionBody Earth = CosmicEntityPanelEnv.planetsList.get(3);
         double spaceshipTitanEuclideanDistance = PhysicsState.euclideanDist(Titan.getPosition()[0]-s.getPosition()[0]
         ,Titan.getPosition()[1]-s.getPosition()[1], Titan.getPosition()[2]-s.getPosition()[2]);
 
-        double spaceshipEarthEuclideanDistance = PhysicsState.euclideanDist(Titan.getPosition()[0]-s.getPosition()[0]
-                ,Titan.getPosition()[1]-s.getPosition()[1], Titan.getPosition()[2]-s.getPosition()[2]);
+        double spaceshipEarthEuclideanDistance = PhysicsState.euclideanDist(Earth.getPosition()[0]-s.getPosition()[0]
+                ,Earth.getPosition()[1]-s.getPosition()[1], Earth.getPosition()[2]-s.getPosition()[2]);
 
-        if (spaceshipTitanEuclideanDistance < Titan.getRadius()+200 || (spaceshipEarthEuclideanDistance < Earth.getRadius()+70000 && CosmicEnvironment.getTime() > 300)){
-            System.out.println("debug");
+        if (spaceshipTitanEuclideanDistance < Titan.getRadius()+200 ){
+            System.out.println(Titan.getName());
+            s.setVelocity(s.impulseApplier(new double[]{0, 0, 0}));
+        }
+        if ((spaceshipEarthEuclideanDistance < Earth.getRadius()+70000 && CosmicEnvironment.getTime() > 300)){
+            System.out.println(Earth.getName());
             s.setVelocity(s.impulseApplier(new double[]{0, 0, 0}));
         }
     }
