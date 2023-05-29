@@ -21,7 +21,15 @@ public class NumericalMethods {
 
         return funcUpd;
     }
-
+    /**
+     * Method to get the updated \3D value\ using Improved Euler's derivative approximation
+     * method
+     *
+     * @param funcVal current state of value
+     * @param derVal  current state of derivative
+     * @param h       step size
+     * @return funcUpd updated state of \3D value\
+     */
     public static double[] nextImprovedEulersStep(double[] funcVal, double[] derVal, double[] derValNextApprox, double h){
         double[] funcUpd = new double[3];
         for (int i = 0; i < 3; i++) {
@@ -31,6 +39,12 @@ public class NumericalMethods {
         return funcUpd;
     }
 
+    /**
+     * Method that implements Euler's Step method
+     *
+     * @param timeStep - step size
+     * @return funcUpd updated state of \3D value\
+     */
     public static void implEulersMethod(double timeStep) {
 
 
@@ -74,7 +88,12 @@ public class NumericalMethods {
         CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPos.clone();
 
     }
-
+    /**
+     * Method that implements Improved Euler's Step method
+     *
+     * @param timeStep - step size
+     * @return funcUpd updated state of \3D value\
+     */
     public static void improvedEulersMethod(double timeStep) {
         ArrayList<CollisionBody> newPlanets = null;
         newPlanets = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
@@ -122,7 +141,12 @@ public class NumericalMethods {
         CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPlanets.clone();
 
     }
-
+    /**
+     * Method that implements Euler's Step method to compute the Taylor's Series
+     *
+     * @param timeStep - step size
+     * @return funcUpd updated state of \3D value\
+     */
     public static void taylorsSeriesSecond(int timeStep){
         ArrayList<Planet> newPos = null;
         newPos = (ArrayList<Planet>) CosmicEntityPanelEnv.planetsList.clone();

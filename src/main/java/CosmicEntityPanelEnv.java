@@ -47,8 +47,8 @@ public class CosmicEntityPanelEnv extends JPanel {
         Titan = getData.getPlanet(GetData.PlanetName.TITAN);
 //        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {spaceshipVelocity[0],spaceshipVelocity[1],spaceshipVelocity[2]}, 50000,10, "Spaceship", image);
         spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,10, "Spaceship", image);
-        SpacetripProcess.launch((Spaceship) spaceship);
-        planetsList.add(spaceship);
+//        SpacetripProcess.launch((Spaceship) spaceship);
+//        planetsList.add(spaceship);
 //        System.out.println(Arrays.toString(spaceship.getVelocity()));
         
     }
@@ -66,9 +66,9 @@ public class CosmicEntityPanelEnv extends JPanel {
     public double[] getPositionsOfThePlanets() {
         double[] pos = null;
 
-        System.out.print("The Titan position is the following: ");
+        System.out.print("The Earth's position is the following: ");
 
-        CollisionBody Titan = planetsList.get(8);
+        CollisionBody Titan = planetsList.get(3);
         pos = Titan.getPosition();
         System.out.println(" " + Arrays.toString(pos));
         return pos;
@@ -91,8 +91,9 @@ public class CosmicEntityPanelEnv extends JPanel {
      * */
     public void updateEntityPosition() {
 
-        NumericalMethods.implEulersMethod(timeStep);
-        SpacetripProcess.thrustToStop((Spaceship) spaceship);
+//        NumericalMethods.improvedEulersMethod(1);
+        AdamsMoulton.implAdamsMoulton(timeStep);
+//        SpacetripProcess.thrustToStop((Spaceship) spaceship);
        // SpacetripProcess.
 
 //        System.out.println(Arrays.toString(spaceship.getVelocity()));

@@ -178,6 +178,11 @@ public class Spaceship implements CollisionBody {
     //     return false;
     // }
 
+    /**
+     * The method gets a direct velocity vector to the Planet, that is specified in SpacetripProcess class.
+     * @param distance - distance between two objects
+     * @param time - time difference between current time and the time of the arrival.
+     * */
     public double[] getDesiredVelocity(double[] distance, double time){
 
         double[] desVel = new double[3];
@@ -189,16 +194,10 @@ public class Spaceship implements CollisionBody {
         return desVel;
     }
 
-    public void setRequiredVelocity(double[] vel, double time){
-        double[] reqVel = new double[3];
-        double[] desVel = getDesiredVelocity(vel, time);
-        for (int i = 0; i < reqVel.length; i++) {
-            reqVel[i] = desVel[i] - vel[i];
-        }
-
-        setVelocity(reqVel);
-    }
-
+    /**
+     * The method for applying thrust, using impulse formula
+     * @param desVel - desired velocity to be reached by impulse
+     * */
     public double[] impulseApplier(double[] desVel){
         double[] impulse = new double[3];
         double[] updatedVel = new double[3];
