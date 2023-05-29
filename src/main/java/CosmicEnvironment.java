@@ -50,7 +50,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         return (double) time /(24*60);
     }
     public void gameLoop(CosmicEntityPanelEnv panel) {
-        for (time = 0; time < 750 * 24 * 60; time++) {
+        for (time = 0; time < 731 * 24 * 60; time++) {
 
             panel.repaint(); // Redraw the panel
 

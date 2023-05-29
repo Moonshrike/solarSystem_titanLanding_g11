@@ -62,7 +62,7 @@ public class SpacetripProcess {
         for (int i = 0; i < 3; i++) {
             distance[i] = pos[i] - spaceship.getPosition()[i];
         }
-        double timeToReach = 720 - time;
+        double timeToReach = 730 - time;
         if (timeToReach == 0) //division by 0 into account
             timeToReach = 1;
 
