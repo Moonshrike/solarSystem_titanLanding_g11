@@ -43,11 +43,11 @@ public class SpacetripProcess {
                 ,Earth.getPosition()[1]-s.getPosition()[1], Earth.getPosition()[2]-s.getPosition()[2]);
 
         if (spaceshipTitanEuclideanDistance < Titan.getRadius()+200 ){
-            System.out.println(Titan.getName());
+//            System.out.println(Titan.getName());
             s.setVelocity(s.impulseApplier(new double[]{0, 0, 0}));
         }
         if ((spaceshipEarthEuclideanDistance < Earth.getRadius()+7000 && CosmicEnvironment.getTime() > 700)){
-            System.out.println(Earth.getName());
+//            System.out.println(Earth.getName());
             s.setVelocity(s.impulseApplier(new double[]{0, 0, 0}));
         }
     }

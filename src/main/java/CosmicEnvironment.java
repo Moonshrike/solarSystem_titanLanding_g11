@@ -59,10 +59,10 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
            // panel.getClosestDistance();
 
             if (time % (24*60) == 0) {
-//                System.out.println("It is the day No." + (time/(60*24)) + "!");
-//               // System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
-//                Spaceship spaceship= (Spaceship) CosmicEntityPanelEnv.planetsList.get(CosmicEntityPanelEnv.planetsList.size()-1);
-//                System.out.println("Fuel consumed: "+ spaceship.getFuelConsumed() );
+                System.out.println("It is the day No." + (time/(60*24)) + "!");
+               // System.out.println(Arrays.toString(panel.getPositionsOfThePlanets()));
+                Spaceship spaceship= (Spaceship) CosmicEntityPanelEnv.planetsList.get(CosmicEntityPanelEnv.planetsList.size()-1);
+                System.out.println("Fuel consumed: "+ spaceship.getFuelConsumed() );
 
 //                panel.getPositionsOfThePlanets();
 //                panel.getClosestDistance();
