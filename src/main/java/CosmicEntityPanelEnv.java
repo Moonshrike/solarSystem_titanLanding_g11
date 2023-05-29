@@ -47,8 +47,8 @@ public class CosmicEntityPanelEnv extends JPanel {
         Titan = getData.getPlanet(GetData.PlanetName.TITAN);
 //        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {spaceshipVelocity[0],spaceshipVelocity[1],spaceshipVelocity[2]}, 50000,10, "Spaceship", image);
         spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,10, "Spaceship", image);
-//        SpacetripProcess.launch((Spaceship) spaceship);
-//        planetsList.add(spaceship);
+        SpacetripProcess.launch((Spaceship) spaceship);
+        planetsList.add(spaceship);
 //        System.out.println(Arrays.toString(spaceship.getVelocity()));
         
     }
@@ -92,7 +92,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
 //        NumericalMethods.improvedEulersMethod(1);
-        AdamsMoulton.implAdamsMoulton(timeStep);
+        NumericalMethods.implEulersMethod(1);
 //        SpacetripProcess.thrustToStop((Spaceship) spaceship);
        // SpacetripProcess.
 

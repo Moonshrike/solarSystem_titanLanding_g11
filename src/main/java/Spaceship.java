@@ -57,7 +57,10 @@ public class Spaceship implements CollisionBody {
     public void setFuelConsumption(double addFuelConsumption){
         this.fuelConsumed+=addFuelConsumption;
     }
-    
+
+    /**
+     * not used yet
+     * */
        public  double distTravelled(){
         return 0;
        }
@@ -76,7 +79,9 @@ public class Spaceship implements CollisionBody {
        }
 
 
-    
+    /**
+     * not used yet
+     * */
     public double[] getTotalForce(){
         double[] forceVector=new double[3];
         final double G = 6.6743 * Math.pow(10, -20);
@@ -102,6 +107,10 @@ public class Spaceship implements CollisionBody {
             }  
             return forceVector;// we obtain a 3d vector
     }
+
+    /**
+     * not used yet
+     * */
     public boolean shouldApplyThrustForce(CollisionBody otherPlanets) {
         double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
         + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
@@ -139,11 +148,16 @@ public class Spaceship implements CollisionBody {
         return forceVector;                             
      }
 
-
+    /**
+     * @see CollisionBody
+     * */
     public boolean collide() {
         return false;
     }
 
+    /**
+     * @see CollisionBody
+     * */
     @Override
     public void draw(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;

@@ -50,12 +50,13 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
         return (double) time /(24*60);
     }
     /**
-     * initialization of the game loop
+     * initialization of the game loop, some lines are commented out, they are used to debug.
+     *
      * @param panel - teh information about the space is here
      * */
     public void gameLoop(CosmicEntityPanelEnv panel) {
         panel.getPositionsOfThePlanets();
-        for (time = 0; time <= 366 * 24 * 60; time++) {
+        for (time = 0; time <= 366 * 24 * 60*60; time++) {
 
             panel.repaint(); // Redraw the panel
 
