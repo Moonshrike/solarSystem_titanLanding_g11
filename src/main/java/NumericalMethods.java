@@ -54,7 +54,7 @@ public class NumericalMethods {
             }
             else if(planetscopy instanceof Spaceship && ((CosmicEnvironment.getTime() >=350 && CosmicEnvironment.getTime() < 351)|| (CosmicEnvironment.getTime() >= 640 && CosmicEnvironment.getTime() < 721))){
 
-                newVelocity=(SpacetripProcess.thrustToStartReturn((Spaceship) planetscopy,CosmicEnvironment.getTime()));
+                newVelocity=(SpacetripProcess.thrustToReturn((Spaceship) planetscopy,CosmicEnvironment.getTime()));
             }
 
             planetscopy.setVelocity(newVelocity);

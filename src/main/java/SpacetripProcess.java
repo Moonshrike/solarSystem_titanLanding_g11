@@ -46,13 +46,13 @@ public class SpacetripProcess {
             System.out.println(Titan.getName());
             s.setVelocity(s.impulseApplier(new double[]{0, 0, 0}));
         }
-        if ((spaceshipEarthEuclideanDistance < Earth.getRadius()+70000 && CosmicEnvironment.getTime() > 300)){
+        if ((spaceshipEarthEuclideanDistance < Earth.getRadius()+7000 && CosmicEnvironment.getTime() > 700)){
             System.out.println(Earth.getName());
             s.setVelocity(s.impulseApplier(new double[]{0, 0, 0}));
         }
     }
 
-    public static double[] thrustToStartReturn(Spaceship spaceship,double time){
+    public static double[] thrustToReturn(Spaceship spaceship,double time){
         CollisionBody Earth= CosmicEntityPanelEnv.planetsList.get(3);
         double spaceshipEarthEuclideanDistance=PhysicsState.euclideanDist(Earth.getPosition()[0]-spaceship.getPosition()[0]
                 ,Earth.getPosition()[1]-spaceship.getPosition()[1],
