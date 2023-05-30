@@ -43,7 +43,7 @@ public class SpacetripProcess {
         double[] curVel = new double[3];
 
         for (int i = 0; i < 3; i++) {
-            curVel[i] = (Spaceship.getVelocity()[i]);
+            curVel[i] = (spaceship.getVelocity()[i]);
         }
 
         double currentVelNorm = PhysicsState.euclideanDist(curVel[0], curVel[1], curVel[2]);
