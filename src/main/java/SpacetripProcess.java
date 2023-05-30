@@ -42,7 +42,7 @@ public class SpacetripProcess {
         double desVelNorm = PhysicsState.euclideanDist(desiredVel[0], desiredVel[1], desiredVel[2]);
         double[] curVel = new double[3];
 
-        for (int i = 0; i < impulse.length; i++) {
+        for (int i = 0; i < 3; i++) {
             curVel[i] = (Spaceship.getVelocity()[i]);
         }
 
