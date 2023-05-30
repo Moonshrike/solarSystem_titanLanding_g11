@@ -92,7 +92,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
 //        NumericalMethods.improvedEulersMethod(1);
-        NumericalMethods.implEulersMethod(1);
+        NumericalMethods.implEulersMethod(60);
 //        SpacetripProcess.thrustToStop((Spaceship) spaceship);
        // SpacetripProcess.
 
