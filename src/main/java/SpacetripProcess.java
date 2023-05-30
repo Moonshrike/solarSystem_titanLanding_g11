@@ -39,6 +39,17 @@ public class SpacetripProcess {
             timeToReach = 1;
 
         double[] desiredVel = spaceship.getDesiredVelocity(distance, timeToReach);
+        double desVelNorm = PhysicsState.euclideanDist(desiredVel[0], desiredVel[1], desiredVel[2]);
+        double[] curVel = new double[3];
+
+        for (int i = 0; i < impulse.length; i++) {
+            curVel[i] = (this.getVelocity()[i]);
+        }
+
+        double currentVelNorm = PhysicsState.euclideanDist(curVel[0], curVel[1], curVel[2]);
+        if(timeToReach>= 70&&(currentVelNorm<(desVelNorm - (0.05*desVelNorm)) || currentVelNorm>(desVelNorm + (0.05*desVelNorm)))){
+            return curVel;
+        }
 //        System.out.println((Arrays.toString(desiredVel)));
 //        System.out.println("lol");
         return spaceship.impulseApplier(desiredVel);
