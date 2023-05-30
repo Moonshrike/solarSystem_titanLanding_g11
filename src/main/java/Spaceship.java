@@ -54,99 +54,11 @@ public class Spaceship implements CollisionBody {
     public double getFuelConsumed(){
         return  this.fuelConsumed;
     }
+
     public void setFuelConsumption(double addFuelConsumption){
         this.fuelConsumed+=addFuelConsumption;
     }
 
-    /**
-     * not used yet
-     * */
-       public  double distTravelled(){
-        return 0;
-       }
-       
-       //check 
-       public  double getImpulse(double stepSize){
-        double imp = (stepSize)*this.thrust;
-        return imp;
-       }
-       // use impulse only when thrust is applied
-       // integration in manual
-       public double getVelImp(double stepSize){
-        double vel = (getImpulse(stepSize))/getMass();
-        return vel; 
-        //add this velocity to velocity calcuated from Euler or other solvers
-       }
-
-
-    /**
-     * not used yet
-     * */
-    public double[] getTotalForce(){
-        double[] forceVector=new double[3];
-        final double G = 6.6743 * Math.pow(10, -20);
-    
-            outer: for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList){
-                    double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
-                            + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
-                            + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
-                    for (int i = 0; i < 3; i++) {
-                        forceVector[i] += (G * otherPlanets.getMass() * getMass())
-                                * ((getPosition()[i] - otherPlanets.getPosition()[i])
-                                / Math.pow(Math.sqrt(euclideanDist), 3));
-                    }
-                }
-            for (int i = 0; i < forceVector.length; i++) {
-                forceVector[i] = -forceVector[i];
-            }
-            for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
-                if(shouldApplyThrustForce(otherPlanets)){
-                    forceVector=updateForceVector(forceVector,otherPlanets);
-                    break;
-                }
-            }  
-            return forceVector;// we obtain a 3d vector
-    }
-
-    /**
-     * not used yet
-     * */
-    public boolean shouldApplyThrustForce(CollisionBody otherPlanets) {
-        double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
-        + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
-        + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
-        if(otherPlanets.getName().equals("Earth")){
-            if(euclideanDist<=otherPlanets.getRadius()){   //check 
-                return true;
-            }
-        }
-        if(otherPlanets.getName().equals("Titan")){
-            if(euclideanDist<=200){  //check 
-                return true;
-            }
-        } 
-        return false;
-    }
-          
-    public double[] updateForceVector(double[] forceVector, CollisionBody planet) {
-        double differenceXCoordinate=Math.abs(getVelocity()[0]-planet.getVelocity()[0]);
-        double differenceYCoordinate=Math.abs(getVelocity()[1]-planet.getVelocity()[1]);
-        double differenceZCoordinate=Math.abs(getVelocity()[2]-planet.getVelocity()[2]);
-        double add=Math.sqrt(2)*thrust;
-        if(differenceXCoordinate>=differenceYCoordinate && differenceXCoordinate>=differenceZCoordinate){
-            forceVector[1]+=add;
-            forceVector[2]+=add;
-        }
-        else if(differenceYCoordinate>=differenceXCoordinate && differenceYCoordinate>=differenceZCoordinate){
-            forceVector[0]+=add;
-            forceVector[2]+=add;
-        }
-        else{
-            forceVector[0]+=add;
-            forceVector[1]+=add;
-        }
-        return forceVector;                             
-     }
 
     /**
      * @see CollisionBody
@@ -172,25 +84,6 @@ public class Spaceship implements CollisionBody {
             g.drawImage(image, (int) ( imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
         }
     }
-
-    //  public boolean shouldApplyThrustForce(){
-    //     for (Planet otherPlanets : CosmicEnvironment.CosmicEntityPanelEnv.planetsList){
-    //         double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
-    //             + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
-    //             + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
-    //         if(otherPlanets.getName().equals("Earth")){
-    //             if(euclideanDist<=otherPlanets.getRadius()){ //check 
-    //                 return true;
-    //             }
-    //         }
-    //         if(otherPlanets.getName().equals("Titan")){
-    //             if(euclideanDist<=200){  //check 
-    //                 return true;
-    //             }
-    //         } 
-    //     }
-    //     return false;
-    // }
 
     /**
      * The method gets a direct velocity vector to the Planet, that is specified in SpacetripProcess class.
