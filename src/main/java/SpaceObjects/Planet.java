@@ -1,9 +1,12 @@
+package SpaceObjects;
 
+import Main.CosmicEnvironment;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
 /**
  *  Creates an instance of the planet
+ *
  * @author Alexandru Valah, Pavels Sorocenko
  * */
 public class Planet implements CollisionBody {
@@ -52,6 +55,7 @@ public class Planet implements CollisionBody {
     }
     /**
      *  draws an entity based on the provided parameters
+     *
      * @param g - graphical parameter
      * */
     public void draw(Graphics g) {

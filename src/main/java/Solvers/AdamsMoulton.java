@@ -1,8 +1,19 @@
+package Solvers;
 
+import Main.CosmicEntityPanelEnv;
+import Physics.PhysicsState;
+import SpaceObjects.*;
 
 import java.util.ArrayList;
 
 public class AdamsMoulton {
+
+
+    /**
+     * Implements the Adams-Moulton method to update the velocity and position of each planet for a given time step.
+     *
+     * @param timeStep  Time step for updating the positions
+     */
     public static void implAdamsMoulton(double timeStep) {
         // in this loop the velocity and position of the planet is calculated for
         // each time step
@@ -31,10 +42,18 @@ public class AdamsMoulton {
 
     }
 
-    // Adams-Moulton method implementation used by the AM solve method
+
+    /**
+     * Predicts and corrects the next state using the Adams-Moulton method.
+     *
+     * @param previousValues Array of previous values (position or velocity)
+     * @param previousVelocity Array of previous velocities
+     * @param timeStep Time step for updating the positions
+     * @return Corrected array of values (position or velocity)
+     */
     static double[] predictAndCorrect(double[] previousValues, double[] previousVelocity, double timeStep) {
         double[] predicted = new double[previousValues.length];
-        double[] corrected = new double[previousValues.length];
+        double[] corrected;
 
         // Predict the next state using Adams-Bashforth method
         for (int i = 0; i < previousValues.length; i++) {
@@ -49,7 +68,16 @@ public class AdamsMoulton {
         return corrected;
     }
 
-    static double[] adamsMoulton(double[] predicted, double[] previousVelocity, double timeStep, double[] initialSlope) {
+    /**
+     * Performs the Adams-Moulton correction for the predicted values.
+     *
+     * @param predicted Array of predicted values
+     * @param previousVelocity Array of previous velocities
+     * @param timeStep Time step for updating the positions
+     * @param initialSlope Initial slope
+     * @return Corrected array of values
+     */
+    public static double[] adamsMoulton(double[] predicted, double[] previousVelocity, double timeStep, double[] initialSlope) {
         double[] corrected = new double[predicted.length];
         double[] lastVelocity = new double[3];
         lastVelocity[0] = previousVelocity[0];

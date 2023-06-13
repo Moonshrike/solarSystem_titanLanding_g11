@@ -1,3 +1,7 @@
+package Physics;
+
+import Main.*;
+import SpaceObjects.*;
 
 /**
  *  Class specifies the thrust direction and timing
@@ -7,7 +11,8 @@ public class SpacetripProcess {
 
     /**
      *  Launches the rocket
-     * @param spaceship - Spaceship -on which the launch method will be used
+     *
+     * @param spaceship - Model.Spaceship -on which the launch method will be used
      * */
     public static void launch(Spaceship spaceship){
 
@@ -22,6 +27,7 @@ public class SpacetripProcess {
     }
     /**
      *  Applies the thrust on the spaceship to get to Titan on a specific day
+     *
      * @param spaceship - spaceship that uses thrust
      * @param currentTime - time of the simulation in days at the moment
      * */
@@ -39,23 +45,12 @@ public class SpacetripProcess {
             timeToReach = 1;
 
         double[] desiredVel = spaceship.getDesiredVelocity(distance, timeToReach);
-        double desVelNorm = PhysicsState.euclideanDist(desiredVel[0], desiredVel[1], desiredVel[2]);
-        double[] curVel = new double[3];
 
-        for (int i = 0; i < 3; i++) {
-            curVel[i] = (spaceship.getVelocity()[i]);
-        }
-
-        double currentVelNorm = PhysicsState.euclideanDist(curVel[0], curVel[1], curVel[2]);
-        if(timeToReach>= 70&&(currentVelNorm<(desVelNorm - (0.05*desVelNorm)) || currentVelNorm>(desVelNorm + (0.05*desVelNorm)))){
-            return curVel;
-        }
-//        System.out.println((Arrays.toString(desiredVel)));
-//        System.out.println("lol");
         return spaceship.impulseApplier(desiredVel);
     }
     /**
      *  Applies the thrust to the spaceship to stop it
+     *
      * @param spaceship - spaceship that uses thrust
      * */
     public static void thrustToStop(Spaceship spaceship){
@@ -78,12 +73,13 @@ public class SpacetripProcess {
     }
     /**
      *  Applies the thrust on the spaceship to get to Earth on a specific day after Titan is reached
+     *
      * @param spaceship - spaceship that uses thrust
      * @param currentTime - time of the simulation in days at the moment
      * */
-    public static double[] thrustToReturn(Spaceship spaceship,double currentTime){
+    public static double[] thrustToReturn(Spaceship spaceship, double currentTime){
         CollisionBody Earth= CosmicEntityPanelEnv.planetsList.get(3);
-        double spaceshipEarthEuclideanDistance=PhysicsState.euclideanDist(Earth.getPosition()[0]-spaceship.getPosition()[0]
+        double spaceshipEarthEuclideanDistance= PhysicsState.euclideanDist(Earth.getPosition()[0]-spaceship.getPosition()[0]
                 ,Earth.getPosition()[1]-spaceship.getPosition()[1],
                 Earth.getPosition()[2]-spaceship.getPosition()[2]);
         double[] pos=Earth.getPosition();

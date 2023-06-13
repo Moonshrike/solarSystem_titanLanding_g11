@@ -1,3 +1,6 @@
+package Physics;
+
+import Main.CosmicEntityPanelEnv;
 
 import javax.swing.*;
 import java.awt.*;

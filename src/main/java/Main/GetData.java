@@ -1,4 +1,6 @@
+package Main;
 
+import SpaceObjects.*;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -8,12 +10,26 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 
+
+/**
+ * The Main.GetData class provides methods to retrieve data about planets and spaceship from a text file.
+ */
 public class GetData {
 
+
+    /**
+     * Enumeration representing the names of different planets and the spaceship
+     */
     public enum PlanetName {
         SUN, MERCURY, VENUS, EARTH, MOON, MARS, JUPITER, SATURN, TITAN, NEPTUNE, URANUS, SPACESHIP
     }
 
+    /**
+     * Retrieves information about yhr planets and spaceship
+     *
+     * @param planetName The name of the planet
+     * @return The Model.Planet object containing the information about each planet
+     */
     public Planet getPlanet(PlanetName planetName) {
 
         Planet planet = null;
@@ -38,6 +54,11 @@ public class GetData {
 
     }
 
+    /**
+     * Retrieves a list of Model.CollisionBody objects representing all the planets.
+     *
+     * @return An ArrayList of Model.CollisionBody objects representing the planets.
+     */
     public ArrayList<CollisionBody> getPlanetList() {
 
         ArrayList<CollisionBody> planets = new ArrayList<>();
@@ -63,10 +84,16 @@ public class GetData {
 
     }
 
+    /**
+     * Creates a Model.Planet object based on the provided line of data.
+     *
+     * @param line The line of data containing information about the planet
+     * @return The created Model.Planet object.
+     * @throws IOException If an error occurs while reading the image file.
+     */
     private Planet createPlanet(String line) throws IOException {
         Planet planet;
         String[] tempSplit = line.split("\\|");
-//        System.out.println("loading : " + line);
         String name = tempSplit[0];
         double[] position = { Double.valueOf(tempSplit[1]), Double.valueOf(tempSplit[2]),
                 Double.valueOf(tempSplit[3]) };

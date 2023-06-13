@@ -1,7 +1,9 @@
+package SpaceObjects;
 
 import java.awt.*;
 /**
  * Makes it possible for planets and a spaceship to interact with each other
+ *
  * @author Pavels Sorocenko
  * */
 public interface CollisionBody {

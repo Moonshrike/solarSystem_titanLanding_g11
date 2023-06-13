@@ -1,3 +1,10 @@
+package Main;
+
+
+import Solvers.*;
+import SpaceObjects.*;
+import Physics.SpacetripProcess;
+
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -7,13 +14,17 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Objects;
+
+import static Main.CosmicEnvironment.FRAME_HEIGHT;
+import static Main.CosmicEnvironment.FRAME_WIDTH;
 
 /**
- * The class CosmicEntityPanelEnv is created to draw the simulation
+ * The class Controller.CosmicEntityPanelEnv is created to draw the simulation
  */
 public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
-    final static GetData getData = new GetData();
+    public final static GetData getData = new GetData();
 
     public static int timeStep = 1 * 60; // one minute
 
@@ -23,7 +34,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public static ArrayList<CollisionBody> planetsList;
 
-    Image backgroundImage;
+    static BufferedImage backGround;
 
     // EulerSolver pos;
 
@@ -44,31 +55,41 @@ public class CosmicEntityPanelEnv extends JPanel {
             System.out.println("Error occurred: " + e.getMessage());
         }
 
+
+        try {
+             backGround = ImageIO.read(new File("src/main/resources/backGroundStars.png"));
+        } catch (IOException e) {
+            System.out.println("Error occurred: " + e.getMessage());
+        }
+
         Titan = getData.getPlanet(GetData.PlanetName.TITAN);
-//        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {spaceshipVelocity[0],spaceshipVelocity[1],spaceshipVelocity[2]}, 50000,10, "Spaceship", image);
-        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,10, "Spaceship", image);
+
+        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,6, "Model.Spaceship", image);
         SpacetripProcess.launch((Spaceship) spaceship);
         planetsList.add(spaceship);
-//        System.out.println(Arrays.toString(spaceship.getVelocity()));
+
         
     }
     /**
      *  paints the component
+     *
      * @param g - graphical parameter
      * */
+
+
     @Override
     public void paintComponents(Graphics g) {
         super.paintComponents(g);
-        g.drawImage(backgroundImage, 0, 0, null);
+        g.drawImage(backGround, 0, 0, getWidth(), getHeight(), this);
     }
 
 
     public double[] getPositionsOfThePlanets() {
         double[] pos = null;
 
-        System.out.print("The Earth's position is the following: ");
+        System.out.print("The Titan position is the following: ");
 
-        CollisionBody Titan = planetsList.get(3);
+        CollisionBody Titan = planetsList.get(8);
         pos = Titan.getPosition();
         System.out.println(" " + Arrays.toString(pos));
         return pos;
@@ -88,24 +109,23 @@ public class CosmicEntityPanelEnv extends JPanel {
     /**
      *  Method that passes methods that capable of changing the state of
      *  the objects
+     *
      * */
     public void updateEntityPosition() {
 
-//        NumericalMethods.improvedEulersMethod(1);
-        NumericalMethods.implEulersMethod(60);
-//        SpacetripProcess.thrustToStop((Spaceship) spaceship);
-       // SpacetripProcess.
+        //RungeKutta.implRungeKutta4(timeStep);
 
-//        System.out.println(Arrays.toString(spaceship.getVelocity()));
+        EulerSolvers.implEulersMethod(timeStep);
+
+        SpacetripProcess.thrustToStop((Spaceship) spaceship);
 
 
-//        RungeKutta.rungeKutta4(60*60);
 
     }
 
     public void getClosestDistance() {
 
-//        CollisionBody spaceship;
+
         CollisionBody Titan = planetsList.get(8);
         double[] pos = Titan.getPosition();
 
