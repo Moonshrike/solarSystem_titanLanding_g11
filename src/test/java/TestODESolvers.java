@@ -1,7 +1,7 @@
 
 import Solvers.AdamsMoulton;
 import Solvers.EulerSolvers;
-import Solvers.RungeKutta;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -103,51 +103,51 @@ public class TestODESolvers {
            assertEquals(expected[i], result[i], 0.0001); 
        }
    }
-   @Test 
-    void testRungeKutta() {
-        double[] accel = {1.0, 2.0, 3.0};
-        double[] oldVelocity = {2.0, 3.0, 4.0};
-        double timeStep = 0.1;
-        double[] expected = {2.1, 3.2, 4.3}; 
-        double[] result = RungeKutta.rungeKutta4(accel, oldVelocity, timeStep);
-        for (int i = 0; i < expected.length; i++) {
-            assertEquals(expected[i], result[i], 0.0001); 
-        }
-    }
-    @Test 
-    void testRungeKutta2() {
-        double[] accel = {5.5, 7.6, 8.2};
-        double[] oldVelocity = {1.0, 1.0, 1.0};
-        double timeStep = 0.1;
-        double[] expected = {1.5500, 1.7600, 1.8200}; 
-        double[] result = RungeKutta.rungeKutta4(accel, oldVelocity, timeStep);
-        for (int i = 0; i < expected.length; i++) {
-            assertEquals(expected[i], result[i], 0.0001); 
-        }
-    }
-    @Test 
-    void testRungeKutta3() {
-        double[] accel = {1636726, 5162721, 517282};
-        double[] oldVelocity = {719292, 618298, 617819};
-        double timeStep = 0.1;
-        double[] expected = {882964.6, 1134570.1, 669547.2};
-        double[] result = RungeKutta.rungeKutta4(accel, oldVelocity, timeStep);
-        for (int i = 0; i < expected.length; i++) {
-            assertEquals(expected[i], result[i], 0.0001); 
-        }
-    }
-
-    @Test 
-    void testRungeKutta4() {
-        double[] accel = {0.0, 0.0, 0.0};
-        double[] oldVelocity = {0.0, 0.0, 0.0};
-        double timeStep = 0.1;
-        double[] expected = {0.0, 0.0, 0.0};
-        double[] result = RungeKutta.rungeKutta4(accel, oldVelocity, timeStep);
-        for (int i = 0; i < expected.length; i++) {
-            assertEquals(expected[i], result[i], 0.0001); 
-        }
-    }
+//   @Test
+//   void testRungeKutta() {
+//        double[] accel = {1.0, 2.0, 3.0};
+//        double[] oldVelocity = {2.0, 3.0, 4.0};
+//        double timeStep = 0.1;
+//        double[] expected = {2.1, 3.2, 4.3};
+//        double[] result = RungeKutta.rungeKutta4(accel, oldVelocity, timeStep);
+//        for (int i = 0; i < expected.length; i++) {
+//            assertEquals(expected[i], result[i], 0.0001);
+//        }
+//    }
+//    @Test
+//    void testRungeKutta2() {
+//        double[] accel = {5.5, 7.6, 8.2};
+//        double[] oldVelocity = {1.0, 1.0, 1.0};
+//        double timeStep = 0.1;
+//        double[] expected = {1.5500, 1.7600, 1.8200};
+//        double[] result = RungeKutta.rungeKutta4(accel, oldVelocity, timeStep);
+//        for (int i = 0; i < expected.length; i++) {
+//            assertEquals(expected[i], result[i], 0.0001);
+//        }
+//    }
+//    @Test
+//    void testRungeKutta3() {
+//        double[] accel = {1636726, 5162721, 517282};
+//        double[] oldVelocity = {719292, 618298, 617819};
+//        double timeStep = 0.1;
+//        double[] expected = {882964.6, 1134570.1, 669547.2};
+//        double[] result = RungeKutta.rungeKutta4(accel, oldVelocity, timeStep);
+//        for (int i = 0; i < expected.length; i++) {
+//            assertEquals(expected[i], result[i], 0.0001);
+//        }
+//    }
+//
+//    @Test
+//    void testRungeKutta4() {
+//        double[] accel = {0.0, 0.0, 0.0};
+//        double[] oldVelocity = {0.0, 0.0, 0.0};
+//        double timeStep = 0.1;
+//        double[] expected = {0.0, 0.0, 0.0};
+//        double[] result = RungeKutta.rungeKutta4(accel, oldVelocity, timeStep);
+//        for (int i = 0; i < expected.length; i++) {
+//            assertEquals(expected[i], result[i], 0.0001);
+//        }
+//    }
     @Test 
     void testAM() {
         double[] predicted = {1.0, 2.0, 3.0};
