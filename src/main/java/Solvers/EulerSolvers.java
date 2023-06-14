@@ -64,6 +64,13 @@ public class EulerSolvers {
             // Calculate new positions for each planet
             CollisionBody planets = CosmicEntityPanelEnv.planetsList.get(j);
             CollisionBody planetscopy = newPos.get(j);
+
+            double[] newPosition = EulersStep(planetscopy.getPosition(),
+                    planetscopy.getVelocity(),
+                    timeStep);
+
+            planetscopy.setPosition(newPosition);
+
             double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
 
             // Calculate the new velocity
@@ -82,13 +89,7 @@ public class EulerSolvers {
 
 
              // Calculate the new position
-            double[] newPosition = EulersStep(planetscopy.getPosition(),
-                    planetscopy.getVelocity(),
-                    timeStep);
 
-
-
-            planetscopy.setPosition(newPosition);
 
         }
 
