@@ -5,6 +5,7 @@ import Physics.PhysicsState;
 import Solvers.*;
 import SpaceObjects.*;
 import Physics.SpacetripProcess;
+import SpaceshipBehavior.SpaceshipTrajectory;
 
 
 import javax.imageio.ImageIO;
@@ -120,6 +121,8 @@ public class CosmicEntityPanelEnv extends JPanel {
 //        RungeKutta.implRungeKutta4(timeStep);
 
         EulerSolvers.update(timeStep);
+
+        SpaceshipTrajectory.flight(spaceship);
 
         SpacetripProcess.thrustToStop((Spaceship) spaceship);
 
