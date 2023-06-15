@@ -14,7 +14,7 @@ public class TaylorsSeries {
      *
      * @param timeStep Time step for updating the positions
      */
-    public static void taylorsSeriesSecond(int timeStep){
+    public static void taylorsSeriesSecond(double timeStep){
         ArrayList<Planet> newPos = null;
         newPos = (ArrayList<Planet>) CosmicEntityPanelEnv.planetsList.clone();
 
