@@ -44,7 +44,6 @@ public class EulerSolvers {
         for (int i = 0; i < 3; i++) {
             funcUpd[i] = funcVal[i] + (h/2)*(derVal[i] + derValEst[i]);
         }
-        System.out.println(Arrays.toString(funcUpd));
 
         return funcUpd;
     }
