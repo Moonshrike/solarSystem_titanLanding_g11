@@ -1,3 +1,4 @@
+package SpaceObjects;
 public class testArrayCreattion {
 
 
