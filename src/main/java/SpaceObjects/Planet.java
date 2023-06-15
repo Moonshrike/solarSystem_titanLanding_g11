@@ -44,6 +44,12 @@ public class Planet implements CollisionBody {
     public double getRadius() {
         return radius;
     }
+
+    @Override
+    public double getFuelPerStep() {
+        return 0;
+    }
+
     public String getName(){
         return name;
     }

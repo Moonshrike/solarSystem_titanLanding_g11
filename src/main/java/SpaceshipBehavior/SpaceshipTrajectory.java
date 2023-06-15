@@ -24,4 +24,6 @@ public class SpaceshipTrajectory {
         spaceship.setVelocity(velocity);
     }
 
+
+
 }

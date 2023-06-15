@@ -19,6 +19,7 @@ public interface CollisionBody {
     double getMass();
     String getName();
     double getRadius();
+    double getFuelPerStep();
 
     void setVelocity(double[] vel);
     void setPosition(double[] pos);

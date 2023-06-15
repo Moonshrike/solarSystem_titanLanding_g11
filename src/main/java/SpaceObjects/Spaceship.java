@@ -21,9 +21,10 @@ public class Spaceship implements CollisionBody {
     private double[] position;
     private double[] velocity;
     private double[] acceleration;
-    private double thrust = 30000000;
-    private double fuelConsumed = 0;
     private final double maxThrust = 30000000;
+    private double fuelConsumed = 0;
+    private double fuelPerStep = 0;
+    private double impulseNorm = 0;
 
     public Spaceship(double[] position, double[] velocity, double mass, double radius, String name, Image image) {
         this.position = position;
@@ -60,10 +61,6 @@ public class Spaceship implements CollisionBody {
     @Override
     public void setAcceleration(double[] acceleration) { this.acceleration = acceleration; }
 
-    public void setThrust(double changedThrust) {
-        thrust = Math.min(changedThrust, maxThrust);
-    }
-
     public double getMass() {
         return mass;
     }
@@ -93,10 +90,10 @@ public class Spaceship implements CollisionBody {
 
     //check
     public double getImpulse(double stepSize) {
-        return (stepSize) * this.thrust;
+        return (stepSize) * this.maxThrust;
     }
 
-    // use impulse only when thrust is applied
+    // use impulse only when maxThrust is applied
     // integration in manual
     public double getVelImp(double stepSize) {
         return (getImpulse(stepSize)) / getMass();
@@ -123,14 +120,14 @@ public class Spaceship implements CollisionBody {
 //            forceVector[i] = -forceVector[i];
 //        }
 //        for (CollisionBody otherPlanets : CosmicEntityPanelEnv.planetsList) {
-//            if (shouldApplyThrustForce(otherPlanets)) {
+//            if (shouldApplymaxThrustForce(otherPlanets)) {
 //                forceVector = updateForceVector(forceVector, otherPlanets);
 //                break;
 //            }
 //        }
 //        return forceVector;// we obtain a 3d vector
 //    }
-//    public boolean shouldApplyThrustForce(CollisionBody otherPlanets) {
+//    public boolean shouldApplymaxThrustForce(CollisionBody otherPlanets) {
 //        double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
 //        + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
 //        + Math.pow(getPosition()[2] - otherPlanets.getPosition()[2], 2);
@@ -151,7 +148,7 @@ public class Spaceship implements CollisionBody {
 //        double differenceXCoordinate=Math.abs(getVelocity()[0]-planet.getVelocity()[0]);
 //        double differenceYCoordinate=Math.abs(getVelocity()[1]-planet.getVelocity()[1]);
 //        double differenceZCoordinate=Math.abs(getVelocity()[2]-planet.getVelocity()[2]);
-//        double add=Math.sqrt(2)*thrust;
+//        double add=Math.sqrt(2)*maxThrust;
 //        if(differenceXCoordinate>=differenceYCoordinate && differenceXCoordinate>=differenceZCoordinate){
 //            forceVector[1]+=add;
 //            forceVector[2]+=add;
@@ -186,7 +183,7 @@ public class Spaceship implements CollisionBody {
     }
 
 
-    //  public boolean shouldApplyThrustForce(){
+    //  public boolean shouldApplymaxThrustForce(){
     //     for (Model.Planet otherPlanets : Main.CosmicEnvironment.Controller.CosmicEntityPanelEnv.planetsList){
     //         double euclideanDist = Math.pow(getPosition()[0] - otherPlanets.getPosition()[0], 2)
     //             + Math.pow(getPosition()[1] - otherPlanets.getPosition()[1], 2)
@@ -226,6 +223,10 @@ public class Spaceship implements CollisionBody {
         setVelocity(reqVel);
     }
 
+    public double getFuelPerStep(){
+        return fuelPerStep;
+    }
+
     public double[] impulseApplier(double[] desVel) {
         double[] impulse = new double[3];
         double[] updatedVel = new double[3];
@@ -239,17 +240,18 @@ public class Spaceship implements CollisionBody {
 
         double impulseNorm = PhysicsState.euclideanDist(impulse[0], impulse[1], impulse[2]);
 
-        if (impulseNorm <= thrust * 60) {
+        if (impulseNorm <= maxThrust * 60) {
             for (int i = 0; i < impulse.length; i++) {
                 updatedVel[i] = this.getVelocity()[i] + impulse[i] / this.getMass();
             }
-            this.fuelConsumed += impulseNorm * 0.001 * 60;
+            this.fuelPerStep = impulseNorm * 0.001 * 60;
         } else { // do the magnitude thing
             for (int i = 0; i < impulse.length; i++) {
-                updatedVel[i] = this.getVelocity()[i] + ((impulse[i] / impulseNorm) * thrust) / this.getMass();
+                updatedVel[i] = this.getVelocity()[i] + ((impulse[i] / impulseNorm) * maxThrust) / this.getMass();
             }
-            this.fuelConsumed += thrust * 0.001 * 60;
+            this.fuelPerStep = maxThrust * 0.001 * 60;
         }
+        this.fuelConsumed += fuelPerStep;
         return updatedVel;
     }
 

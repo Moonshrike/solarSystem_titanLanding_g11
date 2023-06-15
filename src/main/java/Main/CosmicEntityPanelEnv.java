@@ -150,31 +150,16 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     }
 
-    public void getClosestDistance() {
+    public static double getClosestDistance() {
 
 
         CollisionBody Titan = planetsList.get(8);
         double[] pos = Titan.getPosition();
 
-        double newDistance = Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
+        double distance = Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
                 + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
                 + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
-
-        if (newDistance < closestDistance) {
-            closestDistance = newDistance;
-        } else{
-            closestDistanceReached = true;
-        }
-        System.out.println(newDistance);
+        return distance;
     }
 
-    public void init(double[] velocity) {
-
-        planetsList = new GetData().getPlanetList();
-        spaceship.setPosition(new double[] {-1.48E+08,-27793270,3.37E+04});
-        spaceship.setVelocity(velocity);
-        planetsList.add(spaceship);
-        closestDistanceReached = false;
-        closestDistance = 1605599076;
-    }
 }
