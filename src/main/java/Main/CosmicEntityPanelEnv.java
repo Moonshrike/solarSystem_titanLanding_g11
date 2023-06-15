@@ -1,6 +1,7 @@
 package Main;
 
 
+import Physics.PhysicsState;
 import Solvers.*;
 import SpaceObjects.*;
 import Physics.SpacetripProcess;
@@ -26,7 +27,7 @@ public class CosmicEntityPanelEnv extends JPanel {
     final static double G = 6.6743e-20;
     public final static GetData getData = new GetData();
 
-    public static int timeStep = 1 * 60; // one minute
+    public static double timeStep = 1 * 60; // one minute
 
     public static CollisionBody spaceship;
     public static CollisionBody Titan;
@@ -68,7 +69,10 @@ public class CosmicEntityPanelEnv extends JPanel {
         SpacetripProcess.launch((Spaceship) spaceship);
         planetsList.add(spaceship);
 
-        
+        for (int i = 0; i < planetsList.size(); i++) { // getting initial acceleration
+            planetsList.get(i).setAcceleration(PhysicsState.getAccelerationVector(planetsList.get(i)));
+        }
+
     }
     /**
      *  paints the component
@@ -113,9 +117,9 @@ public class CosmicEntityPanelEnv extends JPanel {
      * */
     public void updateEntityPosition() {
 
-        //RungeKutta.implRungeKutta4(timeStep);
+//        RungeKutta.implRungeKutta4(timeStep);
 
-        EulerSolvers.implEulersMethod(timeStep);
+        EulerSolvers.update(timeStep);
 
         SpacetripProcess.thrustToStop((Spaceship) spaceship);
 

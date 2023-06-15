@@ -1,6 +1,7 @@
 package SpaceObjects;
 
 import Main.CosmicEnvironment;
+import Physics.PhysicsState;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
@@ -12,13 +13,14 @@ import java.awt.geom.Ellipse2D;
 public class Planet implements CollisionBody {
     private double[] position;
     private double[] velocity;
+    private double[] acceleration;
     private final double mass;
     private final double radius;
     private final Image image;
     private final String name;
 
 
-    public Planet(double[] position, double[] velocity, double mass, double radius,String name,Image image) {
+    public Planet(double[] position, double[] velocity, double mass, double radius, String name, Image image) {
         this.position = position;
         this.velocity = velocity;
         this.mass = mass;
@@ -34,6 +36,8 @@ public class Planet implements CollisionBody {
     public double[] getVelocity() {
         return velocity;
     }
+
+    public double[] getAcceleration() { return acceleration; }
 
     public double getMass() {
         return mass;
@@ -53,6 +57,9 @@ public class Planet implements CollisionBody {
     public void setVelocity(double[] velocity) {
         this.velocity = velocity;
     }
+
+    public void setAcceleration(double[] acceleration) { this.acceleration = acceleration; }
+
     /**
      *  draws an entity based on the provided parameters
      *

@@ -19,7 +19,8 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     public final static int FRAME_WIDTH = 1920;
     public final static  int FRAME_HEIGHT = 1080;
 
-    public static int time;
+    public static int time = 0; // in seconds
+    public final int endOfSimulation = 731 * 24 * 60 * 60; // in seconds
 
     public static void main(String[] args) {
 
@@ -48,21 +49,27 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
     }
     /**
-     *  Gets the time of the simulation in days
+     *  Gets the time of the simulation in seconds
      *
-     * @return time - time of the simulation in days
+     * @return time - time of the simulation in seconds
      * */
     public static double getTime(){
 
-        return (double) time /(24*60);
+        return time;
+    }
+    /**
+     *  Gets the time of the simulation in days
+     * */
+    public static int getDay(){
+        return time/(24 * 60 * 60);
     }
     /**
      * initialization of the game loop
      *
-     * @param panel - teh information about the space is here
+     * @param panel - the information about the space is here
      * */
     public void gameLoop(CosmicEntityPanelEnv panel) {
-        for (time = 0; time < 731 * 24 * 60; time++) {
+        while (time < endOfSimulation) {
 
             panel.repaint(); // Redraw the panel
 
@@ -70,8 +77,8 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             panel.updateEntityPosition();
            // panel.getClosestDistance();
 
-            if (time % (24*60) == 0) {
-                System.out.println("It is the day No." + (time/(60*24)) + "!");
+            if (getTime()%(24 * 60 * 60) == 0) {
+                System.out.println("It is the day No." + getDay() + "!");
                 Spaceship spaceship= (Spaceship) CosmicEntityPanelEnv.planetsList.get(CosmicEntityPanelEnv.planetsList.size()-1);
                 System.out.println("Fuel consumed: "+ spaceship.getFuelConsumed() );
 
@@ -82,6 +89,8 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
+            time += (CosmicEntityPanelEnv.timeStep);
+//            System.out.println(time);
         }
     }
 }

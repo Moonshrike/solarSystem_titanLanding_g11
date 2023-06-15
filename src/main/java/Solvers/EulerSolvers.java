@@ -6,6 +6,7 @@ import SpaceObjects.*;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class EulerSolvers {
 
@@ -33,69 +34,73 @@ public class EulerSolvers {
      *
      * @param funcVal Current state of the value
      * @param derVal Current state of the derivative
-     * @param derValNextApprox Next approximate state of the derivative
+     * @param derValEst Next estimate state of derivative (Computed using Euler's step or estimated via current and the new value)
      * @param h Step size
      * @return Next improved state of the 3D value
      */
-    public static double[] nextImprovedEulersStep(double[] funcVal, double[] derVal, double[] derValNextApprox, double h){
+
+    public static double[] ImprovedEulersStep(double[] funcVal, double[] derVal, double[] derValEst, double h){
         double[] funcUpd = new double[3];
         for (int i = 0; i < 3; i++) {
-            funcUpd[i] = funcVal[i] + (h/2)*(derVal[i] + derValNextApprox[i]);
+            funcUpd[i] = funcVal[i] + (h/2)*(derVal[i] + derValEst[i]);
         }
 
         return funcUpd;
     }
 
     /**
-     * Implements the Euler's method to update the velocity and position of each
-     * planet and spaceship for a given time step. The thrust of the spaceship is also integrated in this method
-     *
-     * @param timeStep Time step for updating the positions
-     */
-    public static void implEulersMethod(double timeStep) {
+     * General celestial bodys' position/velocity update method
+     * @param timeStep step size
+     * */
+    public static void update(double timeStep) {
 
 
         // in this loop the velocity and position of the planet is calculated for
         // each time step
         ArrayList<CollisionBody> newPos = null;
+
+
         newPos = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
+
 
         for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
             // Calculate new positions for each planet
             CollisionBody planets = CosmicEntityPanelEnv.planetsList.get(j);
             CollisionBody planetscopy = newPos.get(j);
 
-            double[] newPosition = EulersStep(planetscopy.getPosition(),
-                    planetscopy.getVelocity(),
+            double[] acceleration = planetscopy.getAcceleration();
+
+            double[] newPosition = ImprovedEulersStep(planetscopy.getPosition(),
+                    planetscopy.getVelocity(), EulersStep(planetscopy.getVelocity(), acceleration, timeStep),
                     timeStep);
 
             planetscopy.setPosition(newPosition);
 
-            double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
+            double[] newAcceleration = PhysicsState.getAccelerationVector(planetscopy); // we compute the acceleration here
+            planetscopy.setAcceleration(newAcceleration);
 
             // Calculate the new velocity
-            double[] newVelocity = EulersStep(planetscopy.getVelocity(),  acceleration, timeStep);;
-            if (planetscopy instanceof Spaceship && ((CosmicEnvironment.getTime() >= 150 && CosmicEnvironment.getTime() < 151)|| (CosmicEnvironment.getTime() >= 200 && CosmicEnvironment.getTime() < 340))) {
+            double[] newVelocity = ImprovedEulersStep(planetscopy.getVelocity(), acceleration, newAcceleration, timeStep);
 
-                newVelocity = (SpacetripProcess.thrustToTitan((Spaceship) planetscopy, CosmicEnvironment.getTime()));
+            if (planetscopy instanceof Spaceship && ((CosmicEnvironment.getTime() == 151)|| (CosmicEnvironment.getDay() >= 200 && CosmicEnvironment.getDay() < 340))) {
+
+                newVelocity = (SpacetripProcess.thrustToTitan((Spaceship) planetscopy, CosmicEnvironment.getDay()));
 
             }
-            else if(planetscopy instanceof Spaceship && ((CosmicEnvironment.getTime() >=350 && CosmicEnvironment.getTime() < 351)|| (CosmicEnvironment.getTime() >= 540 && CosmicEnvironment.getTime() < 541) || (CosmicEnvironment.getTime() > 650 && CosmicEnvironment.getTime() <= 651)|| (CosmicEnvironment.getTime() >= 720 && CosmicEnvironment.getTime() < 730))){
+            else if(planetscopy instanceof Spaceship && ((CosmicEnvironment.getDay() == 350)|| (CosmicEnvironment.getDay() == 540) || (CosmicEnvironment.getDay() == 651)|| (CosmicEnvironment.getDay() >= 720 && CosmicEnvironment.getDay() < 730))){
 
-                newVelocity=(SpacetripProcess.thrustToReturn((Spaceship) planetscopy, CosmicEnvironment.getTime()));
+                newVelocity=(SpacetripProcess.thrustToReturn((Spaceship) planetscopy, CosmicEnvironment.getDay()));
             }
 
             planetscopy.setVelocity(newVelocity);
-
-
-             // Calculate the new position
-
 
         }
 
         CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPos.clone();
 
     }
+
+
 
     /**
      * Implements the improved Euler's method to update the velocity

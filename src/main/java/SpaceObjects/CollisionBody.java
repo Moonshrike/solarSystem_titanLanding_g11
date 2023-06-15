@@ -14,13 +14,15 @@ public interface CollisionBody {
     void draw(Graphics g);
 
     double[] getPosition();
+    double[] getVelocity();
+    double[] getAcceleration();
     double getMass();
     String getName();
     double getRadius();
 
-    double[] getVelocity();
     void setVelocity(double[] vel);
     void setPosition(double[] pos);
+    void setAcceleration(double[] acc);
 
 
 

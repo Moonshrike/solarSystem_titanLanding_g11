@@ -21,6 +21,7 @@ public class Spaceship implements CollisionBody {
     private Image image;
     private double[] position;
     private double[] velocity;
+    private double[] acceleration;
     private double thrust = 30000000;
     private double fuelConsumed = 0;
     private final double maxThrust = 30000000;
@@ -43,6 +44,11 @@ public class Spaceship implements CollisionBody {
     }
 
     @Override
+    public double[] getAcceleration() {
+        return this.acceleration;
+    }
+
+    @Override
     public void setVelocity(double[] vel) {
         this.velocity = vel;
     }
@@ -51,6 +57,10 @@ public class Spaceship implements CollisionBody {
     public void setPosition(double[] pos) {
         this.position = pos;
     }
+
+    @Override
+    public void setAcceleration(double[] acceleration) { this.acceleration = acceleration; }
+
 
     public void setThrust(double changedThrust) {
         thrust = Math.min(changedThrust, maxThrust);
