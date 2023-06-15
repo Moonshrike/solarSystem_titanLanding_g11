@@ -85,7 +85,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             }
 
             try {
-                Thread.sleep(0); // Pause for 50 milliseconds
+                Thread.sleep(2); // Pause for 50 milliseconds
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

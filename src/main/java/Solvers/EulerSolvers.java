@@ -108,53 +108,53 @@ public class EulerSolvers {
      * and position of each planet and spaceship for a given time step.
      * @param timeStep Time step for updating the positions
      */
-    public static void improvedEulersMethod(double timeStep) {
-        ArrayList<CollisionBody> newPlanets = null;
-        newPlanets = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
-
-
-        for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
-            // Calculate new positions for each planet
-            CollisionBody planet = CosmicEntityPanelEnv.planetsList.get(j);
-            CollisionBody planetsCopy = newPlanets.get(j);
-
-            double[] acceleration = PhysicsState.getAccelerationVector(planet); // we need the acceleration here
-
-            // Calculate the new velocity
-            double[] newVelocity = EulersStep(planetsCopy.getVelocity(), acceleration, timeStep);
-//            planetsCopy.setVelocity(newVelocity);
-
-            // Calculate the new position
-            double[] newPosition = EulersStep(planetsCopy.getPosition(), planetsCopy.getVelocity(),
-                    timeStep);
-
-            CollisionBody dummyPlanet = null;
-//            planetsCopy.setPosition(newPosition);
-            if (planetsCopy.getName().equals("Model.Spaceship")) {
-                dummyPlanet = new Spaceship(newPosition, newVelocity, planetsCopy.getMass(), planetsCopy.getMass(), planetsCopy.getName(), null);
-
-            } else {
-                dummyPlanet = new Planet(newPosition, newVelocity, planetsCopy.getMass(), planetsCopy.getMass(), planetsCopy.getName(), null);
-            }
-
-            double[] nextAcceleration = PhysicsState.getAccelerationVector(dummyPlanet);
-            double[] nextNewVelocity = new double[3];
-            double[] nextNewPosition = new double[3];
-
-            for (int i = 0; i < nextNewPosition.length; i++) {
-                nextNewVelocity[i] = planet.getVelocity()[i] + ((timeStep/2) * (acceleration[i] + nextAcceleration[i]));
-                nextNewPosition[i] = planet.getPosition()[i] + ((timeStep/2) * (planet.getVelocity()[i] + nextNewVelocity[i]));
-
-            }
-            planetsCopy.setVelocity(nextNewVelocity);
-
-            planetsCopy.setPosition(nextNewPosition);
-
-        }
-
-        CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPlanets.clone();
-
-    }
+//    public static void improvedEulersMethod(double timeStep) {
+//        ArrayList<CollisionBody> newPlanets = null;
+//        newPlanets = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
+//
+//
+//        for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
+//            // Calculate new positions for each planet
+//            CollisionBody planet = CosmicEntityPanelEnv.planetsList.get(j);
+//            CollisionBody planetsCopy = newPlanets.get(j);
+//
+//            double[] acceleration = PhysicsState.getAccelerationVector(planet); // we need the acceleration here
+//
+//            // Calculate the new velocity
+//            double[] newVelocity = EulersStep(planetsCopy.getVelocity(), acceleration, timeStep);
+////            planetsCopy.setVelocity(newVelocity);
+//
+//            // Calculate the new position
+//            double[] newPosition = EulersStep(planetsCopy.getPosition(), planetsCopy.getVelocity(),
+//                    timeStep);
+//
+//            CollisionBody dummyPlanet = null;
+////            planetsCopy.setPosition(newPosition);
+//            if (planetsCopy.getName().equals("Model.Spaceship")) {
+//                dummyPlanet = new Spaceship(newPosition, newVelocity, planetsCopy.getMass(), planetsCopy.getMass(), planetsCopy.getName(), null);
+//
+//            } else {
+//                dummyPlanet = new Planet(newPosition, newVelocity, planetsCopy.getMass(), planetsCopy.getMass(), planetsCopy.getName(), null);
+//            }
+//
+//            double[] nextAcceleration = PhysicsState.getAccelerationVector(dummyPlanet);
+//            double[] nextNewVelocity = new double[3];
+//            double[] nextNewPosition = new double[3];
+//
+//            for (int i = 0; i < nextNewPosition.length; i++) {
+//                nextNewVelocity[i] = planet.getVelocity()[i] + ((timeStep/2) * (acceleration[i] + nextAcceleration[i]));
+//                nextNewPosition[i] = planet.getPosition()[i] + ((timeStep/2) * (planet.getVelocity()[i] + nextNewVelocity[i]));
+//
+//            }
+//            planetsCopy.setVelocity(nextNewVelocity);
+//
+//            planetsCopy.setPosition(nextNewPosition);
+//
+//        }
+//
+//        CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPlanets.clone();
+//
+//    }
 
 
 
