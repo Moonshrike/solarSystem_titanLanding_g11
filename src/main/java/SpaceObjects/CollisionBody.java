@@ -11,7 +11,7 @@ public interface CollisionBody {
      *  Unimplemented yet
      */
     boolean collide();
-    void draw(Graphics g);
+    void draw(Graphics g, double adjustedX, double adjustedY);
 
     double[] getPosition();
     double[] getVelocity();

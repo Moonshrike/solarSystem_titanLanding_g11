@@ -10,7 +10,6 @@ import java.awt.geom.Ellipse2D;
 
 /**
  * Creates an instance of the spaceship
- *
  * not all the methods are used yet
  */
 public class Spaceship implements CollisionBody {
@@ -61,7 +60,6 @@ public class Spaceship implements CollisionBody {
     @Override
     public void setAcceleration(double[] acceleration) { this.acceleration = acceleration; }
 
-
     public void setThrust(double changedThrust) {
         thrust = Math.min(changedThrust, maxThrust);
     }
@@ -95,15 +93,13 @@ public class Spaceship implements CollisionBody {
 
     //check
     public double getImpulse(double stepSize) {
-        double imp = (stepSize) * this.thrust;
-        return imp;
+        return (stepSize) * this.thrust;
     }
 
     // use impulse only when thrust is applied
     // integration in manual
     public double getVelImp(double stepSize) {
-        double vel = (getImpulse(stepSize)) / getMass();
-        return vel;
+        return (getImpulse(stepSize)) / getMass();
         //add this velocity to velocity calcuated from Euler or other solvers
     }
 
@@ -177,19 +173,18 @@ public class Spaceship implements CollisionBody {
     }
 
     @Override
-    public void draw(Graphics g) {
-        Graphics2D g2 = (Graphics2D) g;
-        Shape shape = new Ellipse2D.Double(position[0], position[1], radius * 2, radius * 2);
+    public void draw(Graphics g, double adjustedX, double adjustedY) {
 
         if (image != null) {
             int imgWidth = (int) (this.radius * 2);
             int imgHeight = (int) (this.radius * 2);
-            double imgX = this.position[0] / 3000000;
-            double imgY = this.position[1] / 3000000;
+            double imgX = adjustedX / 3000000;
+            double imgY = adjustedY / 3000000;
 
-            g.drawImage(image, (int) (imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgHeight, imgWidth, null);
+            g.drawImage(image, (int) (imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgWidth, imgHeight, null);
         }
     }
+
 
     //  public boolean shouldApplyThrustForce(){
     //     for (Model.Planet otherPlanets : Main.CosmicEnvironment.Controller.CosmicEntityPanelEnv.planetsList){
