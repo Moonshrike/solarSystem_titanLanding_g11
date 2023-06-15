@@ -16,19 +16,19 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Objects;
-
-import static Main.CosmicEnvironment.FRAME_HEIGHT;
-import static Main.CosmicEnvironment.FRAME_WIDTH;
 
 /**
  * The class Controller.CosmicEntityPanelEnv is created to draw the simulation
  */
 public class CosmicEntityPanelEnv extends JPanel {
+
+    private double cameraX; // X-coordinate of the camera
+    private double cameraY; // Y-coordinate of the camera
+
     final static double G = 6.6743e-20;
     public final static GetData getData = new GetData();
 
-    public static double timeStep = 1 * 60; // one minute
+    public static double timeStep = 60*60; // one minute
 
     public static CollisionBody spaceship;
     public static CollisionBody Titan;
@@ -70,8 +70,8 @@ public class CosmicEntityPanelEnv extends JPanel {
         SpacetripProcess.launch((Spaceship) spaceship);
         planetsList.add(spaceship);
 
-        for (int i = 0; i < planetsList.size(); i++) { // getting initial acceleration
-            planetsList.get(i).setAcceleration(PhysicsState.getAccelerationVector(planetsList.get(i)));
+        for (CollisionBody collisionBody : planetsList) { // getting initial acceleration
+            collisionBody.setAcceleration(PhysicsState.getAccelerationVector(collisionBody));
         }
 
     }
@@ -82,6 +82,8 @@ public class CosmicEntityPanelEnv extends JPanel {
      * */
 
 
+
+
     @Override
     public void paintComponents(Graphics g) {
         super.paintComponents(g);
@@ -90,7 +92,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
 
     public double[] getPositionsOfThePlanets() {
-        double[] pos = null;
+        double[] pos;
 
         System.out.print("The Titan position is the following: ");
 
@@ -99,34 +101,52 @@ public class CosmicEntityPanelEnv extends JPanel {
         System.out.println(" " + Arrays.toString(pos));
         return pos;
     }
+    public void updateCameraPosition() {
+        double spaceshipX = spaceship.getPosition()[0];
+        double spaceshipY = spaceship.getPosition()[1];
+
+        // Calculate the difference between spaceship and camera coordinates
+        double dx = spaceshipX - cameraX;
+        double dy = spaceshipY - cameraY;
+
+        // Adjust camera position towards the spaceship
+        // Adjust this value to control camera speed
+        double CAMERA_SPEED = 0.1;
+        cameraX += dx * CAMERA_SPEED;
+        cameraY += dy * CAMERA_SPEED;
+    }
 
 
-
-    public void paintComponent(Graphics g) {
+    protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         this.setBackground(Color.black);
 
-        for(CollisionBody p : planetsList) {
-            p.draw(g);
+        for (CollisionBody p : planetsList) {
+            // Adjust the position of each object based on camera coordinates
+            double adjustedX = p.getPosition()[0] - cameraX;
+            double adjustedY = p.getPosition()[1] - cameraY;
+
+            // Draw the adjusted position of the object
+            p.draw(g, adjustedX, adjustedY);
         }
     }
 
     /**
      *  Method that passes methods that capable of changing the state of
      *  the objects
-     *
      * */
     public void updateEntityPosition() {
 
 //        RungeKutta.implRungeKutta4(timeStep);
         EulerSolvers.update(timeStep);
-//        TaylorsSeries.taylorsSeriesSecond(timeStep);
+
+        //EulerSolvers.update(timeStep);
 
         SpaceshipTrajectory.flight(spaceship);
 
         SpacetripProcess.thrustToStop((Spaceship) spaceship);
 
-
+        updateCameraPosition();
 
     }
 

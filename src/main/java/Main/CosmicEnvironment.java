@@ -16,8 +16,8 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     /**
      * Frame dimensions
      * */
-    public final static int FRAME_WIDTH = 1920;
-    public final static  int FRAME_HEIGHT = 1080;
+    public final static int FRAME_WIDTH = 1280;
+    public final static  int FRAME_HEIGHT = 720;
 
     public static int time = 0; // in seconds
     public final int endOfSimulation = 731 * 24 * 60 * 60; // in seconds
@@ -85,12 +85,14 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             }
 
             try {
+            
                 Thread.sleep(0); // Pause for <millis> milliseconds
+
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
             time += (CosmicEntityPanelEnv.timeStep);
-//            System.out.println(time);
+
         }
     }
 }
