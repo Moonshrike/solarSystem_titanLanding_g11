@@ -20,7 +20,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     public final static  int FRAME_HEIGHT = 720;
 
     public static int time = 0; // in seconds
-    public final int endOfSimulation = 731 * 24 * 60 * 60; // in seconds
+    public final int endOfSimulation = 365 * 24 * 60 * 60; // in seconds
 
     public static void main(String[] args) {
 
@@ -69,6 +69,8 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
      * @param panel - the information about the space is here
      * */
     public void gameLoop(CosmicEntityPanelEnv panel) {
+        Spaceship spaceship= (Spaceship) CosmicEntityPanelEnv.planetsList.get(CosmicEntityPanelEnv.planetsList.size()-1);
+
         while (time < endOfSimulation) {
 
             panel.repaint(); // Redraw the panel
@@ -78,10 +80,9 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
            // panel.getClosestDistance();
 
             if (getTime()%(24 * 60 * 60) == 0) {
-//                System.out.println("It is the day No." + getDay() + "!");
-                Spaceship spaceship= (Spaceship) CosmicEntityPanelEnv.planetsList.get(CosmicEntityPanelEnv.planetsList.size()-1);
+                System.out.println("It is the day No." + getDay() + "!");
 //                System.out.println("Fuel consumed: "+ spaceship.getFuelConsumed() );
-                System.out.println(CosmicEntityPanelEnv.getClosestDistance());
+//                System.out.println(CosmicEntityPanelEnv.getClosestDistance());
 
             }
 
@@ -95,5 +96,6 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             time += (CosmicEntityPanelEnv.timeStep);
 
         }
+        System.out.println("Fuel consumed: "+ spaceship.getFuelConsumed() );
     }
 }

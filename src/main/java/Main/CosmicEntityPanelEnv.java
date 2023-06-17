@@ -142,7 +142,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
         //EulerSolvers.update(timeStep);
 
-        SpaceshipTrajectory.flight(spaceship);
+        SpaceshipTrajectory.flight((Spaceship) spaceship);
 
         SpacetripProcess.thrustToStop((Spaceship) spaceship);
 
@@ -156,10 +156,9 @@ public class CosmicEntityPanelEnv extends JPanel {
         CollisionBody Titan = planetsList.get(8);
         double[] pos = Titan.getPosition();
 
-        double distance = Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
+        return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
                 + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
                 + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
-        return distance;
     }
 
 }

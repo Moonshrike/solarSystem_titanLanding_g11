@@ -46,7 +46,7 @@ public class Planet implements CollisionBody {
     }
 
     @Override
-    public double getFuelPerStep() {
+    public double getFuelPerStep(double[] desVel) {
         return 0;
     }
 

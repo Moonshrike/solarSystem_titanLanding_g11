@@ -76,6 +76,7 @@ public class Spaceship implements CollisionBody {
     }
 
 
+
     public double getFuelConsumed() {
         return this.fuelConsumed;
     }
@@ -207,7 +208,7 @@ public class Spaceship implements CollisionBody {
         double[] desVel = new double[3];
 
         for (int i = 0; i < desVel.length; i++) {
-            desVel[i] = distance[i] / (time * 60 * 60 * 24);
+            desVel[i] = distance[i] / (time);
         }
 
         return desVel;
@@ -223,11 +224,7 @@ public class Spaceship implements CollisionBody {
         setVelocity(reqVel);
     }
 
-    public double getFuelPerStep(){
-        return fuelPerStep;
-    }
-
-    public double[] impulseApplier(double[] desVel) {
+    public double getFuelPerStep(double[] desVel){
         double[] impulse = new double[3];
         double[] updatedVel = new double[3];
 
@@ -250,6 +247,33 @@ public class Spaceship implements CollisionBody {
                 updatedVel[i] = this.getVelocity()[i] + ((impulse[i] / impulseNorm) * maxThrust) / this.getMass();
             }
             this.fuelPerStep = maxThrust * 0.001 * 60;
+        }
+        return fuelPerStep;
+    }
+
+    public double[] impulseApplier(double[] desVel) {
+        double[] impulse = new double[3];
+        double[] updatedVel = new double[3];
+
+//        for (int i = 0; i < desVel.length; i++) {
+//            desVel[i]= desVel[i] + errorApplier(desVel[i],this.getVelocity()[i])*desVel[i];
+//        }
+        for (int i = 0; i < impulse.length; i++) {
+            impulse[i] = this.getMass() * (desVel[i] - this.getVelocity()[i]);
+        }
+
+        double impulseNorm = PhysicsState.euclideanDist(impulse[0], impulse[1], impulse[2]);
+
+        if (impulseNorm <= maxThrust * 60) {
+            for (int i = 0; i < impulse.length; i++) {
+                updatedVel[i] = this.getVelocity()[i] + impulse[i] / this.getMass();
+            }
+            this.fuelPerStep = impulseNorm * 0.001 * CosmicEntityPanelEnv.timeStep;
+        } else { // do the magnitude thing
+            for (int i = 0; i < impulse.length; i++) {
+                updatedVel[i] = this.getVelocity()[i] + ((impulse[i] / impulseNorm) * maxThrust) / this.getMass();
+            }
+            this.fuelPerStep = maxThrust * 0.001 * CosmicEntityPanelEnv.timeStep;
         }
         this.fuelConsumed += fuelPerStep;
         return updatedVel;

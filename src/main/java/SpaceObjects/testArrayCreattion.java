@@ -2,7 +2,7 @@ package SpaceObjects;
 public class testArrayCreattion {
 
 
-public static double[][] createArrays(double percentage, double[] inpArray   ){
+public static double[][] createArrays(double percentage, double[] inpArray){
         double[] minArray = new double[3];
         double[] maxArray = new double[3];   
         for(int d=0;d<3;d++){
