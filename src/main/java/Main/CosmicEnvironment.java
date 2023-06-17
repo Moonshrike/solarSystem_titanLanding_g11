@@ -20,7 +20,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
     public final static  int FRAME_HEIGHT = 720;
 
     public static int time = 0; // in seconds
-    public final int endOfSimulation = 365 * 24 * 60 * 60; // in seconds
+    public final int endOfSimulation = 731 * 24 * 60 * 60; // in seconds
 
     public static void main(String[] args) {
 

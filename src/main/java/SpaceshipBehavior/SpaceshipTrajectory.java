@@ -28,17 +28,29 @@ public class SpaceshipTrajectory {
 
             double[] desiredVel = spaceship.getDesiredVelocity(distance, timeToReach);
 
-
-
 //            System.out.println(Arrays.toString(desiredVel) + Arrays.toString(distance) + timeToReach);
             spaceship.setVelocity(spaceship.impulseApplier(HillClimbingAlgorithm.hillClimb(desiredVel)));
 //            spaceship.setVelocity(HillClimbingAlgorithm.hillClimb(desiredVel));
 //
             }
-//        else if(((CosmicEnvironment.getDay() == 350)|| (CosmicEnvironment.getDay() == 540) || (CosmicEnvironment.getDay() == 651)|| (CosmicEnvironment.getDay() >= 720 && CosmicEnvironment.getDay() < 730))){
-//
-//            velocity=(SpacetripProcess.thrustToReturn((Spaceship) spaceship, CosmicEnvironment.getDay()));
-//        }
+        else if((CosmicEnvironment.getDay() >= 370 && CosmicEnvironment.getDay() < 730)){
+            CollisionBody Earth = CosmicEntityPanelEnv.planetsList.get(3);
+            double[] pos = Earth.getPosition();
+
+            double[] distance = new double[3]; //{1.3568028806840527E9, -5.065585905876399E8, -4.482037249484805E7};
+            for (int i = 0; i < 3; i++) {
+                distance[i] = pos[i] - spaceship.getPosition()[i];
+            }
+            double timeToReach = 730 * 24 * 60 * 60 - CosmicEnvironment.getTime();
+            if (timeToReach == 0) //division by 0 into account
+                timeToReach = 1;
+
+            double[] desiredVel = spaceship.getDesiredVelocity(distance, timeToReach);
+
+//            System.out.println(Arrays.toString(desiredVel) + Arrays.toString(distance) + timeToReach);
+            spaceship.setVelocity(spaceship.impulseApplier(HillClimbingAlgorithm.hillClimb(desiredVel)));
+//            spaceship.setVelocity(HillClimbingAlgorithm.hillClimb(desiredVel));
+        }
 //
     }
 
