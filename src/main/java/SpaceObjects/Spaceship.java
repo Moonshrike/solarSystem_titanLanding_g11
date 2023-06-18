@@ -201,6 +201,7 @@ public class Spaceship implements CollisionBody {
     //         } 
     //     }
     //     return false;
+    //     return false;
     // }
 
     public double[] getDesiredVelocity(double[] distance, double time) {
