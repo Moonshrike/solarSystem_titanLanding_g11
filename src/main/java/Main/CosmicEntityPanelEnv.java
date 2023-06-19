@@ -144,5 +144,13 @@ public class CosmicEntityPanelEnv extends JPanel {
                 + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
                 + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
     }
+    public static double[] getDistanceSpaceshipTitan2D(){
+        double[] distance=new double[2];
+        CollisionBody Titan = planetsList.get(8);
+        double[] pos = Titan.getPosition();
+        distance[0]= pos[0]-spaceship.getPosition()[0];
+        distance[1]=pos[1]-spaceship.getPosition()[1];
 
+        return distance;
+    }
 }
