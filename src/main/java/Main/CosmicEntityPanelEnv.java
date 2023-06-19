@@ -17,6 +17,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import static Main.CosmicEnvironment.getDay;
+
 /**
  * The class Controller.CosmicEntityPanelEnv is created to draw the simulation
  */
@@ -36,13 +38,6 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public static ArrayList<CollisionBody> planetsList;
 
-    static BufferedImage backGround;
-
-    // EulerSolver pos;
-
-    public double closestDistance = 1605599076; // initial distance between Titan and the spaceship
-    public boolean closestDistanceReached = false;
-
     public CosmicEntityPanelEnv() {
 
         // this.pos = new EulerSolver();
@@ -53,13 +48,6 @@ public class CosmicEntityPanelEnv extends JPanel {
         try {
             // Read image from file
             image = ImageIO.read(new File("src/main/resources/Banana.png"));
-        } catch (IOException e) {
-            System.out.println("Error occurred: " + e.getMessage());
-        }
-
-
-        try {
-             backGround = ImageIO.read(new File("src/main/resources/backGroundStars.png"));
         } catch (IOException e) {
             System.out.println("Error occurred: " + e.getMessage());
         }
@@ -75,21 +63,6 @@ public class CosmicEntityPanelEnv extends JPanel {
         }
 
     }
-    /**
-     *  paints the component
-     *
-     * @param g - graphical parameter
-     * */
-
-
-
-
-    @Override
-    public void paintComponents(Graphics g) {
-        super.paintComponents(g);
-        g.drawImage(backGround, 0, 0, getWidth(), getHeight(), this);
-    }
-
 
     public double[] getPositionsOfThePlanets() {
         double[] pos;
@@ -128,6 +101,17 @@ public class CosmicEntityPanelEnv extends JPanel {
 
             // Draw the adjusted position of the object
             p.draw(g, adjustedX, adjustedY);
+
+            // Display the day on the panel
+            int currentDay = getDay();
+            g.setColor(Color.white);
+            g.drawString("Day No. " + currentDay, 10, 20);
+
+            // Display the fuel consumed on the panel
+            Spaceship spaceship = (Spaceship) planetsList.get(planetsList.size() - 1);
+            double fuelConsumed = spaceship.getFuelConsumed();
+            g.drawString("Fuel consumed: " + fuelConsumed, 10, 40);
+
         }
     }
 
