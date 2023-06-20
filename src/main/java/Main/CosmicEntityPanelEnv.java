@@ -38,6 +38,10 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public static ArrayList<CollisionBody> planetsList;
 
+    public static boolean needTitanBeReached = true;
+    public static boolean needEarthBeReached = false;
+    public static boolean isSimulationFinished = false;
+
     public CosmicEntityPanelEnv() {
 
         // this.pos = new EulerSolver();
@@ -134,11 +138,22 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     }
 
-    public static double getClosestDistance() {
+    public static double getDistToTitan() {
 
 
         CollisionBody Titan = planetsList.get(8);
         double[] pos = Titan.getPosition();
+
+        return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
+                + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
+                + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
+    }
+
+    public static double getDistToEarth() {
+
+
+        CollisionBody Earth = planetsList.get(3);
+        double[] pos = Earth.getPosition();
 
         return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
                 + Math.pow(spaceship.getPosition()[1] - pos[1], 2)

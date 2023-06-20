@@ -73,6 +73,10 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
         while (time < endOfSimulation) {
 
+            if(CosmicEntityPanelEnv.isSimulationFinished){
+                break;
+            }
+
             panel.repaint(); // Redraw the panel
 
             // Move the entity
