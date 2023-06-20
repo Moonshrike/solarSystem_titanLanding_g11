@@ -5,8 +5,7 @@ import java.awt.*;
 public class LandingModule extends Spaceship{
     private double[] position; // x\y positions
     private double[] velocity;// x\y velocities
-    private double yAcceleration;
-    private double xAcceleration;
+    private double[] acceleration;
     private double theta; // in radians
     private double thetaAcceleration;
     private double u; // acceleration from the main thruster
@@ -15,22 +14,35 @@ public class LandingModule extends Spaceship{
     public LandingModule(double[] position, double[] velocity, double mass, double radius, String name, Image image, double theta) {
         super(position, velocity, mass, radius, name, image);
         this.theta = theta;
+        this.thetaAcceleration = 0;
+        this.acceleration = getAcceleration();
     }
 
     public void turnOnMainThruster(double thrust){
         this.u = thrust;
 
     }
-    public void setyAcceleration(){
-        this.yAcceleration = this.u * Math.cos(this.theta) - ValuesTitan.gravity;
 
+    public void setAcceleration(){
+        this.acceleration[0] = this.u * Math.sin(this.theta);
+        this.acceleration[1] = this.u * Math.cos(this.theta) - ValuesTitan.gravity;
     }
 
-    public void setxAcceleration(){
-        this.xAcceleration = this.u * Math.sin(this.theta);
-    }
 
-    public void setThetaAcceleration(double thetaAcceleration) {
+    public void setThetaAcceleration() {
         this.thetaAcceleration = v;
+    }
+
+    public void setV(double v){
+        this.v = v;
+    }
+
+    public double getTheta() {
+        return theta;
+    }
+
+    public void update(){
+        setThetaAcceleration();
+        setAcceleration();
     }
 }
