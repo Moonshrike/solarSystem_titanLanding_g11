@@ -8,7 +8,7 @@ public class LandingConditions {
     public static final double epsilonTheta = 0.01; // rad/s^-1
     public static final double[] landingPad = new double[] {0, 0};
 
-    public static boolean isSafeLanding(double x, double theta, double dx, double dy, double dTheta){
+    public static boolean IsLandingSafe(double x, double theta, double dx, double dy, double dTheta){
         return (Math.abs(x) <= deltaX && (theta%(2*Math.PI)<=deltaTheta) && dx <= epsilonX && dy <= epsilonY && dTheta == epsilonTheta);
     }
 
