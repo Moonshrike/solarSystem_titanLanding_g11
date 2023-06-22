@@ -1,7 +1,9 @@
 package Main;
 
 import SpaceObjects.CollisionBody;
+import SpaceObjects.LandingModule;
 import SpaceObjects.Planet;
+import SpaceObjects.Spaceship;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -16,8 +18,6 @@ public class LandingPhase {
     private static final int FRAME_WIDTH = 1280;
     private static final int FRAME_HEIGHT = 720;
 
-    private LandingPanel landingPanel;
-
     public static ArrayList<CollisionBody> planetsList;
 
 
@@ -27,14 +27,15 @@ public class LandingPhase {
         frame.setSize(FRAME_WIDTH, FRAME_HEIGHT);
 
         // Create the landing panel
-        landingPanel = new LandingPanel();
-        frame.getContentPane().add(landingPanel);
+        LandingPanel landingPanel = new LandingPanel();
+        frame.add(landingPanel);
 
         frame.setVisible(true);
+        startSimulation(landingPanel);
     }
 
-    public void startSimulation() {
-        createFrame();
+    public void startSimulation(LandingPanel landingPanel) {
+        
 
         // Start the secondary simulation loop
         while (true) {
@@ -55,20 +56,41 @@ public class LandingPhase {
             // ...
         }
     }
+   
 
     private class LandingPanel extends JPanel {
         private BufferedImage saturnImage;
         private BufferedImage titanImage;
+        private BufferedImage bananaImage;
+        private CollisionBody titan;
+        private CollisionBody saturn;
+        private LandingModule newSpaceship;
+        private CollisionBody spaceship;
+        private ArrayList <CollisionBody> newObjectlist = new ArrayList<>();
 
         public LandingPanel() {
             try {
                 // Load the images for Saturn and Titan
                 saturnImage = ImageIO.read(new File("src/main/resources/Saturn.png"));
                 titanImage = ImageIO.read(new File("src/main/resources/Titan.png"));
+                bananaImage = ImageIO.read(new File("src/main/resources/Banana.png"));
             } catch (IOException e) {
                 e.printStackTrace();
             }
+
+            CollisionBody titan = CosmicEntityPanelEnv.planetsList.get(8);
+            CollisionBody saturn = CosmicEntityPanelEnv.planetsList.get(7);
+            // Draw Saturn
+            CollisionBody newTitan = new Planet(new double []{titan.getPosition()[0], titan.getPosition()[1]}, new double [] {titan.getVelocity()[0], titan.getVelocity()[1]}, titan.getMass(), 10, titan.getName(), titanImage);
+            CollisionBody newSaturn = new Planet(new double []{saturn.getPosition()[0], saturn.getPosition()[1]}, new double [] {saturn.getVelocity()[0], saturn.getVelocity()[1]}, saturn.getMass(), 30, saturn.getName(), saturnImage);
+            newSpaceship = new LandingModule(new double []{CosmicEntityPanelEnv.spaceship.getPosition()[0], CosmicEntityPanelEnv.spaceship.getPosition()[1]},  new double [] {CosmicEntityPanelEnv.spaceship.getVelocity()[0], CosmicEntityPanelEnv.spaceship.getVelocity()[1]}, CosmicEntityPanelEnv.spaceship.getMass(), 5, CosmicEntityPanelEnv.spaceship.getName(), bananaImage, 0);
+            newObjectlist.add(newTitan);
+            newObjectlist.add(newSaturn);
+            newObjectlist.add(newSpaceship);
+
+
         }
+    
 
         @Override
         protected void paintComponent(Graphics g) {
@@ -80,26 +102,31 @@ public class LandingPhase {
             // Set rendering hints for smooth graphics (optional)
             g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            for (int i = 0; i < newObjectlist.size(); i++) {
+                newObjectlist.get(i).draw(g2d, 1E7, 1E7);
+                
+            }
 
-            // Draw Saturn
-            double saturnX = 100.0;
-            double saturnY = 100.0;
-            double saturnScale = 2.0;
-            double saturnWidth = saturnImage.getWidth() * saturnScale;
-            double saturnHeight = saturnImage.getHeight() * saturnScale;
-            g2d.translate(saturnX, saturnY);
-            g2d.drawImage(saturnImage, 0, 0, (int) saturnWidth, (int) saturnHeight, null);
-            g2d.translate(-saturnX, -saturnY);
+            
 
-            // Draw Titan
-            double titanX = 400.0;
-            double titanY = 400.0;
-            double titanScale = 0.5;
-            double titanWidth = titanImage.getWidth() * titanScale;
-            double titanHeight = titanImage.getHeight() * titanScale;
-            g2d.translate(titanX, titanY);
-            g2d.drawImage(titanImage, 0, 0, (int) titanWidth, (int) titanHeight, null);
-            g2d.translate(-titanX, -titanY);
+            // double saturnY = sa
+            // double saturnScale = 2.0;
+            // double saturnWidth = saturnImage.getWidth() * saturnScale;
+            // double saturnHeight = saturnImage.getHeight() * saturnScale;
+            // g2d.translate(saturnX, saturnY);
+            // g2d.drawImage(saturnImage, 0, 0, (int) saturnWidth, (int) saturnHeight, null);
+            // g2d.translate(-saturnX, -saturnY);
+
+            // // Draw Titan
+            // double titanX = 400.0;
+            // double titanY = 400.0;
+            // double titanScale = 0.5;
+            // double titanWidth = titanImage.getWidth() * titanScale;
+            // double titanHeight = titanImage.getHeight() * titanScale;
+            // g2d.translate(titanX, titanY);
+            // g2d.drawImage(titanImage, 0, 0, (int) titanWidth, (int) titanHeight, null);
+            // g2d.translate(-titanX, -titanY);
+            
         }
     }
 

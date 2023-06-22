@@ -18,11 +18,12 @@ public class HillClimbingAlgorithm {
      * @param
      *
      **/
-
+//{39, -30, -33}
     public static void main(String[] args) {
 
         CosmicEntityPanelEnv panel = new CosmicEntityPanelEnv();
-        hillClimb(new double[] {39, -30, -33});
+       // System.out.println(Arrays.toString(panel.spaceship.getVelocity()));
+        hillClimb(new double[] {39, -30, 0});
     }
     public static double[] hillClimb(double[] desVel){
         double[] currentVelocity = CosmicEntityPanelEnv.spaceship.getVelocity();

@@ -85,7 +85,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
             if (needTitanBeReached && getDistToTitan() <= 20000) {
                 LandingPhase secondarySimulationFrame = new LandingPhase();
-                secondarySimulationFrame.startSimulation();
+                secondarySimulationFrame.createFrame();
                 break;
             }
 
