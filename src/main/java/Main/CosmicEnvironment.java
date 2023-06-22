@@ -4,7 +4,7 @@ package Main;
 import javax.swing.*;
 import java.awt.*;
 
-import static Main.CosmicEntityPanelEnv.getDistToTitan;
+import static Main.CosmicEntityPanelEnv.getDistToDesiredPlanet;
 import static Main.CosmicEntityPanelEnv.needTitanBeReached;
 
 /**
@@ -83,7 +83,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             // Move the entity
             panel.updateEntityPosition();
 
-            if (needTitanBeReached && getDistToTitan() <= 20000) {
+            if (needTitanBeReached && getDistToDesiredPlanet(8) <= 20000) {
                 LandingPhase secondarySimulationFrame = new LandingPhase();
                 secondarySimulationFrame.startSimulation();
                 break;

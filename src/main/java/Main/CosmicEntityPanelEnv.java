@@ -106,7 +106,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         double MAX_ZOOM_LEVEL = 2.0; // Maximum zoom level
 
         // Calculate the distance between the spaceship and Titan
-        double distanceToTitan = getDistToTitan();
+        double distanceToTitan = getDistToDesiredPlanet(8);
 
         // Set the zoom level based on the distance to Titan
         // Adjust these values to control the zoom behavior
