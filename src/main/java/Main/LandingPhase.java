@@ -59,6 +59,8 @@ public class LandingPhase {
    
 
     private class LandingPanel extends JPanel {
+        public static double cameraX; // X-coordinate of the camera
+        public static double cameraY; // Y-coordinate of the camera
         private BufferedImage saturnImage;
         private BufferedImage titanImage;
         private BufferedImage bananaImage;
@@ -80,10 +82,12 @@ public class LandingPhase {
 
             CollisionBody titan = CosmicEntityPanelEnv.planetsList.get(8);
             CollisionBody saturn = CosmicEntityPanelEnv.planetsList.get(7);
+
+            System.out.println(titan.getPosition()[0]);
             // Draw Saturn
-            CollisionBody newTitan = new Planet(new double []{titan.getPosition()[0], titan.getPosition()[1]}, new double [] {titan.getVelocity()[0], titan.getVelocity()[1]}, titan.getMass(), 10, titan.getName(), titanImage);
-            CollisionBody newSaturn = new Planet(new double []{saturn.getPosition()[0], saturn.getPosition()[1]}, new double [] {saturn.getVelocity()[0], saturn.getVelocity()[1]}, saturn.getMass(), 30, saturn.getName(), saturnImage);
-            newSpaceship = new LandingModule(new double []{CosmicEntityPanelEnv.spaceship.getPosition()[0], CosmicEntityPanelEnv.spaceship.getPosition()[1]},  new double [] {CosmicEntityPanelEnv.spaceship.getVelocity()[0], CosmicEntityPanelEnv.spaceship.getVelocity()[1]}, CosmicEntityPanelEnv.spaceship.getMass(), 5, CosmicEntityPanelEnv.spaceship.getName(), bananaImage, 0);
+            CollisionBody newTitan = new Planet(new double []{0, 0}, new double [] {titan.getVelocity()[0], titan.getVelocity()[1]}, titan.getMass(), 40, titan.getName(), titanImage);
+            CollisionBody newSaturn = new Planet(new double []{saturn.getPosition()[0] - titan.getPosition()[0], saturn.getPosition()[1] - titan.getPosition()[1]}, new double [] {saturn.getVelocity()[0], saturn.getVelocity()[1]}, saturn.getMass(), 300, saturn.getName(), saturnImage);
+            newSpaceship = new LandingModule(new double []{CosmicEntityPanelEnv.spaceship.getPosition()[0]  -titan.getPosition()[0], CosmicEntityPanelEnv.spaceship.getPosition()[1] - titan.getPosition()[1]},  new double [] {CosmicEntityPanelEnv.spaceship.getVelocity()[0], CosmicEntityPanelEnv.spaceship.getVelocity()[1]}, CosmicEntityPanelEnv.spaceship.getMass(), 15, CosmicEntityPanelEnv.spaceship.getName(), bananaImage, 0);
             newObjectlist.add(newTitan);
             newObjectlist.add(newSaturn);
             newObjectlist.add(newSpaceship);
@@ -103,7 +107,7 @@ public class LandingPhase {
             g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             for (int i = 0; i < newObjectlist.size(); i++) {
-                newObjectlist.get(i).draw(g2d, 1E7, 1E7);
+                newObjectlist.get(i).draw(g2d, newObjectlist.get(i).getPosition()[0], newObjectlist.get(i).getPosition()[1], 100);
                 
             }
 

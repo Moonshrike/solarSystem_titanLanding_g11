@@ -141,7 +141,7 @@ public class CosmicEntityPanelEnv extends JPanel {
             double adjustedY = p.getPosition()[1] - cameraY;
 
             // Draw the adjusted position of the object
-            p.draw(g, adjustedX, adjustedY);
+            p.draw(g, adjustedX, adjustedY, 3000000);
 
             // Display the day on the panel
             int currentDay = getDay();
