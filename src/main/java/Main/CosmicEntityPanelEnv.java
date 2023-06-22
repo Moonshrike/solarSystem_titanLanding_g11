@@ -138,27 +138,35 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     }
 
-    public static double getDistToTitan() {
+    public static double getDistToDesiredPlanet(int planetNumber) { // 8 for titan, 3 for earth
 
 
-        CollisionBody Titan = planetsList.get(8);
-        double[] pos = Titan.getPosition();
-
-        return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
-                + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
-                + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
-    }
-
-    public static double getDistToEarth() {
-
-
-        CollisionBody Earth = planetsList.get(3);
-        double[] pos = Earth.getPosition();
+        CollisionBody planet = planetsList.get(planetNumber);
+        double[] pos = planet.getPosition();
 
         return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
                 + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
                 + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
     }
+    public static double[] getDistToDesiredPlanetInArray(int planetNumber) { // 8 for titan, 3 for earth
+
+
+        CollisionBody planet = planetsList.get(planetNumber);
+        double[] pos = planet.getPosition();
+
+        return new double[] {spaceship.getPosition()[0] - pos[0], spaceship.getPosition()[1] - pos[1], spaceship.getPosition()[2] - pos[2]};
+    }
+
+//    public static double getDistToEarth() {
+//
+//
+//        CollisionBody Earth = planetsList.get(3);
+//        double[] pos = Earth.getPosition();
+//
+//        return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
+//                + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
+//                + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
+//    }
     public static double[] getDistanceSpaceshipTitan2D(){
         double[] distance=new double[2];
         CollisionBody Titan = planetsList.get(8);

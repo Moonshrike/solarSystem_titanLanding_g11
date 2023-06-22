@@ -17,7 +17,8 @@ public class SpaceshipTrajectory {
 
         if ((CosmicEnvironment.getDay() > 100) && CosmicEntityPanelEnv.needTitanBeReached) {
 //            System.out.println("PSSSC");
-            CollisionBody Titan = CosmicEntityPanelEnv.planetsList.get(8);
+            int planetNumber = 8;
+            CollisionBody Titan = CosmicEntityPanelEnv.planetsList.get(planetNumber);
             double[] pos = Titan.getPosition();
 
             double[] distance = new double[3]; //{1.3568028806840527E9, -5.065585905876399E8, -4.482037249484805E7};
@@ -31,16 +32,17 @@ public class SpaceshipTrajectory {
             double[] desiredVel = spaceship.getDesiredVelocity(distance, timeToReach);
 
 //            System.out.println(Arrays.toString(desiredVel) + Arrays.toString(distance) + timeToReach);
-            spaceship.setVelocity(spaceship.impulseApplier(HillClimbingAlgorithm.hillClimb(desiredVel)));
+            spaceship.setVelocity(spaceship.impulseApplier(HillClimbingAlgorithm.gradientDescent(desiredVel, planetNumber)));
 //            spaceship.setVelocity(HillClimbingAlgorithm.hillClimb(desiredVel));
-            if(CosmicEntityPanelEnv.getDistToTitan() < 2000){
+            if(CosmicEntityPanelEnv.getDistToDesiredPlanet(planetNumber) < 2000){
                 CosmicEntityPanelEnv.needTitanBeReached = false;
                 CosmicEntityPanelEnv.needEarthBeReached = true;
             }
 //
-            }
+        }
         if((CosmicEntityPanelEnv.needEarthBeReached)){
-            CollisionBody Earth = CosmicEntityPanelEnv.planetsList.get(3);
+            int planetNumber = 3;
+            CollisionBody Earth = CosmicEntityPanelEnv.planetsList.get(planetNumber);
             double[] pos = Earth.getPosition();
 
             double[] distance = new double[3]; //{1.3568028806840527E9, -5.065585905876399E8, -4.482037249484805E7};
@@ -54,9 +56,9 @@ public class SpaceshipTrajectory {
             double[] desiredVel = spaceship.getDesiredVelocity(distance, timeToReach);
 
 //            System.out.println(Arrays.toString(desiredVel) + Arrays.toString(distance) + timeToReach);
-            spaceship.setVelocity(spaceship.impulseApplier(HillClimbingAlgorithm.hillClimb(desiredVel)));
+            spaceship.setVelocity(spaceship.impulseApplier(HillClimbingAlgorithm.gradientDescent(desiredVel, planetNumber)));
 //            spaceship.setVelocity(HillClimbingAlgorithm.hillClimb(desiredVel));
-            if (CosmicEntityPanelEnv.getDistToEarth() < 10000){
+            if (CosmicEntityPanelEnv.getDistToDesiredPlanet(planetNumber) < 10000){
                 CosmicEntityPanelEnv.isSimulationFinished = true;
             }
         }
