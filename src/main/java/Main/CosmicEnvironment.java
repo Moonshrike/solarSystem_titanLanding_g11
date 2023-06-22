@@ -1,9 +1,11 @@
 package Main;
 
-import SpaceObjects.Spaceship;
 
 import javax.swing.*;
 import java.awt.*;
+
+import static Main.CosmicEntityPanelEnv.getDistToTitan;
+import static Main.CosmicEntityPanelEnv.needTitanBeReached;
 
 /**
  * It is the main runnable class, that invokes all the methods and entities
@@ -69,8 +71,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
      * @param panel - the information about the space is here
      * */
     public void gameLoop(CosmicEntityPanelEnv panel) {
-        //Spaceship spaceship= (Spaceship) CosmicEntityPanelEnv.planetsList.get(CosmicEntityPanelEnv.planetsList.size()-1);
-
+        boolean secondarySimulationStarted = false;
         while (time < endOfSimulation) {
 
             if(CosmicEntityPanelEnv.isSimulationFinished){
@@ -81,7 +82,13 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
             // Move the entity
             panel.updateEntityPosition();
-           // panel.getClosestDistance();
+
+            if (needTitanBeReached && getDistToTitan() <= 20000) {
+                LandingPhase secondarySimulationFrame = new LandingPhase();
+                secondarySimulationFrame.startSimulation();
+                break;
+            }
+
 
             try {
                 Thread.sleep(0); // Pause for <millis> milliseconds

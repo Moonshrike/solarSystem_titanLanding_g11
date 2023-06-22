@@ -24,8 +24,9 @@ import static Main.CosmicEnvironment.getDay;
  */
 public class CosmicEntityPanelEnv extends JPanel {
 
-    private double cameraX; // X-coordinate of the camera
-    private double cameraY; // Y-coordinate of the camera
+
+    public static double cameraX; // X-coordinate of the camera
+    public static double cameraY; // Y-coordinate of the camera
 
     final static double G = 6.6743e-20;
     public final static GetData getData = new GetData();
@@ -89,6 +90,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         // Adjust camera position towards the spaceship
         // Adjust this value to control camera speed
         double CAMERA_SPEED = 0.1;
+
         cameraX += dx * CAMERA_SPEED;
         cameraY += dy * CAMERA_SPEED;
     }
@@ -97,6 +99,41 @@ public class CosmicEntityPanelEnv extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         this.setBackground(Color.black);
+
+        // Calculate the scaling factor based on the zoom level
+        // Adjust this value to control the zooming behavior
+        double zoomLevel = 1.0; // Default zoom level
+        double MAX_ZOOM_LEVEL = 2.0; // Maximum zoom level
+
+        // Calculate the distance between the spaceship and Titan
+        double distanceToTitan = getDistToTitan();
+
+        // Set the zoom level based on the distance to Titan
+        // Adjust these values to control the zoom behavior
+        double MIN_ZOOM_DISTANCE = 1E8; // Minimum distance for zooming to start
+        double MAX_ZOOM_DISTANCE = 1E7; // Maximum distance for maximum zoom
+
+        if (distanceToTitan < MIN_ZOOM_DISTANCE) {
+            zoomLevel = 1.0 + (MAX_ZOOM_LEVEL - 1.0) * (1.0 - (distanceToTitan - MAX_ZOOM_DISTANCE) / (MIN_ZOOM_DISTANCE - MAX_ZOOM_DISTANCE));
+        }
+
+        Graphics2D g2d = (Graphics2D) g;
+
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+
+        // Translate the graphics context to the center of the panel
+        int panelWidth = getWidth();
+        int panelHeight = getHeight();
+        int centerX = panelWidth / 2;
+        int centerY = panelHeight / 2;
+        g2d.translate(centerX, centerY);
+
+        // Scale the graphics context based on the zoom level
+        g2d.scale(zoomLevel, zoomLevel);
+
+        // Translate back to the original coordinates
+        g2d.translate(-centerX, -centerY);
 
         for (CollisionBody p : planetsList) {
             // Adjust the position of each object based on camera coordinates
@@ -115,9 +152,9 @@ public class CosmicEntityPanelEnv extends JPanel {
             Spaceship spaceship = (Spaceship) planetsList.get(planetsList.size() - 1);
             double fuelConsumed = spaceship.getFuelConsumed();
             g.drawString("Fuel consumed: " + fuelConsumed, 10, 40);
-
         }
     }
+
 
     /**
      *  Method that passes methods that capable of changing the state of
@@ -125,10 +162,8 @@ public class CosmicEntityPanelEnv extends JPanel {
      * */
     public void updateEntityPosition() {
 
-//        RungeKutta.implRungeKutta4(timeStep);
-        EulerSolvers.update(timeStep);
-
-        //EulerSolvers.update(timeStep);
+        //RungeKutta.implRungeKutta4(timeStep);
+       EulerSolvers.update(timeStep);
 
         SpaceshipTrajectory.flight((Spaceship) spaceship);
 
