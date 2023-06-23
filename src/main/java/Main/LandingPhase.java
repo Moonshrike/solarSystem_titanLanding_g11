@@ -122,7 +122,7 @@ public class LandingPhase {
             g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             for (int i = 0; i < newObjectlist.size(); i++) {
-                newObjectlist.get(i).draw(g2d, newObjectlist.get(i).getPosition()[0], newObjectlist.get(i).getPosition()[1], 2000000);
+                newObjectlist.get(i).draw(g2d, newObjectlist.get(i).getPosition()[0], newObjectlist.get(i).getPosition()[1], 3000000, FRAME_WIDTH, FRAME_HEIGHT);
                 
             }
 
