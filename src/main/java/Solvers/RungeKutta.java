@@ -9,8 +9,8 @@ import java.util.ArrayList;
 public class RungeKutta {
 
     public static double[] k1Value( double[] derVal, double timeStep ){
-        double[] k1 = new double[3];
-        for (int i = 0; i < 3; i++) {
+        double[] k1 = new double[derVal.length];
+        for (int i = 0; i < derVal.length; i++) {
             k1[i] = derVal[i] * timeStep;
 
         }
@@ -18,8 +18,8 @@ public class RungeKutta {
     }
 
     public static double[] k2_AND_k3Value(double[] derVal, double[] k1_OR_k2, double timeStep) {
-        double[] k2 = new double[3];
-        for (int i = 0; i < 3; i++) {
+        double[] k2 = new double[derVal.length];
+        for (int i = 0; i < derVal.length; i++) {
             k2[i] = timeStep * derVal[i] * 0.5 ; // Calculate ti + 1/2*hi and wi + 1/2* ki,1
             k2[i] += k1_OR_k2[i] * 0.5;
         }
@@ -27,8 +27,8 @@ public class RungeKutta {
     }
 
     public static double[] k4Value(double[] derVal, double[] k3, double timeStep) {
-        double[] k4 = new double[3];
-        for (int i = 0; i < 3; i++) {
+        double[] k4 = new double[derVal.length];
+        for (int i = 0; i < derVal.length; i++) {
             k4[i] = timeStep * derVal[i];; // Calculate ti + hi and wi + ki,3
             k4[i] += k3[i];
         }
@@ -36,12 +36,29 @@ public class RungeKutta {
     }
 
     public static double[] finalStep(double[] derVal, double[] k1, double[] k2, double[] k3, double[] k4){
-        double[] finalState = new double[3];
-        for (int i = 0; i < 3; i++) {
+        double[] finalState = new double[derVal.length];
+        for (int i = 0; i < derVal.length; i++) {
             finalState[i] = derVal[i] + (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6.0;
 
         }
         return finalState;
+        
+    }
+    public static void main(String[] args) {
+        double [] funcVal = new double[]{1};
+        double timeStep = 0.01;
+        for (double time = 0; time < 10; time+=timeStep) {
+            double [] derVal = new double[]{-funcVal[0]};
+            double[] k1 = k1Value(derVal, timeStep);
+            double[] k2 = k2_AND_k3Value(derVal, k1, timeStep);
+            double[] k3 = k2_AND_k3Value(derVal, k2, timeStep);
+            double[] k4 = k4Value(derVal, k3, timeStep);
+
+            funcVal = finalStep(funcVal, k1, k2, k3, k4);
+            System.out.println((funcVal[0]));
+            
+        }
+
     }
 
     public static void update ( double timeStep){
