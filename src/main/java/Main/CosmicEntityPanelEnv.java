@@ -119,9 +119,6 @@ public class CosmicEntityPanelEnv extends JPanel {
 
         Graphics2D g2d = (Graphics2D) g;
 
-        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-
         // Translate the graphics context to the center of the panel
         int panelWidth = getWidth();
         int panelHeight = getHeight();
@@ -162,8 +159,8 @@ public class CosmicEntityPanelEnv extends JPanel {
      * */
     public void updateEntityPosition() {
 
-        //RungeKutta.implRungeKutta4(timeStep);
-       EulerSolvers.update(timeStep);
+        RungeKutta.update(timeStep);
+       //EulerSolvers.update(timeStep);
 
         SpaceshipTrajectory.flight((Spaceship) spaceship);
 
