@@ -20,8 +20,8 @@ public class EulerSolvers {
      */
 
     public static double[] EulersStep(double[] funcVal, double[] derVal, double h) {
-        double[] funcUpd = new double[3];
-        for (int i = 0; i < 3; i++) {
+        double[] funcUpd = new double[funcVal.length];
+        for (int i = 0; i < funcVal.length; i++) {
             funcUpd[i] = funcVal[i] + derVal[i] * h;
         }
 
@@ -40,8 +40,8 @@ public class EulerSolvers {
      */
 
     public static double[] ImprovedEulersStep(double[] funcVal, double[] derVal, double[] derValEst, double h){
-        double[] funcUpd = new double[3];
-        for (int i = 0; i < 3; i++) {
+        double[] funcUpd = new double[funcVal.length];
+        for (int i = 0; i < funcVal.length; i++) {
             funcUpd[i] = funcVal[i] + (h/2)*(derVal[i] + derValEst[i]);
         }
 
@@ -99,6 +99,10 @@ public class EulerSolvers {
         }
 
         CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPos.clone();
+
+    }
+
+    public static void updateOnOrbit(double timeStep){
 
     }
 
