@@ -115,6 +115,9 @@ public class LandingPhase {
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
             this.setBackground(Color.BLACK);
+            // Calculate the camera position to center it around the spaceship
+            cameraX = newSpaceship.getPosition()[0] - FRAME_WIDTH / 2;
+            cameraY = newSpaceship.getPosition()[1] - FRAME_HEIGHT / 2;
 
             Graphics2D g2d = (Graphics2D) g;
 
@@ -122,8 +125,9 @@ public class LandingPhase {
             g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             for (int i = 0; i < newObjectlist.size(); i++) {
-                newObjectlist.get(i).draw(g2d, newObjectlist.get(i).getPosition()[0], newObjectlist.get(i).getPosition()[1], 3000000, FRAME_WIDTH, FRAME_HEIGHT);
-                
+                newObjectlist.get(i).draw(g2d, newObjectlist.get(i).getPosition()[0] - cameraX, newObjectlist.get(i).getPosition()[1] - cameraY, 3000000, FRAME_WIDTH, FRAME_HEIGHT);
+
+
             }
 
             // double saturnY = sa
@@ -145,6 +149,7 @@ public class LandingPhase {
             // g2d.translate(-titanX, -titanY);
             
         }
+
         public void updateEntityPosition() {
 
             //RungeKutta.implRungeKutta4(timeStep);
@@ -156,7 +161,7 @@ public class LandingPhase {
 
 //                SpacetripProcess.thrustToStop((Spaceship) spaceship);
 
-//                updateCameraPosition();
+
 
         }
 
