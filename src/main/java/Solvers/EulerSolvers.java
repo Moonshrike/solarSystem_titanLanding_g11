@@ -30,8 +30,9 @@ public class EulerSolvers {
     public static void main(String[] args) {
         double [] funcVal = new double[]{1};
         double timeStep = 0.1;
+        double [] derVal = new double[]{-funcVal[0]};
         for (int time = 0; time < 10; time+=timeStep) {
-            double [] derVal = new double[]{-funcVal[0]};
+        
             funcVal = EulersStep(funcVal, derVal, timeStep);
             System.out.println(Arrays.toString(funcVal));
             
