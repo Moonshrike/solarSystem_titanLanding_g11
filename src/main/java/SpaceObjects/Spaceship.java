@@ -236,7 +236,7 @@ public class Spaceship implements CollisionBody {
             impulse[i] = this.getMass() * (desVel[i] - this.getVelocity()[i]);
         }
 
-        double impulseNorm = PhysicsState.euclideanDist(impulse[0], impulse[1], impulse[2]);
+        double impulseNorm = PhysicsState.magnitude(impulse);
 
         if (impulseNorm <= maxThrust * 60) {
             for (int i = 0; i < impulse.length; i++) {
@@ -263,7 +263,7 @@ public class Spaceship implements CollisionBody {
             impulse[i] = this.getMass() * (desVel[i] - this.getVelocity()[i]);
         }
 
-        double impulseNorm = PhysicsState.euclideanDist(impulse[0], impulse[1], impulse[2]);
+        double impulseNorm = PhysicsState.magnitude(impulse);
 
         if (impulseNorm <= maxThrust * 60) {
             for (int i = 0; i < impulse.length; i++) {

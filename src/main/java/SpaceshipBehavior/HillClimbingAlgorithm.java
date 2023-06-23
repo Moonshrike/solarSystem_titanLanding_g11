@@ -34,7 +34,7 @@ public class HillClimbingAlgorithm {
 //        System.out.println(Arrays.toString(desVel));
         double[] desDir = angleOfTrajectory(desVel);
 //        System.out.println(Arrays.toString(currentVelocity));
-        double desVelMagnitude = PhysicsState.euclideanDist(desVel[0], desVel[1], desVel[2]);
+        double desVelMagnitude = PhysicsState.magnitude(desVel);
 
 
 
@@ -58,7 +58,7 @@ public class HillClimbingAlgorithm {
 
 
         for (double[] desiredVelocity : desiredVelocities) {
-            double desiredNorm = PhysicsState.euclideanDist(desiredVelocity[0], desiredVelocity[1], desiredVelocity[2]);
+            double desiredNorm = PhysicsState.magnitude(desiredVelocity);
 
 //            distanceMinimized.add((PhysicsState.euclideanDist(currentDistanceinArray[0] - desiredVelocity[0], currentDistanceinArray[1] - desiredVelocity[1], currentDistanceinArray[2] - desiredVelocity[2])));
             fuelSpent.add(HCFlight(desiredVelocity));
@@ -88,7 +88,7 @@ public class HillClimbingAlgorithm {
             double[] desiredAngle = angleOfTrajectory(desiredVelocities[i]);
             if(Math.abs(desiredAngle[0] - desDir[0]) < Math.PI/18 && Math.abs(desiredAngle[1] - desDir[1]) < Math.PI/18 && Math.abs(desiredAngle[2] - desDir[2]) < Math.PI/18){
                 currentMinimaChoice = fuelSpent.get(i);
-                double desiredVelocityMagnitude = PhysicsState.euclideanDist(desiredVelocities[i][0], desiredVelocities[i][1], desiredVelocities[i][2]);
+                double desiredVelocityMagnitude = PhysicsState.magnitude(desiredVelocities[i]);
                 if (currentMinimaChoice < currentMinima && desVelMagnitude <= desiredVelocityMagnitude){
                     currentMinima = currentMinimaChoice;
                     index = i;
@@ -103,7 +103,7 @@ public class HillClimbingAlgorithm {
     }
 
     public static double[] angleOfTrajectory(double[] vector){
-        double vectorNorm = PhysicsState.euclideanDist(vector[0], vector[1], vector[2]);
+        double vectorNorm = PhysicsState.magnitude(vector);
 
         return new double[] {Math.acos(vector[0]/vectorNorm), Math.acos(vector[1]/vectorNorm), Math.acos(vector[2]/vectorNorm)};
     }

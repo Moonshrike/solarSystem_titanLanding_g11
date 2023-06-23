@@ -20,8 +20,8 @@ public class EulerSolvers {
      */
 
     public static double[] EulersStep(double[] funcVal, double[] derVal, double h) {
-        double[] funcUpd = new double[3];
-        for (int i = 0; i < 3; i++) {
+        double[] funcUpd = new double[funcVal.length];
+        for (int i = 0; i < funcUpd.length; i++) {
             funcUpd[i] = funcVal[i] + derVal[i] * h;
         }
 
@@ -40,8 +40,8 @@ public class EulerSolvers {
      */
 
     public static double[] ImprovedEulersStep(double[] funcVal, double[] derVal, double[] derValEst, double h){
-        double[] funcUpd = new double[3];
-        for (int i = 0; i < 3; i++) {
+        double[] funcUpd = new double[funcVal.length];
+        for (int i = 0; i < funcUpd.length; i++) {
             funcUpd[i] = funcVal[i] + (h/2)*(derVal[i] + derValEst[i]);
         }
 
@@ -54,7 +54,7 @@ public class EulerSolvers {
      * General celestial bodys' position/velocity update method
      * @param timeStep step size
      * */
-    public static void update(double timeStep) {
+    public static void update(double timeStep, ArrayList<CollisionBody> planetsList) {
 
 
         // in this loop the velocity and position of the planet is calculated for
@@ -62,12 +62,12 @@ public class EulerSolvers {
         ArrayList<CollisionBody> newPos = null;
 
 
-        newPos = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
+        newPos = (ArrayList<CollisionBody>) planetsList.clone();
 
 
-        for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
+        for (int j = 0; j < planetsList.size(); j++) {
             // Calculate new positions for each planet
-            CollisionBody planets = CosmicEntityPanelEnv.planetsList.get(j);
+            CollisionBody planets = planetsList.get(j);
             CollisionBody planetscopy = newPos.get(j);
 
             double[] acceleration = planetscopy.getAcceleration();
@@ -98,7 +98,7 @@ public class EulerSolvers {
 
         }
 
-        CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPos.clone();
+        planetsList = (ArrayList<CollisionBody>) newPos.clone();
 
     }
 
