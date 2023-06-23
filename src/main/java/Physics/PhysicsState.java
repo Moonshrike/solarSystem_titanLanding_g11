@@ -15,7 +15,7 @@ public class PhysicsState {
      * @return The gravitational force vector acting on the planet
      */
     public static double[] getGravitationalForce(CollisionBody planet) {
-        double[] gravitationVector = new double[3];
+        double[] gravitationVector = new double[planet.getPosition().length];
         final double G = 6.6743 * Math.pow(10, -20);
         outer: for (CollisionBody otherPlanet : CosmicEntityPanelEnv.planetsList) {
             if ((planet.getName().equals("Sun"))) {
@@ -24,13 +24,11 @@ public class PhysicsState {
 
             if (!otherPlanet.getName().equals(planet.getName()) && !otherPlanet.getName().equals("Model.Spaceship")) { // put: !otherPlanet.getName().equals("Model.Spaceship") in emergency
 
-                double euclideanDist = Math.pow(planet.getPosition()[0] - otherPlanet.getPosition()[0], 2)
-                        + Math.pow(planet.getPosition()[1] - otherPlanet.getPosition()[1], 2)
-                        + Math.pow(planet.getPosition()[2] - otherPlanet.getPosition()[2], 2);
-                for (int i = 0; i < 3; i++) {
+                double euclideanDist = euclideanDist(planet.getPosition(), otherPlanet.getPosition());
+                for (int i = 0; i < planet.getPosition().length; i++) {
                     gravitationVector[i] -= (G * otherPlanet.getMass() * planet.getMass())
                             * (((planet.getPosition()[i] - otherPlanet.getPosition()[i])
-                            / Math.pow(Math.sqrt(euclideanDist), 3)));
+                            / Math.pow((euclideanDist), 3)));
                 }
             }
         }
@@ -48,7 +46,7 @@ public class PhysicsState {
     public static double[] getAccelerationVector(CollisionBody planet) {
         double[] gravity = getGravitationalForce(planet);
         double mass = planet.getMass();
-        double[] accelerationVector = new double[3];
+        double[] accelerationVector = new double[planet.getPosition().length];
         for (int i = 0; i < gravity.length; i++) {
             accelerationVector[i] = gravity[i] / mass;
         }
@@ -58,14 +56,21 @@ public class PhysicsState {
     /**
      * Calculates the Euclidean distance given the coordinates in 3 dimensions.
      *
-     * @param x The x-coordinate.
-     * @param y The y-coordinate.
-     * @param z The z-coordinate.
+     * @param vector
      * @return The Euclidean distance
      */
-    public static double euclideanDist(double x, double y, double z){
-        double result = Math.sqrt(Math.pow(x,2) + Math.pow(y, 2)+ Math.pow(z, 2));
-
-        return result;
+    public static double magnitude(double[] vector){
+        double result = 0;
+        for (int i = 0; i < vector.length; i++) {
+            result += Math.pow(vector[i], 2);
+        }
+        return Math.sqrt(result);
+    }
+    public static double euclideanDist(double[] vectorOne, double[] vectorTwo){
+        double result = 0;
+        for (int i = 0; i < vectorOne.length; i++) {
+            result += Math.pow(vectorOne[i] - vectorTwo[i], 2);
+        }
+        return Math.sqrt(result);
     }
 }

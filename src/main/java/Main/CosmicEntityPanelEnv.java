@@ -24,8 +24,9 @@ import static Main.CosmicEnvironment.getDay;
  */
 public class CosmicEntityPanelEnv extends JPanel {
 
-    private double cameraX; // X-coordinate of the camera
-    private double cameraY; // Y-coordinate of the camera
+
+    public static double cameraX; // X-coordinate of the camera
+    public static double cameraY; // Y-coordinate of the camera
 
     final static double G = 6.6743e-20;
     public final static GetData getData = new GetData();
@@ -89,6 +90,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         // Adjust camera position towards the spaceship
         // Adjust this value to control camera speed
         double CAMERA_SPEED = 0.1;
+
         cameraX += dx * CAMERA_SPEED;
         cameraY += dy * CAMERA_SPEED;
     }
@@ -98,13 +100,45 @@ public class CosmicEntityPanelEnv extends JPanel {
         super.paintComponent(g);
         this.setBackground(Color.black);
 
+        // Calculate the scaling factor based on the zoom level
+        // Adjust this value to control the zooming behavior
+        double zoomLevel = 1.0; // Default zoom level
+        double MAX_ZOOM_LEVEL = 2.0; // Maximum zoom level
+
+        // Calculate the distance between the spaceship and Titan
+        double distanceToTitan = getDistToDesiredPlanet(8);
+
+        // Set the zoom level based on the distance to Titan
+        // Adjust these values to control the zoom behavior
+        double MIN_ZOOM_DISTANCE = 1E8; // Minimum distance for zooming to start
+        double MAX_ZOOM_DISTANCE = 1E7; // Maximum distance for maximum zoom
+
+        if (distanceToTitan < MIN_ZOOM_DISTANCE) {
+            zoomLevel = 1.0 + (MAX_ZOOM_LEVEL - 1.0) * (1.0 - (distanceToTitan - MAX_ZOOM_DISTANCE) / (MIN_ZOOM_DISTANCE - MAX_ZOOM_DISTANCE));
+        }
+
+        Graphics2D g2d = (Graphics2D) g;
+
+        // Translate the graphics context to the center of the panel
+        int panelWidth = getWidth();
+        int panelHeight = getHeight();
+        int centerX = panelWidth / 2;
+        int centerY = panelHeight / 2;
+        g2d.translate(centerX, centerY);
+
+        // Scale the graphics context based on the zoom level
+        g2d.scale(zoomLevel, zoomLevel);
+
+        // Translate back to the original coordinates
+        g2d.translate(-centerX, -centerY);
+
         for (CollisionBody p : planetsList) {
             // Adjust the position of each object based on camera coordinates
             double adjustedX = p.getPosition()[0] - cameraX;
             double adjustedY = p.getPosition()[1] - cameraY;
 
             // Draw the adjusted position of the object
-            p.draw(g, adjustedX, adjustedY);
+            p.draw(g, adjustedX, adjustedY, 3000000, CosmicEnvironment.FRAME_WIDTH, CosmicEnvironment.FRAME_HEIGHT);
 
             // Display the day on the panel
             int currentDay = getDay();
@@ -115,9 +149,9 @@ public class CosmicEntityPanelEnv extends JPanel {
             Spaceship spaceship = (Spaceship) planetsList.get(planetsList.size() - 1);
             double fuelConsumed = spaceship.getFuelConsumed();
             g.drawString("Fuel consumed: " + fuelConsumed, 10, 40);
-
         }
     }
+
 
     /**
      *  Method that passes methods that capable of changing the state of
@@ -126,11 +160,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
 
-
-//        RungeKutta.implRungeKutta4(timeStep);
-        EulerSolvers.update(timeStep);
-
-        //EulerSolvers.update(timeStep);
+        //RungeKutta.implRungeKutta4(timeStep);
+       EulerSolvers.update(timeStep, planetsList);
 
         SpaceshipTrajectory.flight((Spaceship) spaceship);
 
@@ -140,27 +171,35 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     }
 
-    public static double getDistToTitan() {
+    public static double getDistToDesiredPlanet(int planetNumber) { // 8 for titan, 3 for earth
 
 
-        CollisionBody Titan = planetsList.get(8);
-        double[] pos = Titan.getPosition();
-
-        return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
-                + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
-                + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
-    }
-
-    public static double getDistToEarth() {
-
-
-        CollisionBody Earth = planetsList.get(3);
-        double[] pos = Earth.getPosition();
+        CollisionBody planet = planetsList.get(planetNumber);
+        double[] pos = planet.getPosition();
 
         return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
                 + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
                 + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
     }
+    public static double[] getDistToDesiredPlanetInArray(int planetNumber) { // 8 for titan, 3 for earth
+
+
+        CollisionBody planet = planetsList.get(planetNumber);
+        double[] pos = planet.getPosition();
+
+        return new double[] {spaceship.getPosition()[0] - pos[0], spaceship.getPosition()[1] - pos[1], spaceship.getPosition()[2] - pos[2]};
+    }
+
+//    public static double getDistToEarth() {
+//
+//
+//        CollisionBody Earth = planetsList.get(3);
+//        double[] pos = Earth.getPosition();
+//
+//        return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
+//                + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
+//                + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
+//    }
     public static double[] getDistanceSpaceshipTitan2D(){
         double[] distance=new double[2];
         CollisionBody Titan = planetsList.get(8);

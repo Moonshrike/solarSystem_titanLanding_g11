@@ -69,15 +69,15 @@ public class Planet implements CollisionBody {
      *
      * @param g - graphical parameter
      * */
-    public void draw(Graphics g, double adjustedX, double adjustedY) {
+    public void draw(Graphics g, double adjustedX, double adjustedY, double scale, double frameW, double frameH) {
 
-        if (image != null) {
+        if (this.image != null) {
             int imgWidth = (int) (this.radius * 2);
             int imgHeight = (int) (this.radius * 2);
-            double imgX = adjustedX / 3000000;
-            double imgY = adjustedY / 3000000;
+            double imgX = adjustedX / scale;
+            double imgY = adjustedY / scale;
 
-            g.drawImage(image, (int) (imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgWidth, imgHeight, null);
+            g.drawImage(this.image, (int) (imgX + frameW / 2 - this.radius), (int) (imgY + frameH / 2 - this.radius), imgWidth, imgHeight, null);
         }
     }
 

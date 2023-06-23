@@ -21,12 +21,25 @@ public class EulerSolvers {
 
     public static double[] EulersStep(double[] funcVal, double[] derVal, double h) {
         double[] funcUpd = new double[funcVal.length];
-        for (int i = 0; i < funcVal.length; i++) {
+        for (int i = 0; i < funcUpd.length; i++) {
             funcUpd[i] = funcVal[i] + derVal[i] * h;
         }
 
         return funcUpd;
     }
+    public static void main(String[] args) {
+        double [] funcVal = new double[]{1};
+        double timeStep = 0.001;
+        for (double time = 0; time < 10; time+=timeStep) {
+            double [] derVal = new double[]{-funcVal[0]};
+        
+            funcVal = EulersStep(funcVal, derVal, timeStep);
+            System.out.println((funcVal[0]));
+            
+        }
+
+    }
+    //4.53999E-5;
 
 
     /**
@@ -41,7 +54,7 @@ public class EulerSolvers {
 
     public static double[] ImprovedEulersStep(double[] funcVal, double[] derVal, double[] derValEst, double h){
         double[] funcUpd = new double[funcVal.length];
-        for (int i = 0; i < funcVal.length; i++) {
+        for (int i = 0; i < funcUpd.length; i++) {
             funcUpd[i] = funcVal[i] + (h/2)*(derVal[i] + derValEst[i]);
         }
 
@@ -54,7 +67,7 @@ public class EulerSolvers {
      * General celestial bodys' position/velocity update method
      * @param timeStep step size
      * */
-    public static void update(double timeStep) {
+    public static void update(double timeStep, ArrayList<CollisionBody> planetsList) {
 
 
         // in this loop the velocity and position of the planet is calculated for
@@ -62,12 +75,12 @@ public class EulerSolvers {
         ArrayList<CollisionBody> newPos = null;
 
 
-        newPos = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
+        newPos = (ArrayList<CollisionBody>) planetsList.clone();
 
 
-        for (int j = 0; j < CosmicEntityPanelEnv.planetsList.size(); j++) {
+        for (int j = 0; j < planetsList.size(); j++) {
             // Calculate new positions for each planet
-            CollisionBody planets = CosmicEntityPanelEnv.planetsList.get(j);
+            CollisionBody planets = planetsList.get(j);
             CollisionBody planetscopy = newPos.get(j);
 
             double[] acceleration = planetscopy.getAcceleration();
@@ -98,11 +111,7 @@ public class EulerSolvers {
 
         }
 
-        CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPos.clone();
-
-    }
-
-    public static void updateOnOrbit(double timeStep){
+        planetsList = (ArrayList<CollisionBody>) newPos.clone();
 
     }
 

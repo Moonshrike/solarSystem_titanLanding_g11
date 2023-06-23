@@ -171,15 +171,15 @@ public class Spaceship implements CollisionBody {
     }
 
     @Override
-    public void draw(Graphics g, double adjustedX, double adjustedY) {
+    public void draw(Graphics g, double adjustedX, double adjustedY , double scale, double W, double H) {
 
         if (image != null) {
             int imgWidth = (int) (this.radius * 2);
             int imgHeight = (int) (this.radius * 2);
-            double imgX = adjustedX / 3000000;
-            double imgY = adjustedY / 3000000;
+            double imgX = adjustedX / scale;
+            double imgY = adjustedY / scale;
 
-            g.drawImage(image, (int) (imgX + CosmicEnvironment.FRAME_WIDTH / 2 - this.radius), (int) (imgY + CosmicEnvironment.FRAME_HEIGHT / 2 - this.radius), imgWidth, imgHeight, null);
+            g.drawImage(image, (int) (imgX + W / 2 - this.radius), (int) (imgY + H / 2 - this.radius), imgWidth, imgHeight, null);
         }
     }
 
@@ -236,7 +236,7 @@ public class Spaceship implements CollisionBody {
             impulse[i] = this.getMass() * (desVel[i] - this.getVelocity()[i]);
         }
 
-        double impulseNorm = PhysicsState.euclideanDist(impulse[0], impulse[1], impulse[2]);
+        double impulseNorm = PhysicsState.magnitude(impulse);
 
         if (impulseNorm <= maxThrust * 60) {
             for (int i = 0; i < impulse.length; i++) {
@@ -263,7 +263,7 @@ public class Spaceship implements CollisionBody {
             impulse[i] = this.getMass() * (desVel[i] - this.getVelocity()[i]);
         }
 
-        double impulseNorm = PhysicsState.euclideanDist(impulse[0], impulse[1], impulse[2]);
+        double impulseNorm = PhysicsState.magnitude(impulse);
 
         if (impulseNorm <= maxThrust * 60) {
             for (int i = 0; i < impulse.length; i++) {
