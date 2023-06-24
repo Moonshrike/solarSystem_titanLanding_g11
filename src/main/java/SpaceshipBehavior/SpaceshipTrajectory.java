@@ -34,7 +34,7 @@ public class SpaceshipTrajectory {
 //            System.out.println(Arrays.toString(desiredVel) + Arrays.toString(distance) + timeToReach);
             spaceship.setVelocity(spaceship.impulseApplier(HillClimbingAlgorithm.gradientDescent(desiredVel, planetNumber)));
 //            spaceship.setVelocity(HillClimbingAlgorithm.hillClimb(desiredVel));
-            if(CosmicEntityPanelEnv.getDistToDesiredPlanet(planetNumber) < 2000){
+            if(CosmicEntityPanelEnv.getDistToDesiredPlanet(planetNumber) < 4000){
                 CosmicEntityPanelEnv.needTitanBeReached = false;
                 CosmicEntityPanelEnv.needEarthBeReached = true;
             }

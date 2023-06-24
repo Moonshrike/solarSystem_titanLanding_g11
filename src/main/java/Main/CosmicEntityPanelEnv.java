@@ -177,9 +177,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         CollisionBody planet = planetsList.get(planetNumber);
         double[] pos = planet.getPosition();
 
-        return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
-                + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
-                + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
+        return PhysicsState.euclideanDist(spaceship.getPosition(), pos);
     }
     public static double[] getDistToDesiredPlanetInArray(int planetNumber) { // 8 for titan, 3 for earth
 

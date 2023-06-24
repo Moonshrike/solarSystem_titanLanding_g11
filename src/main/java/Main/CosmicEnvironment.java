@@ -83,7 +83,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
             // Move the entity
             panel.updateEntityPosition();
 
-            if (needTitanBeReached && getDistToDesiredPlanet(8) <= 20000) {
+            if (!needTitanBeReached) {
                 LandingPhase secondarySimulationFrame = new LandingPhase();
                 secondarySimulationFrame.createFrame();
                 break;
