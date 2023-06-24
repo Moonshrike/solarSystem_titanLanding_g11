@@ -1,5 +1,6 @@
 package Main;
 
+import Controllers.FeedbackController;
 import Physics.PhysicsState;
 import Physics.SpacetripProcess;
 import Solvers.EulerSolvers;
@@ -76,6 +77,8 @@ public class LandingPhase {
         private CollisionBody saturn;
         private LandingModule newSpaceship;
         private CollisionBody spaceship;
+
+        private FeedbackController controller;
         private ArrayList <CollisionBody> newObjectlist = new ArrayList<>();
 
         public LandingPanel() {
@@ -106,6 +109,7 @@ public class LandingPhase {
             for (CollisionBody collisionBody : newObjectlist) { // getting initial acceleration
                 collisionBody.setAcceleration(PhysicsState.getAccelerationVector(collisionBody));
             }
+            controller=new FeedbackController(newObjectlist.get(2));
 
 
         }
@@ -152,8 +156,9 @@ public class LandingPhase {
 //            System.out.println(Arrays.toString(newObjectlist.get(2).getVelocity()));
 
             //RungeKutta.implRungeKutta4(timeStep);
-            System.out.println(PhysicsState.euclideanDist(newObjectlist.get(2).getPosition(), newObjectlist.get(0).getPosition()));
+            //System.out.println(PhysicsState.euclideanDist(newObjectlist.get(2).getPosition(), newObjectlist.get(0).getPosition()));
             EulerSolvers.update(timeStep, newObjectlist);
+            controller.updateSpaceshipLanding();
 
 //                SpaceshipTrajectory.flight((Spaceship) spaceship);
 

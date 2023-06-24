@@ -2,9 +2,11 @@ package Controllers;
 
 import Main.CosmicEntityPanelEnv;
 import Main.GetData;
+import Main.LandingPhase;
 import Physics.PhysicsState;
 import Solvers.EulerSolvers;
 import SpaceObjects.CollisionBody;
+import SpaceObjects.LandingModule;
 import SpaceObjects.Spaceship;
 
 public class FeedbackController{
@@ -23,28 +25,29 @@ public class FeedbackController{
 
     public double timeStep=1;
 
-    public static void main(String[] args) {
-        new CosmicEntityPanelEnv();
-        FeedbackController controller = new FeedbackController((CollisionBody) CosmicEntityPanelEnv.planetsList.get(11));
+//    public static void main(String[] args) {
+//        new CosmicEntityPanelEnv();
+//        FeedbackController controller = new FeedbackController((CollisionBody) CosmicEntityPanelEnv.planetsList.get(11));
+//
+//        // do for loop that updates every 1 minute or so
+//        // check position of ship in relation to where it has to land
+//        // check velocity of ship
+//        // finish this loop
+//
+//
+//        for(int i=0; i<24*60*60; i++){
+//            System.out.println(CosmicEntityPanelEnv.planetsList.get(11).getPosition()[0]);
+//            controller.updateSpaceshipLanding();
+//        }
+//
+//
+//    }
 
-        // do for loop that updates every 1 minute or so
-        // check position of ship in relation to where it has to land
-        // check velocity of ship
-        // finish this loop
-
-
-        for(int i=0; i<24*60*60; i++){
-            System.out.println(CosmicEntityPanelEnv.planetsList.get(11).getPosition()[0]);
-            controller.updateSpaceshipLanding();
-        }
-
-
-    }
-
-    private Spaceship spaceship;
+    private CollisionBody spaceship;
 
     public FeedbackController(CollisionBody spaceship){
-        this.spaceship=(Spaceship) spaceship;
+        System.out.println(spaceship.getPosition()[0]+" "+spaceship.getVelocity()[0]);
+        this.spaceship= spaceship;
         z= new double[]{spaceship.getPosition()[0], spaceship.getVelocity()[0], spaceship.getPosition()[1], spaceship.getVelocity()[1], getInitialTheta(), getInitialThetaDer()};
         dz= new double[]{spaceship.getVelocity()[0],spaceship.getAcceleration()[0],spaceship.getVelocity()[0],spaceship.getAcceleration()[1],getInitialThetaDer(),0};
     }
@@ -70,10 +73,12 @@ public class FeedbackController{
         if(v>vMax){
             v=vMax;
         }
-        dz[5]=v;
-        z[5]= z[5]+timeStep*dz[5];
+        dz[5]=v; // v value
 
-        z[4]=z[4]+timeStep*dz[4];
+        z[5]= z[5]+timeStep*dz[5]; // thetaDer value
+
+
+        z[4]=z[4]+timeStep*z[5]; //theta value
 
        setTheta(z[4]);
 
@@ -99,7 +104,7 @@ public class FeedbackController{
 
         spaceship.setPosition(newPosition);
 
-        double[] newAcceleration = {accX,accY,0}; // we compute the acceleration here
+        double[] newAcceleration = {accX,accY}; // we compute the acceleration here
         spaceship.setAcceleration(newAcceleration);
 
         // Calculate the new velocity
@@ -107,8 +112,8 @@ public class FeedbackController{
         spaceship.setVelocity(newVelocity);
     }
 
-    public double findV(double timeStep, double currentTheta, double prevTheta, double prevThetaDer){
-        double v= (1/(timeStep))*((currentTheta-prevTheta)/timeStep - prevThetaDer);
+    public double findV(double timeStep, double currentTheta, double prevTheta, double prevprevThetaDer){
+        double v= (1/(timeStep))*((currentTheta-prevTheta)/timeStep - prevprevThetaDer);
         return v;
     }
 
@@ -132,14 +137,14 @@ public class FeedbackController{
     }
 
     //
-    public double initialVelAndTheta(){
-        double[] distance=new double[2];
-        for (int i = 0; i < 2; i++) {
-            distance[i] = CosmicEntityPanelEnv.planetsList.get(8).getPosition()[i] - spaceship.getPosition()[i];
-        }
-        spaceship.setVelocity(spaceship.getDesiredVelocity(distance,24*3600));
-        return 0;
-    }
+//    public double initialVelAndTheta(){
+//        double[] distance=new double[2];
+//        for (int i = 0; i < 2; i++) {
+//            distance[i] = CosmicEntityPanelEnv.planetsList.get(8).getPosition()[i] - spaceship.getPosition()[i];
+//        }
+//        spaceship.setVelocity(spaceship.getDesiredVelocity(distance,24*3600));
+//        return 0;
+//    }
 
 
 

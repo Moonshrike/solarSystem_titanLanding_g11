@@ -23,11 +23,14 @@ public class LandingModule extends Spaceship{
 
     }
 
-    public void setAcceleration(){
-        this.acceleration[0] = this.u * Math.sin(this.theta);
-        this.acceleration[1] = this.u * Math.cos(this.theta) - ValuesTitan.gravity;
+    public void setAcceleration(double[] acceleration){
+//        this.acceleration[0] = this.u * Math.sin(this.theta);
+//        this.acceleration[1] = this.u * Math.cos(this.theta) - ValuesTitan.gravity;
+        this.acceleration=acceleration;
     }
-
+    public double[] getAcceleration(){
+        return acceleration;
+    }
 
     public void setThetaAcceleration() {
         this.thetaAcceleration = v;
@@ -43,8 +46,8 @@ public class LandingModule extends Spaceship{
 
 
 
-    public void update(){
-        setThetaAcceleration();
-        setAcceleration();
-    }
+//    public void update(){
+//        setThetaAcceleration();
+//        setAcceleration();
+//    }
 }
