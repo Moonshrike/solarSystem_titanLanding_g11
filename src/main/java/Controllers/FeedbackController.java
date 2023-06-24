@@ -46,7 +46,7 @@ public class FeedbackController{
     private CollisionBody spaceship;
 
     public FeedbackController(CollisionBody spaceship){
-        System.out.println(spaceship.getPosition()[0]+" "+spaceship.getVelocity()[0]);
+       // System.out.println(spaceship.getPosition()[0]+" "+spaceship.getVelocity()[0]);
         this.spaceship= spaceship;
         z= new double[]{spaceship.getPosition()[0], spaceship.getVelocity()[0], spaceship.getPosition()[1], spaceship.getVelocity()[1], getInitialTheta(), getInitialThetaDer()};
         dz= new double[]{spaceship.getVelocity()[0],spaceship.getAcceleration()[0],spaceship.getVelocity()[0],spaceship.getAcceleration()[1],getInitialThetaDer(),0};
@@ -83,13 +83,13 @@ public class FeedbackController{
        setTheta(z[4]);
 
 
-        double u= findU(PhysicsState.getAccelerationVector(spaceship)[0],Math.cos(this.theta));
+        double u= findU(PhysicsState.getAccelerationVector(spaceship)[0],Math.sin(this.theta));
         if(u>uMax){
             u=uMax;
         }
 
-        double accX=u*Math.cos(theta);
-        double accY=u*Math.sin(theta)-g;
+        double accX=u*Math.sin(theta);
+        double accY=u*Math.cos(theta)-g;
 
 
         double[] acceleration = spaceship.getAcceleration();
@@ -110,6 +110,7 @@ public class FeedbackController{
         // Calculate the new velocity
         double[] newVelocity = EulerSolvers.ImprovedEulersStep(spaceship.getVelocity(), acceleration, newAcceleration, timeStep);
         spaceship.setVelocity(newVelocity);
+        System.out.println(Math.abs(spaceship.getPosition()[0]-CosmicEntityPanelEnv.planetsList.get(8).getPosition()[0])+"x");
     }
 
     public double findV(double timeStep, double currentTheta, double prevTheta, double prevprevThetaDer){
@@ -129,11 +130,11 @@ public class FeedbackController{
         return initialVel;
     }
     public double getInitialTheta(){
-        return (3*Math.PI)/2;
+        return 0;
     }
 
     public double getInitialThetaDer(){
-        return (Math.PI);
+        return 0;
     }
 
     //
@@ -182,6 +183,7 @@ public class FeedbackController{
      * @return
      */
     public double findU(double accelerationX, double cosTheta){
+
         return accelerationX/cosTheta;
     }
 

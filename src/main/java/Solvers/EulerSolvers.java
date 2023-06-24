@@ -108,7 +108,6 @@ public class EulerSolvers {
 //            }
 
             planetscopy.setVelocity(newVelocity);
-
         }
 
         planetsList = (ArrayList<CollisionBody>) newPos.clone();

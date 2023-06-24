@@ -78,6 +78,8 @@ public class LandingPhase {
         private LandingModule newSpaceship;
         private CollisionBody spaceship;
 
+        CollisionBody newTitan;
+
         private FeedbackController controller;
         private ArrayList <CollisionBody> newObjectlist = new ArrayList<>();
 
@@ -101,7 +103,6 @@ public class LandingPhase {
 //            System.out.println(PhysicsState.euclideanDist(newTitan.getPosition(), newSpaceship.getPosition()));
             newObjectlist.add(newTitan);
             newObjectlist.add(newSaturn);
-
 
             newObjectlist.add(newSpaceship);
 
@@ -158,8 +159,8 @@ public class LandingPhase {
             //RungeKutta.implRungeKutta4(timeStep);
             //System.out.println(PhysicsState.euclideanDist(newObjectlist.get(2).getPosition(), newObjectlist.get(0).getPosition()));
             EulerSolvers.update(timeStep, newObjectlist);
-            controller.updateSpaceshipLanding();
-
+            //controller.updateSpaceshipLanding();
+            System.out.println(Math.abs(newObjectlist.get(2).getPosition()[0]-newObjectlist.get(0).getPosition()[0])+"x");
 //                SpaceshipTrajectory.flight((Spaceship) spaceship);
 
 //                SpacetripProcess.thrustToStop((Spaceship) spaceship);

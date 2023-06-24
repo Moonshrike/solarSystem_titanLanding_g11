@@ -4,8 +4,7 @@ package Main;
 import javax.swing.*;
 import java.awt.*;
 
-import static Main.CosmicEntityPanelEnv.getDistToDesiredPlanet;
-import static Main.CosmicEntityPanelEnv.needTitanBeReached;
+import static Main.CosmicEntityPanelEnv.*;
 
 /**
  * It is the main runnable class, that invokes all the methods and entities
@@ -82,7 +81,7 @@ public class CosmicEnvironment extends JPanel { // the game will be implemented 
 
             // Move the entity
             panel.updateEntityPosition();
-
+            //System.out.println(spaceship.getPosition()[0]+" and "+spaceship.getPosition()[1]);
             if (!needTitanBeReached) {
                 LandingPhase secondarySimulationFrame = new LandingPhase();
                 secondarySimulationFrame.createFrame();
