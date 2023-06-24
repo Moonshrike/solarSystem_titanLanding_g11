@@ -13,6 +13,11 @@ public class FeedbackController{
     private final double vMax= 1;
     private double theta=0;
 
+    private  final double DELTA_X = 0.0001; // Tolerance for x position
+    private  final double DELTA_THETA = 0.02; // Tolerance for theta angle
+    private  final double EPSILON_X = 0.0001; // Tolerance for x velocity
+    private  final double EPSILON_Y = 0.0001; // Tolerance for y velocity
+    private  final double EPSILON_THETA = 0.01; // Tolerance for angular velocity
     public double[] z;
     public double[] dz;
 
@@ -57,21 +62,23 @@ public class FeedbackController{
      * Euler solver needs to be changed
      */
     public void updateSpaceshipLanding(){
-        double currentTheta = findTheta(spaceship.getAcceleration()[0],spaceship.getAcceleration()[1]);
-        double v=findV(timeStep,currentTheta,z[4],z[5]);
+        double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship)[0],PhysicsState.getAccelerationVector(spaceship)[1]);
+
+        double v=findV(timeStep,currentTheta,z[4],dz[4]);
+        dz[4] = z[5];
+
         if(v>vMax){
             v=vMax;
         }
+        dz[5]=v;
         z[5]= z[5]+timeStep*dz[5];
 
         z[4]=z[4]+timeStep*dz[4];
 
        setTheta(z[4]);
 
-        dz[5]=v;
-        dz[4] = z[5];
 
-        double u= findU(spaceship.getAcceleration()[0],Math.cos(this.theta));
+        double u= findU(PhysicsState.getAccelerationVector(spaceship)[0],Math.cos(this.theta));
         if(u>uMax){
             u=uMax;
         }
@@ -80,11 +87,11 @@ public class FeedbackController{
         double accY=u*Math.sin(theta)-g;
 
 
-        //double[] acceleration = spaceship.getAcceleration();
+        double[] acceleration = spaceship.getAcceleration();
 
-        spaceship.setAcceleration(new double[]{spaceship.getAcceleration()[0],spaceship.getAcceleration()[1],getTheta()});
+        //spaceship.setAcceleration(new double[]{spaceship.getAcceleration()[0],spaceship.getAcceleration()[1],getTheta()});
 
-        double[] acceleration=spaceship.getAcceleration();
+        //double[] acceleration=spaceship.getAcceleration();
 
         double[] newPosition = EulerSolvers.ImprovedEulersStep(spaceship.getPosition(),
                 spaceship.getVelocity(), EulerSolvers.EulersStep(spaceship.getVelocity(), acceleration, timeStep),
@@ -101,7 +108,7 @@ public class FeedbackController{
     }
 
     public double findV(double timeStep, double currentTheta, double prevTheta, double prevThetaDer){
-        double v= (1/(-timeStep))*((currentTheta-prevTheta)/timeStep - prevThetaDer);
+        double v= (1/(timeStep))*((currentTheta-prevTheta)/timeStep - prevThetaDer);
         return v;
     }
 
@@ -170,7 +177,7 @@ public class FeedbackController{
      * @return
      */
     public double findU(double accelerationX, double cosTheta){
-        return accelerationX/cosTheta ;
+        return accelerationX/cosTheta;
     }
 
 //    public static void update(double timeStep) {
