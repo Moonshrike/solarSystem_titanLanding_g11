@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class LandingPhase {
-    private static final double timeStep = 0.1;
+    private static final double timeStep = 0.01;
 
     private static final int FRAME_WIDTH = 1280;
     private static final int FRAME_HEIGHT = 720;
@@ -56,7 +56,7 @@ public class LandingPhase {
 
             // Delay the simulation for a desired interval (e.g., using Thread.sleep())
             try {
-                Thread.sleep(10);
+                Thread.sleep(1);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -94,10 +94,13 @@ public class LandingPhase {
             CollisionBody titan = CosmicEntityPanelEnv.planetsList.get(8);
             CollisionBody saturn = CosmicEntityPanelEnv.planetsList.get(7);
 
+            double posX = CosmicEntityPanelEnv.spaceship.getPosition()[0];
+            double posY = CosmicEntityPanelEnv.spaceship.getPosition()[1];
+
             // Draw Saturn
             CollisionBody newTitan = new Planet(new double []{titan.getPosition()[0], titan.getPosition()[1]}, new double [] {titan.getVelocity()[0], titan.getVelocity()[1]}, titan.getMass(), 250, titan.getName(), titanImage);
             CollisionBody newSaturn = new Planet(new double []{saturn.getPosition()[0], saturn.getPosition()[1]}, new double [] {saturn.getVelocity()[0], saturn.getVelocity()[1]}, saturn.getMass(), 250 * 22, saturn.getName(), saturnImage);
-            newSpaceship = new LandingModule(new double []{CosmicEntityPanelEnv.spaceship.getPosition()[0], CosmicEntityPanelEnv.spaceship.getPosition()[1]},  new double [] {0, 0}, CosmicEntityPanelEnv.spaceship.getMass(), 15, CosmicEntityPanelEnv.spaceship.getName(), bananaImage, 0);
+            newSpaceship = new LandingModule(new double []{posX, posY},  new double [] {0, 0}, CosmicEntityPanelEnv.spaceship.getMass(), 15, CosmicEntityPanelEnv.spaceship.getName(), bananaImage, 0);
 //            System.out.println(PhysicsState.euclideanDist(newTitan.getPosition(), newSpaceship.getPosition()));
             newObjectlist.add(newTitan);
             newObjectlist.add(newSaturn);
@@ -153,12 +156,15 @@ public class LandingPhase {
         }
 
         public void updateEntityPosition() {
-//            System.out.println(Arrays.toString(newObjectlist.get(2).getVelocity()));
+            System.out.println(Arrays.toString(newObjectlist.get(2).getVelocity()));
+            System.out.println(Arrays.toString(newObjectlist.get(2).getAcceleration()));
+
+            System.out.println(PhysicsState.euclideanDist(newObjectlist.get(0).getPosition(), newObjectlist.get(2).getPosition()));
 
             //RungeKutta.implRungeKutta4(timeStep);
             //System.out.println(PhysicsState.euclideanDist(newObjectlist.get(2).getPosition(), newObjectlist.get(0).getPosition()));
             EulerSolvers.update(timeStep, newObjectlist);
-            controller.updateSpaceshipLanding();
+//            controller.updateSpaceshipLanding();
 
 //                SpaceshipTrajectory.flight((Spaceship) spaceship);
 

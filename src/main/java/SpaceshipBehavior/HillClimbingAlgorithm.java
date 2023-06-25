@@ -95,7 +95,7 @@ public class HillClimbingAlgorithm {
                 }
             }
         }
-        System.out.println(currentMinima + " " + index);
+//        System.out.println(currentMinima + " " + index);
 //        System.out.println(Arrays.toString(desVel));
 //        System.out.println(Arrays.toString(desiredVelocities[index]));
 
@@ -121,7 +121,7 @@ public class HillClimbingAlgorithm {
         }
         double max = 1+(percentage/100);
         double min = 1-(percentage/100);
-        double[][] listArray = new double[4000][3];
+        double[][] listArray = new double[10000][3];
 
         for(int iA=0; iA<listArray.length; iA++){
             for(int d=0;d<listArray[iA].length;d++){

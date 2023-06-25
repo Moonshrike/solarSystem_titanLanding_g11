@@ -46,7 +46,6 @@ public class FeedbackController{
     private CollisionBody spaceship;
 
     public FeedbackController(CollisionBody spaceship){
-        System.out.println(spaceship.getPosition()[0]+" "+spaceship.getVelocity()[0]);
         this.spaceship= spaceship;
         z= new double[]{spaceship.getPosition()[0], spaceship.getVelocity()[0], spaceship.getPosition()[1], spaceship.getVelocity()[1], getInitialTheta(), getInitialThetaDer()};
         dz= new double[]{spaceship.getVelocity()[0],spaceship.getAcceleration()[0],spaceship.getVelocity()[0],spaceship.getAcceleration()[1],getInitialThetaDer(),0};
@@ -65,7 +64,7 @@ public class FeedbackController{
      * Euler solver needs to be changed
      */
     public void updateSpaceshipLanding(){
-        double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship)[0],PhysicsState.getAccelerationVector(spaceship)[1]);
+        double currentTheta = findTheta(PhysicsState.getAccelerationVector(this.spaceship)[0],PhysicsState.getAccelerationVector(spaceship)[1]);
 
         double v=findV(timeStep,currentTheta,z[4],dz[4]);
         dz[4] = z[5];
