@@ -48,7 +48,7 @@ public class FeedbackController{
     private static CollisionBody titan;
 
     public FeedbackController(CollisionBody spaceship, CollisionBody titan){
-       // System.out.println(spaceship.getPosition()[0]+" "+spaceship.getVelocity()[0]);
+        // System.out.println(spaceship.getPosition()[0]+" "+spaceship.getVelocity()[0]);
         this.spaceship= spaceship;
         this.titan=titan;
         z= new double[]{spaceship.getPosition()[0], spaceship.getVelocity()[0], spaceship.getPosition()[1], spaceship.getVelocity()[1], getInitialTheta(), getInitialThetaDer()};
@@ -61,67 +61,88 @@ public class FeedbackController{
         return theta;
     }
 
+//    public double findTheta2ndImplementation(double acc){
+//
+//    }
+
 
     /**
      * Euler solver needs to be changed
      */
     public void updateSpaceshipLanding(){
+        // double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship)[0],PhysicsState.getAccelerationVector(spaceship)[1]+g);
+        double u=0;
+        if(Math.abs(spaceship.getPosition()[0]-titan.getPosition()[0])<1) {
+            double currentTheta = Math.asin(0);
+            double v = findV(timeStep, currentTheta, z[4], dz[4]);
+            // dz[4] = z[5];
+
+            if (v > vMax) {
+                v = vMax;
+            }
+            dz[5] = v; // v value
+
+            dz[4] = dz[4] + timeStep * dz[5]; // thetaDer value
 
 
-        double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[0],PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[1]-g);
+            z[4] = z[4] + timeStep * dz[4]; //theta value
+
+            setTheta(z[4]);
+
+            double desiredAcceleration=getDesiredAcceleration(z[1],dz[0]);
+
+            // double u= findU(PhysicsState.getAccelerationVector(spaceship)[1],Math.cos(this.theta)-g);
+            u = findU(desiredAcceleration, Math.sin(this.theta));
+
+            if (u > uMax) {
+                u = uMax;
+            }
+        }else{
+            double currentTheta = Math.acos(g);
+            double v = findV(timeStep, currentTheta, z[4], dz[4]);
+            // dz[4] = z[5];
+
+            if (v > vMax) {
+                v = vMax;
+            }
+            dz[5] = v; // v value
+
+            dz[4] = dz[4] + timeStep * dz[5]; // thetaDer value
 
 
-        double v=findV(timeStep,currentTheta,z[4],dz[4]);
-        dz[4] = z[5];
+            z[4] = z[4] + timeStep * dz[4]; //theta value
 
-        if(v>vMax){
-            v=vMax;
-        }
-        dz[5]=v; // v value
+            setTheta(z[4]);
 
-        dz[4]= dz[4]+timeStep*dz[5]; // thetaDer value
+            // double u= findU(PhysicsState.getAccelerationVector(spaceship)[1],Math.cos(this.theta)-g);
+            double desiredAcceleration=getDesiredAcceleration(z[3],dz[2]);
 
-
-        z[4]=z[4]+timeStep*dz[4]; //theta value
-
-       setTheta(z[4]);
-
-
-
-        double u;
-        if (Math.abs(spaceship.getPosition()[0]-titan.getPosition()[0])<1){
-            u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList[0],Math.sin(this.theta));
-        }else {
-            u= findU(PhysicsState.getAccelerationVectorspaceship, CosmicEntityPanelEnv.planetsList)[1],Math.cos(this.theta)-g);
-        }
-
-        if(u>uMax){
-            u=uMax;
+            u = findU(desiredAcceleration+g, Math.cos(this.theta));
+            if (u > uMax) {
+                u = uMax;
+            }
         }
 
         double accX=u*Math.sin(theta);
         double accY=u*Math.cos(theta)-g;
 
+        dz[1]=accX;
+        dz[3]=accY;
 
-        double[] acceleration = spaceship.getAcceleration();
+        z[1]=dz[0]+dz[1]*timeStep;
+        dz[0]=z[1];
+        z[0]=z[0]+dz[0]*timeStep;
 
-        //spaceship.setAcceleration(new double[]{spaceship.getAcceleration()[0],spaceship.getAcceleration()[1],getTheta()});
+        z[3]=dz[2]+dz[3]*timeStep;
+        dz[2]=z[3];
+        z[2]=z[2]+dz[2]*timeStep;
 
-        //double[] acceleration=spaceship.getAcceleration();
+        double[] posArr={z[0],z[2]};
+        spaceship.setPosition(posArr);
+    }
 
-        double[] newPosition = EulerSolvers.ImprovedEulersStep(spaceship.getPosition(),
-                spaceship.getVelocity(), EulerSolvers.EulersStep(spaceship.getVelocity(), acceleration, timeStep),
-                timeStep);
-
-        spaceship.setPosition(newPosition);
-
-        double[] newAcceleration = {accX,accY}; // we compute the acceleration here
-        spaceship.setAcceleration(newAcceleration);
-
-        // Calculate the new velocity
-        double[] newVelocity = EulerSolvers.ImprovedEulersStep(spaceship.getVelocity(), acceleration, newAcceleration, timeStep);
-        spaceship.setVelocity(newVelocity);
-       // System.out.println(Math.abs(spaceship.getPosition()[0]-CosmicEntityPanelEnv.planetsList.get(8).getPosition()[0])+"x");
+    private double getDesiredAcceleration(double v, double v1) {
+        return (v-v1)/timeStep;
     }
 
     public double findV(double timeStep, double currentTheta, double prevTheta, double prevprevThetaDer){
@@ -152,7 +173,7 @@ public class FeedbackController{
 //    public double initialVelAndTheta(){
 //        double[] distance=new double[2];
 //        for (int i = 0; i < 2; i++) {
-//            distance[i] = CosmicEntityPanelEnv.planetsList.get(8).getPosition()[i] - spaceship.getPosition()[i];
+//            distance[i] = CosmicEntityPanelEnv.planetsList.get(😎.getPosition()[i] - spaceship.getPosition()[i];
 //        }
 //        spaceship.setVelocity(spaceship.getDesiredVelocity(distance,24*3600));
 //        return 0;
@@ -161,7 +182,7 @@ public class FeedbackController{
 
 
 
-//    public double[] calculateMainThrusterAcceleration() {
+    //    public double[] calculateMainThrusterAcceleration() {
 //        double[] mainThrusterAcceleration = new double[2];
 //
 //        // calculating u, to get the formula from the manual
@@ -193,9 +214,9 @@ public class FeedbackController{
      *
      * @return
      */
-    public double findU(double accelerationX, double cosTheta){
+    public double findU(double acceleration, double cosOrSinTheta){
 
-        return accelerationX/cosTheta;
+        return acceleration/cosOrSinTheta;
     }
 
 //    public static void update(double timeStep) {
@@ -263,4 +284,3 @@ public class FeedbackController{
 //        return solution;
 //    }
 }
-
