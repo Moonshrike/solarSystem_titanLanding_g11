@@ -45,10 +45,12 @@ public class FeedbackController{
 //    }
 
     private static CollisionBody spaceship;
+    private static CollisionBody titan;
 
-    public FeedbackController(CollisionBody spaceship){
-
+    public FeedbackController(CollisionBody spaceship, CollisionBody titan){
+       // System.out.println(spaceship.getPosition()[0]+" "+spaceship.getVelocity()[0]);
         this.spaceship= spaceship;
+        this.titan=titan;
         z= new double[]{spaceship.getPosition()[0], spaceship.getVelocity()[0], spaceship.getPosition()[1], spaceship.getVelocity()[1], getInitialTheta(), getInitialThetaDer()};
         dz= new double[]{spaceship.getVelocity()[0],spaceship.getAcceleration()[0],spaceship.getVelocity()[0],spaceship.getAcceleration()[1],getInitialThetaDer(),0};
     }
@@ -65,6 +67,7 @@ public class FeedbackController{
      */
     public void updateSpaceshipLanding(){
 
+
         double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[0],PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[1]-g);
 
 
@@ -76,15 +79,22 @@ public class FeedbackController{
         }
         dz[5]=v; // v value
 
-        z[5]= z[5]+timeStep*dz[5]; // thetaDer value
+        dz[4]= dz[4]+timeStep*dz[5]; // thetaDer value
 
 
-        z[4]=z[4]+timeStep*z[5]; //theta value
+        z[4]=z[4]+timeStep*dz[4]; //theta value
 
        setTheta(z[4]);
 
 
-        double u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[0],Math.sin(this.theta));
+
+        double u;
+        if (Math.abs(spaceship.getPosition()[0]-titan.getPosition()[0])<1){
+            u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList[0],Math.sin(this.theta));
+        }else {
+            u= findU(PhysicsState.getAccelerationVectorspaceship, CosmicEntityPanelEnv.planetsList)[1],Math.cos(this.theta)-g);
+        }
+
         if(u>uMax){
             u=uMax;
         }
