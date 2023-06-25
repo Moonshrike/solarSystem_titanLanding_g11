@@ -65,7 +65,7 @@ public class FeedbackController{
      */
     public void updateSpaceshipLanding(){
 
-        double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship)[0],PhysicsState.getAccelerationVector(spaceship)[1]-g);
+        double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[0],PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[1]-g);
 
 
         double v=findV(timeStep,currentTheta,z[4],dz[4]);
@@ -84,7 +84,7 @@ public class FeedbackController{
        setTheta(z[4]);
 
 
-        double u= findU(PhysicsState.getAccelerationVector(spaceship)[0],Math.sin(this.theta));
+        double u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[0],Math.sin(this.theta));
         if(u>uMax){
             u=uMax;
         }

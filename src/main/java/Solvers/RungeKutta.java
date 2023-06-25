@@ -75,7 +75,7 @@ public class RungeKutta {
 
 
             // K1 value step:
-            double[] acceleration1 = PhysicsState.getAccelerationVector(planetsCopy);
+            double[] acceleration1 = PhysicsState.getAccelerationVector(planetsCopy, CosmicEntityPanelEnv.planetsList);
             double[] k1V = k1Value(acceleration1, timeStep);
             double[] k1P = k1Value(oldVelocity, timeStep);
 
@@ -92,7 +92,7 @@ public class RungeKutta {
 
 
             // K2 value step:
-            double[] acceleration2 = PhysicsState.getAccelerationVector(planetsCopy);
+            double[] acceleration2 = PhysicsState.getAccelerationVector(planetsCopy, CosmicEntityPanelEnv.planetsList);
             double[] k2V = k2_AND_k3Value(acceleration2, k1V, timeStep);
             double[] k2P = k2_AND_k3Value(planetsCopy.getVelocity(), k1P, timeStep);
 
@@ -109,7 +109,7 @@ public class RungeKutta {
 
 
             // K3 value step:
-            double[] acceleration3 = PhysicsState.getAccelerationVector(planetsCopy);
+            double[] acceleration3 = PhysicsState.getAccelerationVector(planetsCopy, CosmicEntityPanelEnv.planetsList);
             double[] k3V = k2_AND_k3Value(acceleration3, k2V, timeStep);
             double[] k3P = k2_AND_k3Value(planetsCopy.getVelocity(), k2P, timeStep);
 
@@ -126,7 +126,7 @@ public class RungeKutta {
 
 
             //K4 value step:
-            double[] acceleration4 = PhysicsState.getAccelerationVector(planetsCopy);
+            double[] acceleration4 = PhysicsState.getAccelerationVector(planetsCopy, CosmicEntityPanelEnv.planetsList);
             double[] k4V = k4Value(acceleration4, k3V, timeStep);
             double[] k4P = k4Value(planetsCopy.getVelocity(), k3P, timeStep);
 

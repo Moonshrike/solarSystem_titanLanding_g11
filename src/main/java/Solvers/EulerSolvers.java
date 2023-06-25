@@ -91,7 +91,7 @@ public class EulerSolvers {
 
             planetscopy.setPosition(newPosition);
 
-            double[] newAcceleration = PhysicsState.getAccelerationVector(planetscopy); // we compute the acceleration here
+            double[] newAcceleration = PhysicsState.getAccelerationVector(planetscopy, planetsList); // we compute the acceleration here
             planetscopy.setAcceleration(newAcceleration);
 
             // Calculate the new velocity

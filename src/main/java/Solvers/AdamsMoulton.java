@@ -27,7 +27,7 @@ public class AdamsMoulton {
             CollisionBody planetsCopy = newPos.get(j);
 
             // calculate the acceleration of each planet
-            double[] acceleration = PhysicsState.getAccelerationVector(planets);
+            double[] acceleration = PhysicsState.getAccelerationVector(planets, CosmicEntityPanelEnv.planetsList);
 
             // Calculate the new velocity using Adams-Moulton method
             double[] newVelocity = predictAndCorrect(planetsCopy.getVelocity(), acceleration, timeStep);
@@ -61,7 +61,7 @@ public class AdamsMoulton {
         }
 
         // Solve ODEs using Adams-Moulton method
-        double[] initialSlope = PhysicsState.getAccelerationVector(CosmicEntityPanelEnv.planetsList.get(0));
+        double[] initialSlope = PhysicsState.getAccelerationVector(CosmicEntityPanelEnv.planetsList.get(0), CosmicEntityPanelEnv.planetsList);
         corrected = adamsMoulton(predicted, previousVelocity, timeStep, initialSlope);
 
         // return the approximation

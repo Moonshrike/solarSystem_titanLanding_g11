@@ -22,7 +22,7 @@ public class TaylorsSeries {
             // Calculate new positions for each planet
             CollisionBody planets = CosmicEntityPanelEnv.planetsList.get(j);
             CollisionBody planetscopy = newPos.get(j);
-            double[] acceleration = PhysicsState.getAccelerationVector(planets); // we need the acceleration here
+            double[] acceleration = PhysicsState.getAccelerationVector(planets, CosmicEntityPanelEnv.planetsList); // we need the acceleration here
 
             // Calculate the new velocity
             double[] newVelocity = EulerSolvers.EulersStep(planetscopy.getVelocity(),  acceleration, timeStep);

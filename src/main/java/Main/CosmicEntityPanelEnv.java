@@ -64,7 +64,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         planetsList.add(spaceship);
 
         for (CollisionBody collisionBody : planetsList) { // getting initial acceleration
-            collisionBody.setAcceleration(PhysicsState.getAccelerationVector(collisionBody));
+            collisionBody.setAcceleration(PhysicsState.getAccelerationVector(collisionBody, planetsList));
         }
 
     }
