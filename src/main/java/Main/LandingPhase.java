@@ -97,7 +97,7 @@ public class LandingPhase {
             CollisionBody saturn = CosmicEntityPanelEnv.planetsList.get(7);
 
             // Draw Saturn
-            CollisionBody newTitan = new Planet(new double []{titan.getPosition()[0], titan.getPosition()[1]}, new double [] {titan.getVelocity()[0], titan.getVelocity()[1]}, titan.getMass(), 250, titan.getName(), titanImage);
+            newTitan = new Planet(new double []{titan.getPosition()[0], titan.getPosition()[1]}, new double [] {titan.getVelocity()[0], titan.getVelocity()[1]}, titan.getMass(), 250, titan.getName(), titanImage);
             CollisionBody newSaturn = new Planet(new double []{saturn.getPosition()[0], saturn.getPosition()[1]}, new double [] {saturn.getVelocity()[0], saturn.getVelocity()[1]}, saturn.getMass(), 250 * 22, saturn.getName(), saturnImage);
             newSpaceship = new LandingModule(new double []{CosmicEntityPanelEnv.spaceship.getPosition()[0], CosmicEntityPanelEnv.spaceship.getPosition()[1]},  new double [] {0, 0}, CosmicEntityPanelEnv.spaceship.getMass(), 15, CosmicEntityPanelEnv.spaceship.getName(), bananaImage, 0);
 //            System.out.println(PhysicsState.euclideanDist(newTitan.getPosition(), newSpaceship.getPosition()));
@@ -110,7 +110,7 @@ public class LandingPhase {
             for (CollisionBody collisionBody : newObjectlist) { // getting initial acceleration
                 collisionBody.setAcceleration(PhysicsState.getAccelerationVector(collisionBody));
             }
-            controller=new FeedbackController(newObjectlist.get(2));
+            controller=new FeedbackController(newObjectlist.get(2),newObjectlist.get(0));
 
 
         }
@@ -158,8 +158,11 @@ public class LandingPhase {
 
             //RungeKutta.implRungeKutta4(timeStep);
             //System.out.println(PhysicsState.euclideanDist(newObjectlist.get(2).getPosition(), newObjectlist.get(0).getPosition()));
+
+            newObjectlist.remove(newSpaceship);
             EulerSolvers.update(timeStep, newObjectlist);
             controller.updateSpaceshipLanding();
+            newObjectlist.add(newSpaceship);
             System.out.println(Math.abs(newObjectlist.get(2).getPosition()[0]-newObjectlist.get(0).getPosition()[0])+" x "+ Math.abs(newObjectlist.get(2).getPosition()[1]-newObjectlist.get(0).getPosition()[1])+" y");
 
 //                SpaceshipTrajectory.flight((Spaceship) spaceship);
