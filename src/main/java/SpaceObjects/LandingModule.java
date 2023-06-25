@@ -15,7 +15,6 @@ public class LandingModule extends Spaceship{
         super(position, velocity, mass, radius, name, image);
         this.theta = theta;
         this.thetaAcceleration = 0;
-        this.acceleration = getAcceleration();
     }
 
     public void turnOnMainThruster(double thrust){
