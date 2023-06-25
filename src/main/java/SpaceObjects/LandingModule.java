@@ -27,6 +27,7 @@ public class LandingModule extends Spaceship{
 //        this.acceleration[1] = this.u * Math.cos(this.theta) - ValuesTitan.gravity;
         this.acceleration=acceleration;
     }
+    @Override
     public double[] getAcceleration(){
         return acceleration;
     }
