@@ -1,6 +1,7 @@
 package Controllers;
 
 import Main.CosmicEntityPanelEnv;
+import Main.CosmicEnvironment;
 import Main.GetData;
 import Main.LandingPhase;
 import Physics.PhysicsState;
@@ -10,7 +11,7 @@ import SpaceObjects.LandingModule;
 import SpaceObjects.Spaceship;
 
 public class FeedbackController{
-    private final double g = 1.352e-3;
+    private static final double g = 1.352e-3;
     private final double uMax=10*g;
     private final double vMax= 1;
     private double theta=0;
@@ -43,7 +44,7 @@ public class FeedbackController{
 //
 //    }
 
-    private CollisionBody spaceship;
+    private static CollisionBody spaceship;
 
     public FeedbackController(CollisionBody spaceship){
        // System.out.println(spaceship.getPosition()[0]+" "+spaceship.getVelocity()[0]);
@@ -54,9 +55,7 @@ public class FeedbackController{
 
     public double findTheta(double accX,double accY){
 
-        double theta = Math.atan2(accY+g, accX);
-//        setTheta(theta);
-//        z[4]=this.theta;
+        double theta = Math.atan2(accY, accX);
         return theta;
     }
 
@@ -65,7 +64,7 @@ public class FeedbackController{
      * Euler solver needs to be changed
      */
     public void updateSpaceshipLanding(){
-        double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship)[0],PhysicsState.getAccelerationVector(spaceship)[1]);
+        double currentTheta = findTheta(PhysicsState.getAccelerationVector(spaceship)[0],PhysicsState.getAccelerationVector(spaceship)[1]-g);
 
         double v=findV(timeStep,currentTheta,z[4],dz[4]);
         dz[4] = z[5];
@@ -110,7 +109,7 @@ public class FeedbackController{
         // Calculate the new velocity
         double[] newVelocity = EulerSolvers.ImprovedEulersStep(spaceship.getVelocity(), acceleration, newAcceleration, timeStep);
         spaceship.setVelocity(newVelocity);
-        System.out.println(Math.abs(spaceship.getPosition()[0]-CosmicEntityPanelEnv.planetsList.get(8).getPosition()[0])+"x");
+       // System.out.println(Math.abs(spaceship.getPosition()[0]-CosmicEntityPanelEnv.planetsList.get(8).getPosition()[0])+"x");
     }
 
     public double findV(double timeStep, double currentTheta, double prevTheta, double prevprevThetaDer){
@@ -123,8 +122,8 @@ public class FeedbackController{
         return spaceship.getPosition();
     }
 
-    public double[] getInitialVelocity(){
-        double v0x=Math.sqrt(10*Math.abs(spaceship.getPosition()[0])*g);
+    public static double[] getInitialVelocity(){
+        double v0x=Math.sqrt(10*Math.abs(CosmicEntityPanelEnv.spaceship.getPosition()[0])*g);
         double v0y=0;
         double[] initialVel={v0x,v0y};
         return initialVel;

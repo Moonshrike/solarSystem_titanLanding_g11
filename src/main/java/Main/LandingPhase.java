@@ -159,8 +159,9 @@ public class LandingPhase {
             //RungeKutta.implRungeKutta4(timeStep);
             //System.out.println(PhysicsState.euclideanDist(newObjectlist.get(2).getPosition(), newObjectlist.get(0).getPosition()));
             EulerSolvers.update(timeStep, newObjectlist);
-            //controller.updateSpaceshipLanding();
-            System.out.println(Math.abs(newObjectlist.get(2).getPosition()[0]-newObjectlist.get(0).getPosition()[0])+"x");
+            controller.updateSpaceshipLanding();
+            System.out.println(Math.abs(newObjectlist.get(2).getPosition()[0]-newObjectlist.get(0).getPosition()[0])+" x "+ Math.abs(newObjectlist.get(2).getPosition()[1]-newObjectlist.get(0).getPosition()[1])+" y");
+
 //                SpaceshipTrajectory.flight((Spaceship) spaceship);
 
 //                SpacetripProcess.thrustToStop((Spaceship) spaceship);
