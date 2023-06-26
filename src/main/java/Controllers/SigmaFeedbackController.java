@@ -2,7 +2,6 @@ package Controllers;
 
 import Main.LandingPhase;
 import SpaceObjects.CollisionBody;
-import SpaceObjects.LandingModule;
 
 public class SigmaFeedbackController implements Controller {
     private CollisionBody spaceship;

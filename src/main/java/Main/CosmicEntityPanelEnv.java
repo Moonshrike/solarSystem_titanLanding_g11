@@ -3,6 +3,7 @@ package Main;
 
 import Physics.PhysicsState;
 import Physics.SpacetripProcess;
+import Solvers.EulerSolvers;
 import Solvers.RungeKutta;
 import SpaceObjects.CollisionBody;
 import SpaceObjects.Spaceship;
@@ -161,8 +162,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
 
-        RungeKutta.update(timeStep, planetsList);
-        //EulerSolvers.update(timeStep, planetsList);
+        //RungeKutta.update(timeStep, planetsList);
+        EulerSolvers.update(timeStep, planetsList);
 
         SpaceshipTrajectory.flight((Spaceship) spaceship);
 

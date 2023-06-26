@@ -4,7 +4,7 @@ import Controllers.SigmaFeedbackController;
 import Physics.PhysicsState;
 import Solvers.EulerSolvers;
 import SpaceObjects.CollisionBody;
-import SpaceObjects.LandingModule;
+import Controllers.LandingModule;
 import SpaceObjects.Planet;
 
 import javax.imageio.ImageIO;

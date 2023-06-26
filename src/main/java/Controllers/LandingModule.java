@@ -1,4 +1,6 @@
-package SpaceObjects;
+package Controllers;
+
+import SpaceObjects.Spaceship;
 
 import java.awt.*;
 
@@ -11,6 +13,7 @@ public class LandingModule extends Spaceship {
     private double thetaAcceleration = 0;
     private double u; // acceleration from the main thruster
     private double v; // main torque
+    private double mainThrust;
 
     public LandingModule(double[] position, double[] velocity, double mass, double radius, String name, Image image, double theta) {
         super(position, velocity, mass, radius, name, image);
@@ -20,6 +23,9 @@ public class LandingModule extends Spaceship {
     public void turnOnMainThruster(double thrust) {
         this.u = thrust;
 
+    }
+    public double getMainThrust() {
+        return mainThrust;
     }
 
     public void setAcceleration(double[] acceleration) {
@@ -50,6 +56,8 @@ public class LandingModule extends Spaceship {
 
     public void setTheta(double theta) {
         this.theta = theta;
+    }
+    public void setRotation(double rotation) {
     }
 
     public double getTheta() {
