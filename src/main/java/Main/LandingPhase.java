@@ -1,6 +1,9 @@
 package Main;
 
+import Controllers.Controller;
 import Controllers.FeedbackController;
+import Controllers.SigmaFeedbackController;
+import Controllers.SigmaOpenloopController;
 import Physics.PhysicsState;
 import Physics.SpacetripProcess;
 import Solvers.EulerSolvers;
@@ -27,6 +30,8 @@ public class LandingPhase {
 
     public static ArrayList<CollisionBody> planetsList;
 
+    public static boolean landed = false;
+
 
     public void createFrame() {
         JFrame frame = new JFrame("Secondary Simulation");
@@ -48,7 +53,7 @@ public class LandingPhase {
         while (true) {
             // Update the secondary simulation logic
             // ...
-
+            if(landed) break;
             // Repaint the landing panel
             landingPanel.repaint();
 
@@ -78,6 +83,8 @@ public class LandingPhase {
         private LandingModule newSpaceship;
         private CollisionBody spaceship;
 
+        private SigmaFeedbackController sigmaControl;
+
         CollisionBody newTitan;
 
         private FeedbackController controller;
@@ -86,7 +93,7 @@ public class LandingPhase {
         public LandingPanel() {
             try {
                 // Load the images for Saturn and Titan
-                saturnImage = ImageIO.read(new File("src/main/resources/Saturn.png"));
+                saturnImage = null;
                 titanImage = ImageIO.read(new File("src/main/resources/Titan.png"));
                 bananaImage = ImageIO.read(new File("src/main/resources/Banana.png"));
             } catch (IOException e) {
@@ -104,9 +111,9 @@ public class LandingPhase {
 //            System.out.println(PhysicsState.euclideanDist(titan.getPosition(), CosmicEntityPanelEnv.spaceship.getPosition()));
 
 
-            newTitan = new Planet(new double []{titan.getPosition()[0], titan.getPosition()[1]}, new double [] {titan.getVelocity()[0], titan.getVelocity()[1]}, titan.getMass(), 250, titan.getName(), titanImage);
-            CollisionBody newSaturn = new Planet(new double []{saturn.getPosition()[0], saturn.getPosition()[1]}, new double [] {saturn.getVelocity()[0], saturn.getVelocity()[1]}, saturn.getMass(), 250 * 22, saturn.getName(), saturnImage);
-            newSpaceship = new LandingModule(new double []{CosmicEntityPanelEnv.spaceship.getPosition()[0], CosmicEntityPanelEnv.spaceship.getPosition()[1]},  new double [] {0, 0}, CosmicEntityPanelEnv.spaceship.getMass(), 15, CosmicEntityPanelEnv.spaceship.getName(), bananaImage, 0);
+            newTitan = new Planet(new double []{titan.getPosition()[0], titan.getPosition()[1]}, new double [] {titan.getVelocity()[0], titan.getVelocity()[1]}, titan.getMass(), 270, titan.getName(), titanImage);
+            CollisionBody newSaturn = new Planet(new double []{saturn.getPosition()[0], saturn.getPosition()[1]}, new double [] {saturn.getVelocity()[0], saturn.getVelocity()[1]}, saturn.getMass(), 270 * 22, saturn.getName(), saturnImage);
+            newSpaceship = new LandingModule(new double []{posX, posY},  new double [] {0, 0}, CosmicEntityPanelEnv.spaceship.getMass(), 15, CosmicEntityPanelEnv.spaceship.getName(), bananaImage, 0);
 //            System.out.println(PhysicsState.euclideanDist(newTitan.getPosition(), newSpaceship.getPosition()));
             newObjectlist.add(newTitan);
             newObjectlist.add(newSaturn);
@@ -123,16 +130,18 @@ public class LandingPhase {
 //            System.out.println(Arrays.toString(newObjectlist.get(2).getPosition()) + " " + Arrays.toString(newObjectlist.get(0).getPosition()) + posY +" "+ posY);
             double angleToRotate = Math.atan(PhysicsState.magnitude(new double[]{newObjectlist.get(2).getPosition()[1], newObjectlist.get(0).getPosition()[1]})/PhysicsState.magnitude(new double[]{newObjectlist.get(2).getPosition()[0], newObjectlist.get(0).getPosition()[0]}));
 
-            double velDecomposeX = orbitingVel * Math.sin(angleToRotate);
-            double velDecomposeY = orbitingVel * Math.cos(angleToRotate);
+            double velDecomposeX = orbitingVel * Math.cos(angleToRotate);
+            double velDecomposeY = orbitingVel * Math.sin(angleToRotate);
 
 
-            newObjectlist.get(2).setVelocity(new double[] {velDecomposeX, velDecomposeY});
+            newObjectlist.get(2).setVelocity(new double[] {0, 10});
 //            System.out.println(newObjectlist.get(2).getAcceleration()[0] * newObjectlist.get(2).getVelocity()[0] + newObjectlist.get(2).getAcceleration()[1] * newObjectlist.get(2).getVelocity()[1]);
 
 //            controller=new FeedbackController(newObjectlist.get(2));
 
-            controller=new FeedbackController(newObjectlist.get(2),newObjectlist.get(0));
+//            controller=new FeedbackController(newObjectlist.get(2),newObjectlist.get(0));
+
+            sigmaControl = new SigmaFeedbackController(newObjectlist.get(2));
 
 
 
@@ -153,7 +162,7 @@ public class LandingPhase {
             g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             for (int i = 0; i < newObjectlist.size(); i++) {
-                newObjectlist.get(i).draw(g2d, newObjectlist.get(i).getPosition()[0] - cameraX, newObjectlist.get(i).getPosition()[1] - cameraY, 10, FRAME_WIDTH, FRAME_HEIGHT);
+                newObjectlist.get(i).draw(g2d, newObjectlist.get(i).getPosition()[0] - cameraX, newObjectlist.get(i).getPosition()[1] - cameraY, 9, FRAME_WIDTH, FRAME_HEIGHT);
             }
 
             // double saturnY = sa
@@ -178,7 +187,7 @@ public class LandingPhase {
 
         public void updateEntityPosition() {
 
-            System.out.println(newObjectlist.get(2).getAcceleration()[0] * newObjectlist.get(2).getVelocity()[0] + newObjectlist.get(2).getAcceleration()[1] * newObjectlist.get(2).getVelocity()[1]);
+//            System.out.println(newObjectlist.get(2).getAcceleration()[0] * newObjectlist.get(2).getVelocity()[0] + newObjectlist.get(2).getAcceleration()[1] * newObjectlist.get(2).getVelocity()[1]);
 
 //            System.out.println(Arrays.toString(newObjectlist.get(2).getVelocity()));
 //            System.out.println(PhysicsState.magnitude(newObjectlist.get(2).getVelocity()) + " "+  PhysicsState.magnitude(newObjectlist.get(2).getAcceleration()));
@@ -191,14 +200,16 @@ public class LandingPhase {
             //RungeKutta.implRungeKutta4(timeStep);
             //System.out.println(PhysicsState.euclideanDist(newObjectlist.get(2).getPosition(), newObjectlist.get(0).getPosition()));
 
-            newObjectlist.remove(newSpaceship);
+//            newObjectlist.remove(newSpaceship);
             EulerSolvers.update(timeStep, newObjectlist);
-
+            sigmaControl.landing((LandingModule) newObjectlist.get(2), newObjectlist.get(0), timeStep);
+//            System.out.println(Arrays.toString(sigmaControl.distanceToSurface(newObjectlist.get(0), newObjectlist.get(2))));
+            //
 
 //            System.out.println(Math.abs(newObjectlist.get(2).getPosition()[0]-newObjectlist.get(0).getPosition()[0])+" x "+ Math.abs(newObjectlist.get(2).getPosition()[1]-newObjectlist.get(0).getPosition()[1])+" y");
-            controller.updateSpaceshipLanding();
-            newObjectlist.add(newSpaceship);
-            System.out.println(Math.abs(newObjectlist.get(2).getPosition()[0]-newObjectlist.get(0).getPosition()[0])+" x "+ Math.abs(newObjectlist.get(2).getPosition()[1]-newObjectlist.get(0).getPosition()[1])+" y");
+//            controller.updateSpaceshipLanding();
+//            newObjectlist.add(newSpaceship);
+//            System.out.println(Math.abs(newObjectlist.get(2).getPosition()[0]-newObjectlist.get(0).getPosition()[0])+" x "+ Math.abs(newObjectlist.get(2).getPosition()[1]-newObjectlist.get(0).getPosition()[1])+" y");
 
 //                SpaceshipTrajectory.flight((Spaceship) spaceship);
 

@@ -90,9 +90,9 @@ public class FeedbackController{
 
         double u;
         if (Math.abs(spaceship.getPosition()[0]-titan.getPosition()[0])<1){
-            u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList[0],Math.sin(this.theta));
+            u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[0],Math.sin(this.theta));
         }else {
-            u= findU(PhysicsState.getAccelerationVectorspaceship, CosmicEntityPanelEnv.planetsList)[1],Math.cos(this.theta)-g);
+            u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[1],Math.cos(this.theta)-g);
         }
 
         if(u>uMax){

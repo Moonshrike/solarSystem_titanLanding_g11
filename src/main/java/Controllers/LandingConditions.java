@@ -1,6 +1,8 @@
 package Controllers;
 
 public class LandingConditions {
+    public static final double g = 1.352 * Math.pow(10,-3); // km/s^2
+
     public static final double deltaX = 0.0001; // km
     public static final double deltaTheta = 0.02; // km
     public static final double epsilonX = 0.1; // s^-1
