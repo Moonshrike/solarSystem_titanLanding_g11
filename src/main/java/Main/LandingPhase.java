@@ -2,7 +2,9 @@ package Main;
 
 import Controllers.SigmaFeedbackController;
 import Physics.PhysicsState;
+import Physics.StochasticWindModel;
 import Solvers.EulerSolvers;
+import Solvers.RungeKutta;
 import SpaceObjects.CollisionBody;
 import Controllers.LandingModule;
 import SpaceObjects.Planet;
@@ -122,7 +124,8 @@ public class LandingPhase {
             double velDecomposeY = orbitingVel * Math.sin(angleToRotate);
 
             newObjectlist.get(2).setVelocity(new double[]{0, 0});
-            sigmaControl = new SigmaFeedbackController(newObjectlist.get(2));
+            StochasticWindModel windModel = new StochasticWindModel(timeStep);
+            sigmaControl = new SigmaFeedbackController(newObjectlist.get(2), windModel);
         }
 
 
@@ -145,6 +148,13 @@ public class LandingPhase {
         }
 
         public void updateEntityPosition() {
+            // Create an instance of the StochasticWindModel
+            double timeStep = 1; // Time step in seconds
+            StochasticWindModel windModel = new StochasticWindModel(timeStep);
+
+            // Create an instance of the SigmaFeedbackController with the spaceship and wind model
+            SigmaFeedbackController controller = new SigmaFeedbackController(spaceship, windModel);
+            //RungeKutta.update(timeStep,newObjectlist);
             EulerSolvers.update(timeStep, newObjectlist);
             sigmaControl.landing((LandingModule) newObjectlist.get(2), newObjectlist.get(0), timeStep);
             System.out.println(Arrays.toString(sigmaControl.distanceToSurface(newObjectlist.get(0), newObjectlist.get(2))));
