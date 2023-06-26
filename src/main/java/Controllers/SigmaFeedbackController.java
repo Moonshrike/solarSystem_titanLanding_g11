@@ -30,9 +30,11 @@ public class SigmaFeedbackController implements Controller {
         return new double[] {(dx - xRad), (dy - yRad)};
     }
 
-    public double getAngleRelativeToXAndSpaceShipPos(CollisionBody Titan, CollisionBody spaceship){
-        return Math.atan((spaceship.getPosition()[1] - Titan.getPosition()[1])/(spaceship.getPosition()[0] - Titan.getPosition()[0]));
-
+    public double getAngleRelativeToXAndSpaceShipPos(CollisionBody Titan, CollisionBody spaceship) {
+        double deltaX = spaceship.getPosition()[0] - Titan.getPosition()[0];
+        double deltaY = spaceship.getPosition()[1] - Titan.getPosition()[1];
+        double angle = Math.atan2(deltaY, deltaX);
+        return (angle);
     }
 
     public void landing(LandingModule spaceship,CollisionBody Titan, double timeStep){
@@ -52,13 +54,13 @@ public class SigmaFeedbackController implements Controller {
 
     public double rotateTowardsTheTitan(CollisionBody Titan, LandingModule spaceship){
         double twoObjAngle = getAngleRelativeToXAndSpaceShipPos(spaceship, Titan);
-        if(spaceship.getTheta()%(2*Math.PI) - twoObjAngle  > Math.PI/3) {
+        if(spaceship.getTheta()%(2*Math.PI) - twoObjAngle  > Math.PI/6) {
             double sth = (spaceship.getTheta()%(2*Math.PI) - twoObjAngle);
             ///if (spaceship.getThetaVelociity() - (spaceship.getTheta()%(2*Math.PI) - twoObjAngle) < maxTorque) return (spaceship.getThetaVelociity() - (spaceship.getTheta()%(2*Math.PI) - twoObjAngle));
             return maxTorque * maxThrust;
         }
-        else if(spaceship.getTheta()%(2*Math.PI) - twoObjAngle  < -Math.PI/3) {
-
+        else if(spaceship.getTheta()%(2*Math.PI) - twoObjAngle  < -Math.PI/6) {
+            System.out.println("yay");
             ///if (spaceship.getThetaVelociity() - (spaceship.getTheta()%(2*Math.PI) - twoObjAngle) > minTorque) return spaceship.getThetaVelociity()-(spaceship.getTheta()%(2*Math.PI) - twoObjAngle);
             return minTorque * maxThrust;
         }
