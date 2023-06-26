@@ -1,6 +1,7 @@
 package Main;
 
-import SpaceObjects.*;
+import SpaceObjects.CollisionBody;
+import SpaceObjects.Planet;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -95,10 +96,10 @@ public class GetData {
         Planet planet;
         String[] tempSplit = line.split("\\|");
         String name = tempSplit[0];
-        double[] position = { Double.valueOf(tempSplit[1]), Double.valueOf(tempSplit[2]),
-                Double.valueOf(tempSplit[3]) };
-        double[] velocity = { Double.valueOf(tempSplit[4]), Double.valueOf(tempSplit[5]),
-                Double.valueOf(tempSplit[6]) };
+        double[] position = {Double.valueOf(tempSplit[1]), Double.valueOf(tempSplit[2]),
+                Double.valueOf(tempSplit[3])};
+        double[] velocity = {Double.valueOf(tempSplit[4]), Double.valueOf(tempSplit[5]),
+                Double.valueOf(tempSplit[6])};
         double mass = Double.valueOf(tempSplit[7]);
         double radius = Double.valueOf(tempSplit[8]);
         Image image = ImageIO.read(new File(tempSplit[9]));

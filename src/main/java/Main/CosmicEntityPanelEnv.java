@@ -2,11 +2,11 @@ package Main;
 
 
 import Physics.PhysicsState;
-import Solvers.*;
-import SpaceObjects.*;
 import Physics.SpacetripProcess;
+import Solvers.RungeKutta;
+import SpaceObjects.CollisionBody;
+import SpaceObjects.Spaceship;
 import SpaceshipBehavior.SpaceshipTrajectory;
-
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -35,7 +35,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
     public static CollisionBody spaceship;
     public static CollisionBody Titan;
-    public static double[] spaceshipVelocity = {41, 39, 0} ; // unused to apply thrust
+    public static double[] spaceshipVelocity = {41, 39, 0}; // unused to apply thrust
 
     public static ArrayList<CollisionBody> planetsList;
 
@@ -59,7 +59,7 @@ public class CosmicEntityPanelEnv extends JPanel {
 
         Titan = getData.getPlanet(GetData.PlanetName.TITAN);
 
-        spaceship = new Spaceship(new double[] {-1.48E+08,-27793270,3.37E+04}, new double[] {0,0,0}, 50000,6, "Model.Spaceship", image);
+        spaceship = new Spaceship(new double[]{-1.48E+08, -27793270, 3.37E+04}, new double[]{0, 0, 0}, 50000, 6, "Model.Spaceship", image);
         SpacetripProcess.launch((Spaceship) spaceship);
         planetsList.add(spaceship);
 
@@ -79,6 +79,7 @@ public class CosmicEntityPanelEnv extends JPanel {
         System.out.println(" " + Arrays.toString(pos));
         return pos;
     }
+
     public void updateCameraPosition() {
         double spaceshipX = spaceship.getPosition()[0];
         double spaceshipY = spaceship.getPosition()[1];
@@ -154,14 +155,14 @@ public class CosmicEntityPanelEnv extends JPanel {
 
 
     /**
-     *  Method that passes methods that capable of changing the state of
-     *  the objects
-     * */
+     * Method that passes methods that capable of changing the state of
+     * the objects
+     */
     public void updateEntityPosition() {
 
 
         RungeKutta.update(timeStep, planetsList);
-//       EulerSolvers.update(timeStep, planetsList);
+        //EulerSolvers.update(timeStep, planetsList);
 
         SpaceshipTrajectory.flight((Spaceship) spaceship);
 
@@ -179,32 +180,14 @@ public class CosmicEntityPanelEnv extends JPanel {
 
         return PhysicsState.euclideanDist(spaceship.getPosition(), pos);
     }
+
     public static double[] getDistToDesiredPlanetInArray(int planetNumber) { // 8 for titan, 3 for earth
 
 
         CollisionBody planet = planetsList.get(planetNumber);
         double[] pos = planet.getPosition();
 
-        return new double[] {spaceship.getPosition()[0] - pos[0], spaceship.getPosition()[1] - pos[1], spaceship.getPosition()[2] - pos[2]};
+        return new double[]{spaceship.getPosition()[0] - pos[0], spaceship.getPosition()[1] - pos[1], spaceship.getPosition()[2] - pos[2]};
     }
 
-//    public static double getDistToEarth() {
-//
-//
-//        CollisionBody Earth = planetsList.get(3);
-//        double[] pos = Earth.getPosition();
-//
-//        return Math.sqrt(Math.pow(spaceship.getPosition()[0] - pos[0], 2)
-//                + Math.pow(spaceship.getPosition()[1] - pos[1], 2)
-//                + Math.pow(spaceship.getPosition()[2] - pos[2], 2));
-//    }
-    public static double[] getDistanceSpaceshipTitan2D(){
-        double[] distance=new double[2];
-        CollisionBody Titan = planetsList.get(8);
-        double[] pos = Titan.getPosition();
-        distance[0]= pos[0]-spaceship.getPosition()[0];
-        distance[1]=pos[1]-spaceship.getPosition()[1];
-
-        return distance;
-    }
 }

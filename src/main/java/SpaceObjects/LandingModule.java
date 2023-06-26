@@ -2,7 +2,7 @@ package SpaceObjects;
 
 import java.awt.*;
 
-public class LandingModule extends Spaceship{
+public class LandingModule extends Spaceship {
     private double[] position; // x\y positions
     private double[] velocity;// x\y velocities
     private double[] acceleration;
@@ -17,18 +17,17 @@ public class LandingModule extends Spaceship{
         this.theta = theta;
     }
 
-    public void turnOnMainThruster(double thrust){
+    public void turnOnMainThruster(double thrust) {
         this.u = thrust;
 
     }
 
-    public void setAcceleration(double[] acceleration){
-//        this.acceleration[0] = this.u * Math.sin(this.theta);
-//        this.acceleration[1] = this.u * Math.cos(this.theta) - ValuesTitan.gravity;
-        this.acceleration=acceleration;
+    public void setAcceleration(double[] acceleration) {
+        this.acceleration = acceleration;
     }
+
     @Override
-    public double[] getAcceleration(){
+    public double[] getAcceleration() {
         return acceleration;
     }
 
@@ -41,12 +40,8 @@ public class LandingModule extends Spaceship{
         return thetaAcceleration;
     }
 
-    public void setV(double v){
+    public void setV(double v) {
         this.v = v;
-    }
-
-    public double getV() {
-        return v;
     }
 
     public double getU() {
@@ -68,9 +63,4 @@ public class LandingModule extends Spaceship{
     public void setThetaVelociity(double thetaVelociity) {
         this.thetaVelociity = thetaVelociity;
     }
-
-    //    public void update(){
-//        setThetaAcceleration();
-//        setAcceleration();
-//    }
 }

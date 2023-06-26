@@ -1,13 +1,12 @@
 package SpaceObjects;
 
-import Main.CosmicEnvironment;
 import java.awt.*;
-import java.awt.geom.Ellipse2D;
+
 /**
- *  Creates an instance of the planet
+ * Creates an instance of the planet
  *
  * @author Alexandru Valah, Pavels Sorocenko
- * */
+ */
 public class Planet implements CollisionBody {
     private double[] position;
     private double[] velocity;
@@ -23,7 +22,7 @@ public class Planet implements CollisionBody {
         this.velocity = velocity;
         this.mass = mass;
         this.radius = radius;
-        this.name=name;
+        this.name = name;
         this.image = image;
     }
 
@@ -35,7 +34,9 @@ public class Planet implements CollisionBody {
         return velocity;
     }
 
-    public double[] getAcceleration() { return acceleration; }
+    public double[] getAcceleration() {
+        return acceleration;
+    }
 
     public double getMass() {
         return mass;
@@ -50,7 +51,7 @@ public class Planet implements CollisionBody {
         return 0;
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 
@@ -62,13 +63,15 @@ public class Planet implements CollisionBody {
         this.velocity = velocity;
     }
 
-    public void setAcceleration(double[] acceleration) { this.acceleration = acceleration; }
+    public void setAcceleration(double[] acceleration) {
+        this.acceleration = acceleration;
+    }
 
     /**
-     *  draws an entity based on the provided parameters
+     * draws an entity based on the provided parameters
      *
      * @param g - graphical parameter
-     * */
+     */
     public void draw(Graphics g, double adjustedX, double adjustedY, double scale, double frameW, double frameH) {
 
         if (this.image != null) {

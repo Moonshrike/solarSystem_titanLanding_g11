@@ -1,6 +1,5 @@
 package Physics;
 
-import Main.CosmicEntityPanelEnv;
 import SpaceObjects.CollisionBody;
 
 import java.util.ArrayList;
@@ -19,7 +18,8 @@ public class PhysicsState {
     public static double[] getGravitationalForce(CollisionBody planet, ArrayList<CollisionBody> planetList) {
         double[] gravitationVector = new double[planet.getPosition().length];
         final double G = 6.6743 * Math.pow(10, -20);
-        outer: for (CollisionBody otherPlanet : planetList) {
+        outer:
+        for (CollisionBody otherPlanet : planetList) {
             if ((planet.getName().equals("Sun"))) {
                 continue outer;
             }
@@ -61,14 +61,15 @@ public class PhysicsState {
      * @param vector
      * @return The Euclidean distance
      */
-    public static double magnitude(double[] vector){
+    public static double magnitude(double[] vector) {
         double result = 0;
         for (int i = 0; i < vector.length; i++) {
             result += Math.pow(vector[i], 2);
         }
         return Math.sqrt(result);
     }
-    public static double euclideanDist(double[] vectorOne, double[] vectorTwo){
+
+    public static double euclideanDist(double[] vectorOne, double[] vectorTwo) {
         double result = 0;
         for (int i = 0; i < vectorOne.length; i++) {
             result += Math.pow(vectorOne[i] - vectorTwo[i], 2);
