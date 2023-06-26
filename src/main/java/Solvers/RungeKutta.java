@@ -1,157 +1,151 @@
 package Solvers;
 
-import Main.CosmicEntityPanelEnv;
+import Main.*;
 import Physics.PhysicsState;
-import SpaceObjects.CollisionBody;
-
+import SpaceObjects.*;
 import java.util.ArrayList;
+import java.util.function.BiFunction;
+
 
 public class RungeKutta {
 
-    public static double[] k1Value( double[] derVal, double timeStep ){
-        double[] k1 = new double[derVal.length];
-        for (int i = 0; i < derVal.length; i++) {
-            k1[i] = derVal[i] * timeStep;
-
-        }
+    public static DoubleVector k1Value(double t0, DoubleVector derVal, double timeStep, BiFunction<Double, DoubleVector, DoubleVector> F) {
+        DoubleVector k1 = new DoubleVector(null);
+        k1 = F.apply(t0, derVal).scalarMultiplication(timeStep);
         return k1;
     }
 
-    public static double[] k2_AND_k3Value(double[] derVal, double[] k1_OR_k2, double timeStep) {
-        double[] k2 = new double[derVal.length];
-        for (int i = 0; i < derVal.length; i++) {
-            k2[i] = timeStep * derVal[i] * 0.5 ; // Calculate ti + 1/2*hi and wi + 1/2* ki,1
-            k2[i] += k1_OR_k2[i] * 0.5;
-        }
+     public static DoubleVector k2Value(double t0, DoubleVector derVal, double h, DoubleVector k1, BiFunction<Double, DoubleVector, DoubleVector> F) {
+        DoubleVector k2 = new DoubleVector(null);
+        k2 = F.apply(t0 + h / 2, derVal.addition(k1.scalarMultiplication(0.5))).scalarMultiplication(h);
         return k2;
     }
 
-    public static double[] k4Value(double[] derVal, double[] k3, double timeStep) {
-        double[] k4 = new double[derVal.length];
-        for (int i = 0; i < derVal.length; i++) {
-            k4[i] = timeStep * derVal[i];; // Calculate ti + hi and wi + ki,3
-            k4[i] += k3[i];
-        }
+
+    public static DoubleVector k3Value(double t0, DoubleVector derVal, double h, DoubleVector k2, BiFunction<Double, DoubleVector, DoubleVector> F) {
+        DoubleVector k3 = new DoubleVector(null);
+        k3 = F.apply(t0 + h / 2, derVal.addition(k2.scalarMultiplication(0.5))).scalarMultiplication(h);
+        return k3;
+    }
+
+    public static DoubleVector k4Value(double t0, DoubleVector derVal, double h, DoubleVector k3, BiFunction<Double, DoubleVector, DoubleVector> F) {
+        DoubleVector k4 = new DoubleVector(null);
+        k4 = F.apply(t0 + h, derVal.addition(k3)).scalarMultiplication(h);
         return k4;
     }
 
-    public static double[] finalStep(double[] derVal, double[] k1, double[] k2, double[] k3, double[] k4){
-        double[] finalState = new double[derVal.length];
-        for (int i = 0; i < derVal.length; i++) {
-            finalState[i] = derVal[i] + (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6.0;
 
-        }
-        return finalState;
-        
-    }
-    public static void main(String[] args) {
-        double [] funcVal = new double[]{1};
-        double timeStep = 0.01;
-        for (double time = 0; time < 10; time+=timeStep) {
-            double [] derVal = new double[]{-funcVal[0]};
-            double[] k1 = k1Value(derVal, timeStep);
-            double[] k2 = k2_AND_k3Value(derVal, k1, timeStep);
-            double[] k3 = k2_AND_k3Value(derVal, k2, timeStep);
-            double[] k4 = k4Value(derVal, k3, timeStep);
 
-            funcVal = finalStep(funcVal, k1, k2, k3, k4);
-            System.out.println((funcVal[0]));
-            
-        }
 
-    }
 
-    public static void update ( double timeStep){
 
-        ArrayList<CollisionBody> newPos;
 
-        newPos = (ArrayList<CollisionBody>) CosmicEntityPanelEnv.planetsList.clone();
+    public static void update(double timeStep, ArrayList<CollisionBody> planetsList) {
+        ArrayList<CollisionBody> newPos = new ArrayList<>(planetsList.size());
+        newPos = (ArrayList<CollisionBody>) planetsList.clone();
 
-        for (int i = 0; i < CosmicEntityPanelEnv.planetsList.size(); i++) {
+        for (int j = 0; j < planetsList.size(); j++) {
+            // Calculate new positions for each planet
+            CollisionBody planets = planetsList.get(j);
+            CollisionBody planetsCopy = newPos.get(j);
 
-            CollisionBody planetsCopy = newPos.get(i);
-            double[] oldVelocity = planetsCopy.getVelocity();
-            double[] oldPosition = planetsCopy.getPosition();
-
+            DoubleVector oldVelocity = new DoubleVector(planetsCopy.getVelocity());
+            DoubleVector oldPosition = new DoubleVector(planetsCopy.getPosition());
 
             // K1 value step:
             double[] acceleration1 = PhysicsState.getAccelerationVector(planetsCopy, CosmicEntityPanelEnv.planetsList);
-            double[] k1V = k1Value(acceleration1, timeStep);
-            double[] k1P = k1Value(oldVelocity, timeStep);
+            DoubleVector k1V = k1Value(0.0, oldVelocity, timeStep, (t, derVal) -> new DoubleVector(acceleration1));
+            DoubleVector k1P = k1Value(0.0, oldPosition, timeStep, (t, derVal) -> oldVelocity);
 
-            double[] velocity1 = new double[3];
-            double[] position1 = new double[3];
+            DoubleVector velocity1 = oldVelocity.addition(k1V);
+            DoubleVector position1 = oldPosition.addition(k1P);
 
-            for (int u = 0; u < 3; u++) {
-                velocity1[u] = oldVelocity[u] + k1V[u];
-                position1[u] = oldPosition[u] + k1P[u];
-            }
-
-            //planetsCopy.setVelocity(velocity1);
-            planetsCopy.setPosition(position1);
-
+            planetsCopy.setVelocity(velocity1.getValues());
+            planetsCopy.setVelocity(position1.getValues());
 
             // K2 value step:
             double[] acceleration2 = PhysicsState.getAccelerationVector(planetsCopy, CosmicEntityPanelEnv.planetsList);
-            double[] k2V = k2_AND_k3Value(acceleration2, k1V, timeStep);
-            double[] k2P = k2_AND_k3Value(planetsCopy.getVelocity(), k1P, timeStep);
+            DoubleVector k2V = k2Value(0.0, velocity1, timeStep, k1V, (t, derVal) -> new DoubleVector(acceleration2));
+            DoubleVector k2P = k2Value(0.0, position1, timeStep, k1P, (t, derVal) -> velocity1);
 
-            double[] velocity2 = new double[3];
-            double[] position2 = new double[3];
+            DoubleVector velocity2 = oldVelocity.addition(k2V.scalarMultiplication(0.5));
+            DoubleVector position2 = oldPosition.addition(k2P.scalarMultiplication(0.5));
 
-            for (int j = 0; j < 3; j++) {
-                velocity2[j] = planetsCopy.getVelocity()[j] + k2V[j];
-                position2[j] = planetsCopy.getPosition()[j] + k2P[j];
-            }
-
-            //planetsCopy.setVelocity(velocity2);
-            planetsCopy.setPosition(position2);
+            planetsCopy.setVelocity(velocity2.getValues());
+            planetsCopy.setVelocity(position2.getValues());
 
 
             // K3 value step:
             double[] acceleration3 = PhysicsState.getAccelerationVector(planetsCopy, CosmicEntityPanelEnv.planetsList);
-            double[] k3V = k2_AND_k3Value(acceleration3, k2V, timeStep);
-            double[] k3P = k2_AND_k3Value(planetsCopy.getVelocity(), k2P, timeStep);
+            DoubleVector k3V = k3Value(0.0, velocity2, timeStep, k2V, (t, derVal) -> new DoubleVector(acceleration3));
+            DoubleVector k3P = k3Value(0.0, position2, timeStep, k2P, (t, derVal) -> velocity2);
 
-            double[] velocity3 = new double[3];
-            double[] position3 = new double[3];
+            DoubleVector velocity3 = oldVelocity.addition(k3V.scalarMultiplication(0.5));
+            DoubleVector position3 = oldPosition.addition(k3P.scalarMultiplication(0.5));
 
-            for (int k = 0; k < 3; k++) {
-                velocity3[k] = planetsCopy.getVelocity()[k] + k3V[k];
-                position3[k] = planetsCopy.getPosition()[k] + k3P[k];
-            }
+            planetsCopy.setVelocity(velocity3.getValues());
+            planetsCopy.setVelocity(position3.getValues());
 
-            //planetsCopy.setVelocity(velocity3);
-            planetsCopy.setPosition(position3);
-
-
-            //K4 value step:
+            // K4 value step:
             double[] acceleration4 = PhysicsState.getAccelerationVector(planetsCopy, CosmicEntityPanelEnv.planetsList);
-            double[] k4V = k4Value(acceleration4, k3V, timeStep);
-            double[] k4P = k4Value(planetsCopy.getVelocity(), k3P, timeStep);
+            DoubleVector k4V = k4Value(0.0, velocity3, timeStep, k3V, (t, derVal) -> new DoubleVector(acceleration4));
+            DoubleVector k4P = k4Value(0.0, position3, timeStep, k3P, (t, derVal) -> velocity3);
 
-            double[] velocity4 = new double[3];
-            double[] position4 = new double[3];
+            // Final Step
+            DoubleVector newVelocity = oldVelocity.addition(k1V.addition(k2V.scalarMultiplication(2)).addition(k3V.scalarMultiplication(2)).addition(k4V).scalarMultiplication(1.0 / 6.0));
+            DoubleVector newPosition = oldPosition.addition(k1P.addition(k2P.scalarMultiplication(2)).addition(k3P.scalarMultiplication(2)).addition(k4P).scalarMultiplication(1.0 / 6.0));
 
-            for (int v = 0; v < 3; v++) {
-                velocity4[v] = planetsCopy.getVelocity()[v] + k4V[v];
-                position4[v] = planetsCopy.getPosition()[v] + k4P[v];
-            }
+            planetsCopy.setVelocity(newVelocity.getValues());
+            planetsCopy.setPosition(newPosition.getValues());
 
-            planetsCopy.setVelocity(velocity4);
-            planetsCopy.setPosition(position4);
-
-            //Final Step
-            double[] newVelocity = finalStep(oldVelocity, k1V, k2V, k3V, k4V);
-            double[] newPosition = finalStep(oldPosition, k1P, k2P, k3P, k4P);
-
-            planetsCopy.setVelocity(newVelocity);
-            planetsCopy.setPosition(newPosition);
-
+            newPos.add(planetsCopy);
         }
-        CosmicEntityPanelEnv.planetsList = (ArrayList<CollisionBody>) newPos.clone();
+
+        planetsList = (ArrayList<CollisionBody>) newPos.clone();
+    }
+
+        public static DoubleVector solve(double t0, int n, double h, DoubleVector derVal, BiFunction<Double, DoubleVector, DoubleVector> F) {
+        DoubleVector k1, k2, k3, k4;
+        for (int i = 0; i < n; i++) {
+            k1 = k1Value(t0, derVal, h, F);
+            k2 = k2Value(t0, derVal, h, k1, F);
+            k3 = k3Value(t0, derVal, h, k2, F);
+            k4 = k4Value(t0, derVal, h, k3, F);
+
+            //The formula (k1 + 2 * k2 + 2 * k3 + k4) / 6 is used to calculate the weighted average of the intermediate values, which is then added to the initVector.
+            derVal = derVal.addition(k1.addition(k2.scalarMultiplication(2)).addition(k3.scalarMultiplication(2)).addition(k4).scalarMultiplication(1.0 / 6.0)); // Update the value of "initVector" using the Runge-Kutta formula
+            t0 += h;
+        }
+        return derVal;
+    }
+
+    public static void main(String[] args) {
+        // Define the initial conditions
+        double t0 = 0.0; // Initial time
+        double h = 0.001; // Step size
+        int n = 10000; // Number of steps
+        DoubleVector derVal = new DoubleVector(new double[]{1.0}); // Initial value of x
+
+        // Define the function dx/dt = -x
+        BiFunction<Double, DoubleVector, DoubleVector> f = (t, x) -> new DoubleVector(new double[]{-x.getValues()[0]});
+
+        // Solve the differential equation using the Runge-Kutta method
+        DoubleVector result = solve(t0, n, h, derVal, f);
+
+        // Print the final result
+        System.out.println("Final result: " + result.getValues()[0]);
     }
 
 
-
 }
+
+
+
+
+
+
+
+
+
+
+
