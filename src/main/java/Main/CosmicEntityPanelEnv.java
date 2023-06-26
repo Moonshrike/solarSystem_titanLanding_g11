@@ -160,8 +160,8 @@ public class CosmicEntityPanelEnv extends JPanel {
     public void updateEntityPosition() {
 
 
-        //RungeKutta.implRungeKutta4(timeStep);
-       EulerSolvers.update(timeStep, planetsList);
+        RungeKutta.update(timeStep, planetsList);
+       //EulerSolvers.update(timeStep, planetsList);
 
         SpaceshipTrajectory.flight((Spaceship) spaceship);
 
