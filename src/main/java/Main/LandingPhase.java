@@ -106,8 +106,8 @@ public class LandingPhase {
 
             double angleToAdjustPos = Math.acos((CosmicEntityPanelEnv.spaceship.getPosition()[0] * titan.getPosition()[0] + CosmicEntityPanelEnv.spaceship.getPosition()[1] * titan.getPosition()[1]) / (PhysicsState.magnitude(CosmicEntityPanelEnv.spaceship.getPosition()) * PhysicsState.magnitude(titan.getPosition())));
 
-            double posX = titan.getPosition()[0] + (titan.getPosition()[0] - CosmicEntityPanelEnv.spaceship.getPosition()[0])/(Math.abs(titan.getPosition()[0] - CosmicEntityPanelEnv.spaceship.getPosition()[0])) * 3500 * Math.pow(Math.cos(angleToAdjustPos), 2);
-            double posY = titan.getPosition()[1] + (titan.getPosition()[1] - CosmicEntityPanelEnv.spaceship.getPosition()[1])/(Math.abs(titan.getPosition()[1] - CosmicEntityPanelEnv.spaceship.getPosition()[1])) * 3500 * Math.pow(Math.sin(angleToAdjustPos), 2);
+            double posX = titan.getPosition()[0] + (titan.getPosition()[0] - CosmicEntityPanelEnv.spaceship.getPosition()[0])/(Math.abs(titan.getPosition()[0] - CosmicEntityPanelEnv.spaceship.getPosition()[0])) * 5000 * Math.pow(Math.cos(angleToAdjustPos), 2);
+            double posY = titan.getPosition()[1] + (titan.getPosition()[1] - CosmicEntityPanelEnv.spaceship.getPosition()[1])/(Math.abs(titan.getPosition()[1] - CosmicEntityPanelEnv.spaceship.getPosition()[1])) * 5000 * Math.pow(Math.sin(angleToAdjustPos), 2);
 //            System.out.println(PhysicsState.euclideanDist(titan.getPosition(), CosmicEntityPanelEnv.spaceship.getPosition()));
 
 

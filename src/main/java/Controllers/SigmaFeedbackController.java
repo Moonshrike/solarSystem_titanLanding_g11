@@ -54,20 +54,21 @@ public class SigmaFeedbackController implements Controller {
 
     public double rotateTowardsTheTitan(CollisionBody Titan, LandingModule spaceship){
         double twoObjAngle = getAngleRelativeToXAndSpaceShipPos(spaceship, Titan);
-        if(spaceship.getTheta()%(2*Math.PI) - twoObjAngle  > Math.PI/6) {
+        double angleDiff = Math.atan2(Math.sin(spaceship.getTheta() - twoObjAngle), Math.cos(spaceship.getTheta() - twoObjAngle));
+        if(angleDiff > Math.PI/6) {
             double sth = (spaceship.getTheta()%(2*Math.PI) - twoObjAngle);
             ///if (spaceship.getThetaVelociity() - (spaceship.getTheta()%(2*Math.PI) - twoObjAngle) < maxTorque) return (spaceship.getThetaVelociity() - (spaceship.getTheta()%(2*Math.PI) - twoObjAngle));
-            return maxTorque * maxThrust;
+            return -Math.PI/18;
         }
-        else if(spaceship.getTheta()%(2*Math.PI) - twoObjAngle  < -Math.PI/6) {
+        else if(angleDiff < -Math.PI/6) {
             System.out.println("yay");
             ///if (spaceship.getThetaVelociity() - (spaceship.getTheta()%(2*Math.PI) - twoObjAngle) > minTorque) return spaceship.getThetaVelociity()-(spaceship.getTheta()%(2*Math.PI) - twoObjAngle);
-            return minTorque * maxThrust;
+            return Math.PI/18;
         }
         return 0;
     }
 
-    public void setParams(LandingModule spaceship, double thrust, double torque, double timestep, CollisionBody Titan){
+    public void setParams(LandingModule spaceship, double thrust, double torque, double timestep, CollisionBody Titan) {
         double twoObjAngle = getAngleRelativeToXAndSpaceShipPos(spaceship, Titan);
 //        System.out.println(Math.sin(twoObjAngle*LandingConditions.g) + " " + Math.cos(twoObjAngle*LandingConditions.g));
         spaceship.setThetaAcceleration(torque);
@@ -76,8 +77,10 @@ public class SigmaFeedbackController implements Controller {
         spaceship.setTheta(thetaToSet);
         System.out.println(Math.toDegrees(torque));
         System.out.println(Math.toDegrees(thetaToSet));
-        spaceship.setAcceleration(new double[]{thrust*Math.cos(spaceship.getTheta()) + Math.cos(twoObjAngle)*LandingConditions.g,thrust*Math.sin(spaceship.getTheta()) + Math.sin(twoObjAngle)*LandingConditions.g});
-
+        spaceship.setAcceleration(new double[]{
+                thrust * Math.cos(spaceship.getTheta()) + Math.cos(twoObjAngle) * LandingConditions.g,
+                thrust * Math.sin(spaceship.getTheta()) + Math.sin(twoObjAngle) * LandingConditions.g
+        });
     }
 
     @Override
