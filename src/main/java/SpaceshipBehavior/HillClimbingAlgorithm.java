@@ -23,9 +23,14 @@ public class HillClimbingAlgorithm {
 
         CosmicEntityPanelEnv panel = new CosmicEntityPanelEnv();
 
-        gradientDescent(new double[] {39, -30, -33}, 8);
+        hillCLimb(new double[] {39, -30, -33}, 8);
     }
-    public static double[] gradientDescent(double[] desVel, int desiredPlanetNumber){
+    /**
+     * hillclimb finds the best velocity to reach desired Planet using random generation
+     * @param desVel target velocity
+     * @param desiredPlanetNumber target planet in the @see CosmicEntityPanelEnv.planetlist
+     * */
+    public static double[] hillCLimb(double[] desVel, int desiredPlanetNumber){
         double[] currentVelocity = CosmicEntityPanelEnv.spaceship.getVelocity();
 
 //        System.out.println("Bop-beep");
@@ -101,17 +106,26 @@ public class HillClimbingAlgorithm {
 
         return desiredVelocities[index];
     }
-
+/**
+ * @param vector nD vector
+ * @return nD array of angles in each dimension
+ * */
     public static double[] angleOfTrajectory(double[] vector){
         double vectorNorm = PhysicsState.magnitude(vector);
 
         return new double[] {Math.acos(vector[0]/vectorNorm), Math.acos(vector[1]/vectorNorm), Math.acos(vector[2]/vectorNorm)};
     }
-
+    /**
+     * @param desVel chosen velocity to test the fuel output
+     * @return fuel spent
+     * */
     public static double HCFlight(double[] desVel) {
         return CosmicEntityPanelEnv.spaceship.getFuelPerStep(desVel);
     }
-
+/** Random vector generator
+ * @param percentage how each vector differs from the inpArray
+ * @param inpArray from which the randomised set of vectors is derived
+ * */
     public static double[][] createArrays(double percentage, double[] inpArray){
         double[] minArray = new double[3];
         double[] maxArray = new double[3];
@@ -136,8 +150,5 @@ public class HillClimbingAlgorithm {
         return listArray;
     }
 
-    public static double[] minimaValueFunction(ArrayList<Double> fuelMinimas, ArrayList<Double> distanceMinimas){
-        return new double[0];
-    }
 
 }

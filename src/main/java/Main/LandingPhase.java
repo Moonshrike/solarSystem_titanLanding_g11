@@ -7,6 +7,7 @@ import Controllers.SigmaOpenloopController;
 import Physics.PhysicsState;
 import Physics.SpacetripProcess;
 import Solvers.EulerSolvers;
+import Solvers.RungeKutta;
 import SpaceObjects.CollisionBody;
 import SpaceObjects.LandingModule;
 import SpaceObjects.Planet;
@@ -202,6 +203,7 @@ public class LandingPhase {
             //System.out.println(PhysicsState.euclideanDist(newObjectlist.get(2).getPosition(), newObjectlist.get(0).getPosition()));
 //            System.out.println(PhysicsState.magnitude(PhysicsState.getAccelerationVector(newObjectlist.get(2), newObjectlist)));
             EulerSolvers.update(timeStep, newObjectlist);
+//            RungeKutta.update(timeStep, newObjectlist);
             sigmaControl.landing((LandingModule) newObjectlist.get(2), newObjectlist.get(0), timeStep);
             System.out.println(Arrays.toString(sigmaControl.distanceToSurface(newObjectlist.get(0), newObjectlist.get(2))));
             //
