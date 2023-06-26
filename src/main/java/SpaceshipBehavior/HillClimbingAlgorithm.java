@@ -49,7 +49,7 @@ public class HillClimbingAlgorithm {
 
 //        System.out.println("Beep-bop");
 
-        double[][] desiredVelocities = createArrays(400, currentVelocity);
+        double[][] desiredVelocities = createArrays(450, currentVelocity);
 //        System.out.println(Arrays.deepToString(desiredVelocities));
         double currentDistance = CosmicEntityPanelEnv.getDistToDesiredPlanet(desiredPlanetNumber);
         double[] currentDistanceinArray = CosmicEntityPanelEnv.getDistToDesiredPlanetInArray(desiredPlanetNumber);

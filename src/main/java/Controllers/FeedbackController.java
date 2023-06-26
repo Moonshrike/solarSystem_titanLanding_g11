@@ -97,7 +97,7 @@ public class FeedbackController{
             if (u > uMax) {
                 u = uMax;
             }
-        }else{
+        }else {
             double currentTheta = Math.acos(g);
             double v = findV(timeStep, currentTheta, z[4], dz[4]);
             // dz[4] = z[5];
@@ -115,31 +115,29 @@ public class FeedbackController{
             setTheta(z[4]);
 
             // double u= findU(PhysicsState.getAccelerationVector(spaceship)[1],Math.cos(this.theta)-g);
-            double desiredAcceleration=getDesiredAcceleration(z[3],dz[2]);
+            double desiredAcceleration = getDesiredAcceleration(z[3], dz[2]);
 
 
+            z[4] = z[4] + timeStep * dz[4]; //theta value
 
-        z[4]=z[4]+timeStep*dz[4]; //theta value
-
-       setTheta(z[4]);
-
+            setTheta(z[4]);
 
 
-        double u;
-        if (Math.abs(spaceship.getPosition()[0]-titan.getPosition()[0])<1){
-            u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[0],Math.sin(this.theta));
-        }else {
-            u= findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[1],Math.cos(this.theta)-g);
-        }
-
-        if(u>uMax){
-            u=uMax;
-
-            u = findU(desiredAcceleration+g, Math.cos(this.theta));
-            if (u > uMax) {
-                u = uMax;
+            if (Math.abs(spaceship.getPosition()[0] - titan.getPosition()[0]) < 1) {
+                u = findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[0], Math.sin(this.theta));
+            } else {
+                u = findU(PhysicsState.getAccelerationVector(spaceship, CosmicEntityPanelEnv.planetsList)[1], Math.cos(this.theta) - g);
             }
 
+            if (u > uMax) {
+                u = uMax;
+
+                u = findU(desiredAcceleration + g, Math.cos(this.theta));
+                if (u > uMax) {
+                    u = uMax;
+                }
+
+            }
         }
 
         double accX=u*Math.sin(theta);
