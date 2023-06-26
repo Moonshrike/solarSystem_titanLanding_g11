@@ -7,14 +7,12 @@ import SpaceObjects.CollisionBody;
 
 public class SigmaFeedbackController implements Controller {
     private CollisionBody spaceship;
-    private StochasticWindModel windModel; // Stochastic wind model
     public final double maxTorque = 1;
     public final double minTorque = -1;
     public final double maxThrust = LandingConditions.g * 10;
 
-    public SigmaFeedbackController(CollisionBody spaceship, StochasticWindModel windModel) {
+    public SigmaFeedbackController(CollisionBody spaceship) {
         this.spaceship = spaceship;
-        this.windModel = windModel;
     }
 
     public void targetPosition(CollisionBody Titan) {
@@ -43,7 +41,7 @@ public class SigmaFeedbackController implements Controller {
             LandingPhase.landed = true;
         }
         spaceship.turnOnMainThruster(10);
-        safeLandingParams(spaceship, spaceship.getU(), rotateTowardsTheTitan(Titan, spaceship), timeStep, Titan);
+        setParams(spaceship, spaceship.getU(), rotateTowardsTheTitan(Titan, spaceship), timeStep, Titan);
     }
 
     public void safeLandingParams(LandingModule spaceship, double thrust, double torque, double timestep, CollisionBody Titan) {
@@ -104,18 +102,14 @@ public class SigmaFeedbackController implements Controller {
     public void setParams(LandingModule spaceship, double thrust, double torque, double timestep, CollisionBody Titan) {
         double twoObjAngle = getAngleRelativeToXAndSpaceShipPos(spaceship, Titan);
 
-        // Apply wind effect on acceleration
-        Vector2D windAcceleration = windModel.getAcceleration();
-        double windAccelerationX = windAcceleration.getX();
-        double windAccelerationY = windAcceleration.getY();
 
         spaceship.setThetaAcceleration(torque);
         spaceship.setThetaVelociity(spaceship.getThetaVelociity() + spaceship.getThetaAcceleration() * timestep);
         double thetaToSet = (spaceship.getTheta() + spaceship.getThetaVelociity() * timestep);
         spaceship.setTheta(thetaToSet);
         spaceship.setAcceleration(new double[]{
-                thrust * Math.cos(spaceship.getTheta()) + Math.cos(twoObjAngle) * LandingConditions.g + windAccelerationX,
-                thrust * Math.sin(spaceship.getTheta()) + Math.sin(twoObjAngle) * LandingConditions.g + windAccelerationY
+                thrust * Math.cos(spaceship.getTheta()) + Math.cos(twoObjAngle) * LandingConditions.g ,
+                thrust * Math.sin(spaceship.getTheta()) + Math.sin(twoObjAngle) * LandingConditions.g
         });
     }
 

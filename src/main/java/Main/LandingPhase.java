@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class LandingPhase {
-    private static final double timeStep = 0.1;
+    private static final double timeStep = 0.00001;
 
     private static final int FRAME_WIDTH = 1280;
     private static final int FRAME_HEIGHT = 720;
@@ -57,7 +57,7 @@ public class LandingPhase {
 
             // Delay the simulation for a desired interval (e.g., using Thread.sleep())
             try {
-                Thread.sleep(10);
+                Thread.sleep(0);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -125,7 +125,7 @@ public class LandingPhase {
 
             newObjectlist.get(2).setVelocity(new double[]{0, 0});
             StochasticWindModel windModel = new StochasticWindModel(timeStep);
-            sigmaControl = new SigmaFeedbackController(newObjectlist.get(2), windModel);
+            sigmaControl = new SigmaFeedbackController(newObjectlist.get(2));
         }
 
 
@@ -149,11 +149,11 @@ public class LandingPhase {
 
         public void updateEntityPosition() {
             // Create an instance of the StochasticWindModel
-            double timeStep = 1; // Time step in seconds
-            StochasticWindModel windModel = new StochasticWindModel(timeStep);
+            //double timeStep = 1; // Time step in seconds
+            //StochasticWindModel windModel = new StochasticWindModel(timeStep);
 
             // Create an instance of the SigmaFeedbackController with the spaceship and wind model
-            SigmaFeedbackController controller = new SigmaFeedbackController(spaceship, windModel);
+            SigmaFeedbackController controller = new SigmaFeedbackController(spaceship);
             //RungeKutta.update(timeStep,newObjectlist);
             EulerSolvers.update(timeStep, newObjectlist);
             sigmaControl.landing((LandingModule) newObjectlist.get(2), newObjectlist.get(0), timeStep);
