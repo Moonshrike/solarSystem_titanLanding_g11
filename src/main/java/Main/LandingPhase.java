@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class LandingPhase {
-    private static final double timeStep = 0.00001;
+    private static final double timeStep = 0.0001;
 
     private static final int FRAME_WIDTH = 1280;
     private static final int FRAME_HEIGHT = 720;

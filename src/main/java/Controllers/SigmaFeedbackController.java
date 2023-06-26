@@ -40,8 +40,13 @@ public class SigmaFeedbackController implements Controller {
         if (isLanded(Titan, spaceship)) {
             LandingPhase.landed = true;
         }
-        spaceship.turnOnMainThruster(10);
-        setParams(spaceship, spaceship.getU(), rotateTowardsTheTitan(Titan, spaceship), timeStep, Titan);
+        if (distanceToSurface(Titan, spaceship)[0] > 500 || distanceToSurface(Titan, spaceship)[1] > 500){
+            spaceship.turnOnMainThruster(10);
+            setParams(spaceship, spaceship.getU(), rotateTowardsTheTitan(Titan, spaceship), timeStep, Titan);
+        } else {
+            spaceship.turnOnMainThruster(maxThrust);
+            setParams(spaceship, spaceship.getU(), rotateTowardsTheTitan(Titan, spaceship), timeStep, Titan);
+        }
     }
 
     public void safeLandingParams(LandingModule spaceship, double thrust, double torque, double timestep, CollisionBody Titan) {
