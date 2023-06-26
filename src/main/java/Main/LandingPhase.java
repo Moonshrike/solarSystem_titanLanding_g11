@@ -203,7 +203,7 @@ public class LandingPhase {
 //            System.out.println(PhysicsState.magnitude(PhysicsState.getAccelerationVector(newObjectlist.get(2), newObjectlist)));
             EulerSolvers.update(timeStep, newObjectlist);
             sigmaControl.landing((LandingModule) newObjectlist.get(2), newObjectlist.get(0), timeStep);
-//            System.out.println(Arrays.toString(sigmaControl.distanceToSurface(newObjectlist.get(0), newObjectlist.get(2))));
+            System.out.println(Arrays.toString(sigmaControl.distanceToSurface(newObjectlist.get(0), newObjectlist.get(2))));
             //
 
 //            System.out.println(Math.abs(newObjectlist.get(2).getPosition()[0]-newObjectlist.get(0).getPosition()[0])+" x "+ Math.abs(newObjectlist.get(2).getPosition()[1]-newObjectlist.get(0).getPosition()[1])+" y");
